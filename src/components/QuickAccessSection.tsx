@@ -2,12 +2,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Grid3X3, List, LayoutGrid } from "lucide-react";
 import { useState } from "react";
-import articlesIcon from "@/assets/articles-icon.png";
-import audioIcon from "@/assets/audio-icon.png";
-import publicationsIcon from "@/assets/publications-icon.png";
-import programsIcon from "@/assets/programs-icon.png";
-import welfareIcon from "@/assets/welfare-icon.png";
-import contactIcon from "@/assets/contact-icon.png";
+import articlesModern from "@/assets/articles-modern.jpg";
+import audioModern from "@/assets/audio-modern.jpg";
+import publicationsModern from "@/assets/publications-modern.jpg";
+import programsModern from "@/assets/programs-modern.jpg";
+import welfareModern from "@/assets/welfare-modern.jpg";
+import contactModern from "@/assets/contact-modern.jpg";
 
 type ViewMode = 'icons' | 'cards' | 'tiles';
 
@@ -16,7 +16,7 @@ const QuickAccessSection = () => {
   
   const quickAccessItems = [
     {
-      image: articlesIcon,
+      image: articlesModern,
       title: "Articles",
       description: "In-depth Islamic articles and scholarly insights",
       href: "#articles",
@@ -24,7 +24,7 @@ const QuickAccessSection = () => {
       bgColor: "from-emerald-400 to-emerald-600"
     },
     {
-      image: audioIcon,
+      image: audioModern,
       title: "Audio",
       description: "Khutbahs, lectures, and Qur'anic recitations",
       href: "#audio",
@@ -32,7 +32,7 @@ const QuickAccessSection = () => {
       bgColor: "from-orange-400 to-yellow-500"
     },
     {
-      image: publicationsIcon,
+      image: publicationsModern,
       title: "Publications",
       description: "Books, booklets, and Islamic literature",
       href: "#publications",
@@ -40,7 +40,7 @@ const QuickAccessSection = () => {
       bgColor: "from-blue-400 to-blue-600"
     },
     {
-      image: programsIcon,
+      image: programsModern,
       title: "Programs",
       description: "Educational events and community activities",
       href: "#programs",
@@ -48,7 +48,7 @@ const QuickAccessSection = () => {
       bgColor: "from-purple-400 to-purple-600"
     },
     {
-      image: welfareIcon,
+      image: welfareModern,
       title: "Welfare",
       description: "Charitable projects and community support",
       href: "#welfare",
@@ -56,7 +56,7 @@ const QuickAccessSection = () => {
       bgColor: "from-pink-400 to-pink-600"
     },
     {
-      image: contactIcon,
+      image: contactModern,
       title: "Contact",
       description: "Get in touch with our team",
       href: "#contact",
@@ -77,12 +77,14 @@ const QuickAccessSection = () => {
           onClick={() => handleCardClick(item.id)}
           className="group cursor-pointer text-center"
         >
-          <div className={`inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br ${item.bgColor} mb-4 group-hover:scale-110 transition-transform duration-200 shadow-elegant mx-auto`}>
+          <div className="relative inline-flex items-center justify-center w-20 h-20 rounded-2xl overflow-hidden mb-4 group-hover:scale-110 transition-transform duration-200 shadow-elegant mx-auto">
             <img 
               src={item.image} 
               alt={item.title}
-              className="w-12 h-12 object-contain"
+              className="w-full h-full object-cover"
             />
+            <div className="absolute inset-0 bg-gradient-to-br from-black/20 to-black/40"></div>
+            <span className="absolute text-white text-xs font-semibold">{item.title}</span>
           </div>
           <h3 className="text-lg font-semibold text-foreground font-sf-pro">
             {item.title}
@@ -101,17 +103,20 @@ const QuickAccessSection = () => {
           className="group hover:shadow-hover transition-all duration-300 hover:scale-105 cursor-pointer border-border/50 hover:border-primary/20 overflow-hidden"
         >
           <CardContent className="p-0">
-            <div className={`h-32 bg-gradient-to-br ${item.bgColor} flex items-center justify-center`}>
+            <div className="relative h-32 overflow-hidden">
               <img 
                 src={item.image} 
                 alt={item.title}
-                className="w-16 h-16 object-contain"
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
               />
+              <div className="absolute inset-0 bg-gradient-to-br from-black/30 to-black/50"></div>
+              <div className="absolute bottom-2 left-2">
+                <h3 className="text-lg font-semibold text-white font-sf-pro">
+                  {item.title}
+                </h3>
+              </div>
             </div>
             <div className="p-6">
-              <h3 className="text-xl font-semibold text-foreground mb-3 font-sf-pro">
-                {item.title}
-              </h3>
               <p className="text-muted-foreground leading-relaxed">
                 {item.description}
               </p>
@@ -132,12 +137,16 @@ const QuickAccessSection = () => {
         >
           <CardContent className="p-0">
             <div className="flex">
-              <div className={`w-24 h-24 bg-gradient-to-br ${item.bgColor} flex items-center justify-center flex-shrink-0`}>
+              <div className="relative w-24 h-24 flex-shrink-0 overflow-hidden">
                 <img 
                   src={item.image} 
                   alt={item.title}
-                  className="w-12 h-12 object-contain"
+                  className="w-full h-full object-cover"
                 />
+                <div className="absolute inset-0 bg-gradient-to-br from-black/30 to-black/50"></div>
+                <span className="absolute inset-0 flex items-center justify-center text-white text-xs font-semibold">
+                  {item.title}
+                </span>
               </div>
               <div className="p-6 flex-1">
                 <h3 className="text-lg font-semibold text-foreground mb-2 font-sf-pro">
