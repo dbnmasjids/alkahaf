@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Heart, Target, Users, Grid3X3, List, Info } from "lucide-react";
+import { Target, Users, Grid3X3, List, Info, TrendingUp } from "lucide-react";
 import { useState } from "react";
 
 const WelfareSection = () => {
@@ -90,8 +90,8 @@ const WelfareSection = () => {
             {projects.map((project) => (
               <Card key={project.id} className="group hover:shadow-hover transition-all duration-300">
                 <CardContent className="p-6">
-                  <div className="flex items-center justify-center w-16 h-16 bg-dark-yellow/10 rounded-full mb-4">
-                    <Heart className="h-8 w-8 text-dark-yellow" />
+                  <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-dark-yellow/20 to-dark-yellow/30 rounded-2xl mb-4 shadow-lg">
+                    <TrendingUp className="h-8 w-8 text-dark-yellow" />
                   </div>
                   <h3 className="text-lg font-semibold text-foreground mb-3 font-sf-pro">
                     {project.title}
@@ -106,17 +106,17 @@ const WelfareSection = () => {
                       <span className="text-muted-foreground">Progress</span>
                       <span className="font-medium text-dark-yellow">{project.progress}%</span>
                     </div>
-                    <div className="w-full bg-accent rounded-full h-2">
+                    <div className="w-full bg-accent rounded-full h-3 shadow-inner">
                       <div 
-                        className="bg-dark-yellow h-2 rounded-full transition-all duration-300"
+                        className="bg-gradient-accent h-3 rounded-full transition-all duration-300 shadow-sm"
                         style={{ width: `${project.progress}%` }}
                       ></div>
                     </div>
                   </div>
                   
-                  <Button className="w-full bg-dark-yellow hover:bg-dark-yellow/90 text-white">
+                  <Button className="w-full bg-gradient-accent hover:scale-105 transition-all duration-200 text-white font-semibold shadow-lg">
                     <Info className="h-4 w-4 mr-2" />
-                    Details
+                    View Details
                   </Button>
                 </CardContent>
               </Card>
@@ -128,8 +128,8 @@ const WelfareSection = () => {
               <Card key={project.id} className="group hover:shadow-hover transition-all duration-300">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-6">
-                    <div className="flex items-center justify-center w-16 h-16 bg-dark-yellow/10 rounded-full flex-shrink-0">
-                      <Heart className="h-8 w-8 text-dark-yellow" />
+                    <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-dark-yellow/20 to-dark-yellow/30 rounded-2xl flex-shrink-0 shadow-lg">
+                      <TrendingUp className="h-8 w-8 text-dark-yellow" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between items-start mb-2">
@@ -149,16 +149,16 @@ const WelfareSection = () => {
                       </p>
                       <div className="flex items-center gap-4">
                         <div className="flex-1">
-                          <div className="w-full bg-accent rounded-full h-2">
+                          <div className="w-full bg-accent rounded-full h-3 shadow-inner">
                             <div 
-                              className="bg-dark-yellow h-2 rounded-full transition-all duration-300"
+                              className="bg-gradient-accent h-3 rounded-full transition-all duration-300 shadow-sm"
                               style={{ width: `${project.progress}%` }}
                             ></div>
                           </div>
                         </div>
-                        <Button className="bg-dark-yellow hover:bg-dark-yellow/90 text-white">
+                        <Button className="bg-gradient-accent hover:scale-105 transition-all duration-200 text-white font-semibold shadow-lg">
                           <Info className="h-4 w-4 mr-2" />
-                          Details
+                          View Details
                         </Button>
                       </div>
                     </div>

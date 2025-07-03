@@ -7,14 +7,14 @@ const HeroSection = () => {
       id="home" 
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       style={{
-        backgroundImage: `linear-gradient(rgba(30, 58, 138, 0.1), rgba(30, 58, 138, 0.1)), url('/lovable-uploads/15231b90-b8ec-43d0-8ad5-a2b1481a4110.png')`,
+        backgroundImage: `linear-gradient(rgba(30, 58, 138, 0.05), rgba(30, 58, 138, 0.05)), url('/lovable-uploads/15231b90-b8ec-43d0-8ad5-a2b1481a4110.png')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed'
       }}
     >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-hero opacity-90"></div>
+      <div className="absolute inset-0 bg-gradient-hero opacity-60"></div>
       
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center">
