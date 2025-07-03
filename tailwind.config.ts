@@ -52,6 +52,8 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				'islamic-green': 'hsl(var(--islamic-green))',
+				'islamic-green-light': 'hsl(var(--islamic-green-light))',
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -62,6 +64,22 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				}
+			},
+			backgroundImage: {
+				'gradient-hero': 'var(--gradient-hero)',
+				'gradient-accent': 'var(--gradient-accent)',
+			},
+			boxShadow: {
+				'elegant': 'var(--shadow-elegant)',
+				'hover': 'var(--shadow-hover)',
+			},
+			transitionProperty: {
+				'smooth': 'var(--transition-smooth)',
+			},
+			fontFamily: {
+				'arabic': ['Noto Sans Arabic', 'sans-serif'],
+				'inter': ['Inter', 'sans-serif'],
+				'sf-pro': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Helvetica Neue', 'sans-serif'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

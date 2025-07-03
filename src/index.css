@@ -7,34 +7,50 @@ All colors MUST be HSL.
 */
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+:root {
+    /* Al Kahaf Publications Brand Colors - inspired by logo */
+    --background: 217 33% 97%;  /* Light blue-gray background */
+    --foreground: 215 25% 15%;  /* Dark blue-gray text */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 215 25% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 215 25% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary: Deep blue from logo */
+    --primary: 210 55% 25%;     /* Deep navy blue from logo */
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary: Orange accent from sun in logo */
+    --secondary: 35 85% 60%;    /* Warm orange from logo */
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted: Light blue-gray */
+    --muted: 215 20% 95%;
+    --muted-foreground: 215 15% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent: Lighter blue */
+    --accent: 210 40% 92%;
+    --accent-foreground: 215 25% 15%;
 
-    --destructive: 0 84.2% 60.2%;
+    /* Islamic green option */
+    --islamic-green: 158 64% 25%;
+    --islamic-green-light: 158 40% 85%;
+
+    --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 215 20% 88%;
+    --input: 215 20% 94%;
+    --ring: 210 55% 25%;
+
+    /* Custom design tokens for Al Kahaf */
+    --gradient-hero: linear-gradient(135deg, hsl(210 55% 25% / 0.9), hsl(210 45% 35% / 0.9));
+    --gradient-accent: linear-gradient(135deg, hsl(35 85% 60%), hsl(45 90% 65%));
+    --shadow-elegant: 0 4px 20px hsl(215 25% 15% / 0.08);
+    --shadow-hover: 0 8px 30px hsl(215 25% 15% / 0.12);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --radius: 0.5rem;
 
