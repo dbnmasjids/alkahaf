@@ -134,7 +134,7 @@ const Footer = () => {
         <div className="border-t border-primary-foreground/20 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-primary-foreground/80 text-sm mb-4 md:mb-0">
-              © 2024 Simtech W for Al Kaḥaf Publications. All Rights Reserved.
+              © 2026 Simtech W for Al Kaḥaf Publications. All Rights Reserved.
             </p>
             <div className="flex space-x-6 text-sm">
               <a href="#" className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200">
