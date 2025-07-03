@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { BookOpen, FileText, Users, Headphones } from "lucide-react";
-import counterBg from "@/assets/counter-background.jpg";
+import caveBg from "@/assets/cave-background.png";
 
 const CounterSection = () => {
   const [counts, setCounts] = useState({
@@ -91,9 +91,9 @@ const CounterSection = () => {
   return (
     <section 
       ref={sectionRef}
-      className="relative py-20 overflow-hidden"
+      className="relative py-20 overflow-hidden border-b-[3px] border-border"
       style={{
-        backgroundImage: `url(${counterBg})`,
+        backgroundImage: `url('/lovable-uploads/fbcfdc66-e534-419b-ab4e-6c6f85db49cc.png')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed'

@@ -53,6 +53,7 @@ All colors MUST be HSL.
     --shadow-elegant: 0 4px 20px hsl(215 25% 15% / 0.08);
     --shadow-hover: 0 8px 30px hsl(215 25% 15% / 0.12);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --elegant-border: 3px solid hsl(var(--border));
 
     --radius: 0.5rem;
 

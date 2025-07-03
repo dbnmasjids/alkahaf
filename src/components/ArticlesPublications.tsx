@@ -68,7 +68,7 @@ const ArticlesPublications = () => {
   ];
 
   return (
-    <section id="articles" className="py-20 bg-muted/30">
+    <section id="articles" className="py-20 bg-muted/30 border-b-[3px] border-border">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">

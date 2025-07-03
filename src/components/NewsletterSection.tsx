@@ -4,7 +4,7 @@ import { Mail } from "lucide-react";
 
 const NewsletterSection = () => {
   return (
-    <section className="py-20 bg-gradient-hero">
+    <section className="py-20 bg-gradient-hero border-b-[3px] border-border">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-8">
