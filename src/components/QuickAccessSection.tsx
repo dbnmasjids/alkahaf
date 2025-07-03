@@ -1,51 +1,60 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, Headphones, Book, Calendar, Heart, Mail } from "lucide-react";
+import articlesIcon from "@/assets/articles-icon.png";
+import audioIcon from "@/assets/audio-icon.png";
+import publicationsIcon from "@/assets/publications-icon.png";
+import programsIcon from "@/assets/programs-icon.png";
+import welfareIcon from "@/assets/welfare-icon.png";
+import contactIcon from "@/assets/contact-icon.png";
 
 const QuickAccessSection = () => {
   const quickAccessItems = [
     {
-      icon: BookOpen,
+      image: articlesIcon,
       title: "Articles",
       description: "In-depth Islamic articles and scholarly insights",
       href: "#articles",
-      color: "text-primary"
+      id: "articles"
     },
     {
-      icon: Headphones,
+      image: audioIcon,
       title: "Audio",
       description: "Khutbahs, lectures, and Qur'anic recitations",
       href: "#audio",
-      color: "text-secondary"
+      id: "audio"
     },
     {
-      icon: Book,
+      image: publicationsIcon,
       title: "Publications",
       description: "Books, booklets, and Islamic literature",
       href: "#publications",
-      color: "text-islamic-green"
+      id: "publications"
     },
     {
-      icon: Calendar,
+      image: programsIcon,
       title: "Programs",
       description: "Educational events and community activities",
       href: "#programs",
-      color: "text-primary"
+      id: "programs"
     },
     {
-      icon: Heart,
+      image: welfareIcon,
       title: "Welfare",
       description: "Charitable projects and community support",
       href: "#welfare",
-      color: "text-secondary"
+      id: "welfare"
     },
     {
-      icon: Mail,
+      image: contactIcon,
       title: "Contact",
       description: "Get in touch with our team",
       href: "#contact",
-      color: "text-islamic-green"
+      id: "contact"
     }
   ];
+
+  const handleCardClick = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section className="py-20 bg-background">
@@ -63,11 +72,16 @@ const QuickAccessSection = () => {
           {quickAccessItems.map((item, index) => (
             <Card 
               key={item.title}
+              onClick={() => handleCardClick(item.id)}
               className="group hover:shadow-hover transition-all duration-300 hover:scale-105 cursor-pointer border-border/50 hover:border-primary/20"
             >
               <CardContent className="p-8 text-center">
-                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent mb-6 group-hover:scale-110 transition-transform duration-200`}>
-                  <item.icon className={`h-8 w-8 ${item.color}`} />
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-accent to-accent/50 mb-6 group-hover:scale-110 transition-transform duration-200 shadow-elegant">
+                  <img 
+                    src={item.image} 
+                    alt={item.title}
+                    className="w-12 h-12 object-contain"
+                  />
                 </div>
                 <h3 className="text-xl font-semibold text-foreground mb-3 font-sf-pro">
                   {item.title}

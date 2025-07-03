@@ -45,6 +45,7 @@ const HeroSection = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
             <Button 
               size="lg" 
+              onClick={() => document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' })}
               className="bg-white text-primary hover:bg-white/90 hover:scale-105 transition-all duration-200 shadow-hover min-w-[140px]"
             >
               <BookOpen className="mr-2 h-5 w-5" />
@@ -52,14 +53,15 @@ const HeroSection = () => {
             </Button>
             <Button 
               size="lg" 
-              variant="outline" 
-              className="border-white text-white hover:bg-white hover:text-primary hover:scale-105 transition-all duration-200 min-w-[140px]"
+              onClick={() => document.getElementById('audio')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-dark-red text-white hover:bg-dark-red/90 hover:scale-105 transition-all duration-200 shadow-hover min-w-[140px]"
             >
               <Headphones className="mr-2 h-5 w-5" />
               Listen
             </Button>
             <Button 
               size="lg" 
+              onClick={() => document.getElementById('welfare')?.scrollIntoView({ behavior: 'smooth' })}
               className="bg-gradient-accent hover:scale-105 transition-all duration-200 shadow-hover min-w-[140px]"
             >
               <Heart className="mr-2 h-5 w-5" />

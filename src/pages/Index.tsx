@@ -2,6 +2,8 @@ import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import QuickAccessSection from "@/components/QuickAccessSection";
 import FeaturedContent from "@/components/FeaturedContent";
+import AudioSection from "@/components/AudioSection";
+import WelfareSection from "@/components/WelfareSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import Footer from "@/components/Footer";
 
@@ -12,6 +14,8 @@ const Index = () => {
       <HeroSection />
       <QuickAccessSection />
       <FeaturedContent />
+      <AudioSection />
+      <WelfareSection />
       <NewsletterSection />
       <Footer />
     </div>

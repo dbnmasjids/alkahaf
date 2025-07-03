@@ -54,6 +54,8 @@ export default {
 				},
 				'islamic-green': 'hsl(var(--islamic-green))',
 				'islamic-green-light': 'hsl(var(--islamic-green-light))',
+				'dark-red': 'hsl(var(--dark-red))',
+				'dark-yellow': 'hsl(var(--dark-yellow))',
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
