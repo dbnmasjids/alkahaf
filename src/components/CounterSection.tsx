@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { BookOpen, FileText, Users, Headphones } from "lucide-react";
-import caveBg from "@/assets/cave-background.png";
+import CounterSettingsDialog from "./CounterSettingsDialog";
 
 const CounterSection = () => {
   const [counts, setCounts] = useState({
@@ -10,6 +10,8 @@ const CounterSection = () => {
     audios: 0
   });
   const [isVisible, setIsVisible] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [backgroundImage, setBackgroundImage] = useState("/lovable-uploads/2c635c03-6c47-4a5f-bd6a-ad109d6d2b5e.png");
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const finalCounts = {
@@ -91,13 +93,14 @@ const CounterSection = () => {
   return (
     <section 
       ref={sectionRef}
-      className="relative py-20 overflow-hidden border-b-[3px] border-border"
+      className="relative py-20 overflow-hidden border-b-[3px] border-border cursor-pointer"
       style={{
-        backgroundImage: `url('/lovable-uploads/fbcfdc66-e534-419b-ab4e-6c6f85db49cc.png')`,
+        backgroundImage: `url('${backgroundImage}')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed'
       }}
+      onDoubleClick={() => setIsSettingsOpen(true)}
     >
       {/* Background overlay */}
       <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px]"></div>
@@ -151,6 +154,13 @@ const CounterSection = () => {
           })}
         </div>
       </div>
+      
+      <CounterSettingsDialog
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        currentImage={backgroundImage}
+        onImageChange={setBackgroundImage}
+      />
     </section>
   );
 };
