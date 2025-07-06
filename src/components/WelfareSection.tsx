@@ -10,43 +10,33 @@ const WelfareSection = () => {
   const projects = [
     {
       id: 1,
-      title: "Orphan Sponsorship Program",
-      description: "Supporting orphaned children with education, healthcare, and basic needs",
-      location: "Lusaka",
-      raised: 15000,
+      title: "Ramadhaan - Iftaari Feeding Project",
+      description: "Providing iftar meals to 500 people across 4 masjids during the holy month of Ramadan",
+      location: "4 Masjids",
+      raised: 18000,
       target: 25000,
-      supporters: 127,
-      progress: 60
+      supporters: 142,
+      progress: 72
     },
     {
       id: 2,
-      title: "Monthly Food Packs",
-      description: "Providing essential food supplies to families in need across Lusaka",
-      location: "Lusaka",
-      raised: 8500,
-      target: 12000,
-      supporters: 85,
-      progress: 71
+      title: "60 Eid Gifts for Matero Orphanage",
+      description: "Bringing joy and celebration to orphaned children with special Eid gifts and treats",
+      location: "Matero Orphanage",
+      raised: 4500,
+      target: 6000,
+      supporters: 38,
+      progress: 75
     },
     {
       id: 3,
-      title: "Clean Water Initiative",
-      description: "Installing water pumps and wells in rural communities",
-      location: "Rural Areas",
-      raised: 22000,
-      target: 30000,
-      supporters: 156,
-      progress: 73
-    },
-    {
-      id: 4,
-      title: "Education Support Program",
-      description: "Providing school supplies and educational resources to underprivileged children",
-      location: "Countrywide",
-      raised: 5500,
-      target: 10000,
-      supporters: 42,
-      progress: 55
+      title: "May - 95 Blanket distribution in John Howard",
+      description: "Providing warmth and comfort through blanket distribution to families in need",
+      location: "John Howard",
+      raised: 2850,
+      target: 4000,
+      supporters: 28,
+      progress: 71
     }
   ];
 
@@ -55,10 +45,10 @@ const WelfareSection = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
-            Welfare Projects
+            Giving Hope
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Join us in making a positive impact through our charitable initiatives
+            Empowering lives through acts of compassion and care.
           </p>
         </div>
         

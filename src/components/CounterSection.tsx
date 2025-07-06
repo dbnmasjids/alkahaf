@@ -11,7 +11,7 @@ const CounterSection = () => {
   });
   const [isVisible, setIsVisible] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [backgroundImage, setBackgroundImage] = useState("/lovable-uploads/2c635c03-6c47-4a5f-bd6a-ad109d6d2b5e.png");
+  const [backgroundImage, setBackgroundImage] = useState("/lovable-uploads/746a838f-3a9c-4d5c-8ae3-d0974bb2d6c6.png");
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const finalCounts = {

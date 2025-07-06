@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -17,12 +18,16 @@ const CounterSettingsDialog = ({ isOpen, onClose, currentImage, onImageChange }:
 
   const predefinedImages = [
     {
-      url: "/lovable-uploads/2c635c03-6c47-4a5f-bd6a-ad109d6d2b5e.png",
-      name: "Vintage Books & Watch"
+      url: "/lovable-uploads/746a838f-3a9c-4d5c-8ae3-d0974bb2d6c6.png",
+      name: "Crescent Moon & Stars"
     },
     {
-      url: "/lovable-uploads/fbcfdc66-e534-419b-ab4e-6c6f85db49cc.png", 
-      name: "Cave Background"
+      url: "/lovable-uploads/01058906-e800-4676-806d-281e2e540c85.png", 
+      name: "Mountain Night Sky"
+    },
+    {
+      url: "/lovable-uploads/717c993e-bfe9-4edd-83f1-b6216733359b.png",
+      name: "Ancient Parchment"
     }
   ];
 

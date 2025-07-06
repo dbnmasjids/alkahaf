@@ -10,66 +10,80 @@ const AudioSection = () => {
   const [playingTrack, setPlayingTrack] = useState(null);
 
   const speakers = [
-    { id: 1, name: "Sheikh Abdullah", tracks: 15, specialty: "Khutbah & Fiqh" },
-    { id: 2, name: "Dr. Muhammad Ali", tracks: 8, specialty: "Tafsir & Hadith" },
-    { id: 3, name: "Ustadh Omar", tracks: 12, specialty: "Youth & Modern Issues" },
-    { id: 4, name: "Sheikh Fatima", tracks: 6, specialty: "Women's Perspectives" }
+    { id: 1, name: "Moulana Imraan Kajee", tracks: 12, specialty: "Hadith & Fiqh", initials: "MIK", color: "bg-red-500" },
+    { id: 2, name: "Moulana Moosa Kajee", tracks: 15, specialty: "Tafsir & Spirituality", initials: "MMK", color: "bg-blue-500" },
+    { id: 3, name: "Moulana Bilal Valli", tracks: 8, specialty: "Youth Guidance", initials: "MBV", color: "bg-green-500" },
+    { id: 4, name: "Moulana Ahmed Mohamedy", tracks: 10, specialty: "Islamic Ethics", initials: "MAM", color: "bg-purple-500" },
+    { id: 5, name: "Moulana Abdurrahman Lambat", tracks: 7, specialty: "Quran Studies", initials: "MAL", color: "bg-orange-500" },
+    { id: 6, name: "Moulana Dawood Seedat", tracks: 9, specialty: "Islamic History", initials: "MDS", color: "bg-teal-500" },
+    { id: 7, name: "Moulana Ismail Bhayat", tracks: 6, specialty: "Prayer & Worship", initials: "MIB", color: "bg-pink-500" },
+    { id: 8, name: "Moulana Abdullah Khan", tracks: 11, specialty: "Family & Society", initials: "MAK", color: "bg-indigo-500" },
+    { id: 9, name: "Moulana Burhaan Mia", tracks: 5, specialty: "Contemporary Issues", initials: "MBM", color: "bg-yellow-500" },
+    { id: 10, name: "Moulana Abdullah Molvi", tracks: 8, specialty: "Spiritual Development", initials: "MAM", color: "bg-cyan-500" },
+    { id: 11, name: "Mufti Muhammad Desai", tracks: 14, specialty: "Islamic Jurisprudence", initials: "MMD", color: "bg-rose-500" },
+    { id: 12, name: "Mufti Radha ul Haq", tracks: 13, specialty: "Fatwa & Legal Issues", initials: "MRH", color: "bg-emerald-500" },
+    { id: 13, name: "Moulana Ridhwan Kajee", tracks: 9, specialty: "Community Relations", initials: "MRK", color: "bg-violet-500" },
+    { id: 14, name: "Moulana Shabbir Saloojee", tracks: 7, specialty: "Islamic Philosophy", initials: "MSS", color: "bg-amber-500" },
+    { id: 15, name: "Mufti Yusuf Desai", tracks: 12, specialty: "Sharia & Fiqh", initials: "MYD", color: "bg-lime-500" },
+    { id: 16, name: "Mufti Yaqub Vally", tracks: 10, specialty: "Islamic Finance", initials: "MYV", color: "bg-fuchsia-500" },
+    { id: 17, name: "Qari Ismail Desai", tracks: 16, specialty: "Quran Recitation", initials: "QID", color: "bg-sky-500" },
+    { id: 18, name: "Mufti Ebrahim Salejee", tracks: 11, specialty: "Hadith & Sunnah", initials: "MES", color: "bg-red-600" }
   ];
 
   const audioTracks = [
     {
       id: 1,
-      title: "Friday Khutbah: The Importance of Prayer",
-      speaker: "Sheikh Abdullah",
+      title: "The Importance of Sunnah in Daily Life",
+      speaker: "Moulana Imraan Kajee",
       speakerId: 1,
-      duration: "25:30",
-      topic: "Khutbah",
-      description: "A comprehensive discussion on the significance of prayer in Islam"
+      duration: "28:15",
+      topic: "Hadith",
+      description: "Understanding the role of prophetic traditions in modern Muslim life"
     },
     {
       id: 2,
-      title: "Tafsir of Surah Al-Fatiha",
-      speaker: "Dr. Muhammad Ali", 
+      title: "Tafsir of Surah Al-Mulk",
+      speaker: "Moulana Moosa Kajee", 
       speakerId: 2,
-      duration: "45:15",
+      duration: "42:30",
       topic: "Tafsir",
-      description: "Deep dive into the meanings of the opening chapter of the Quran"
+      description: "Deep exploration of the chapter of sovereignty in the Quran"
     },
     {
       id: 3,
-      title: "Youth and Islamic Values",
-      speaker: "Ustadh Omar",
+      title: "Youth and Islamic Identity",
+      speaker: "Moulana Bilal Valli",
       speakerId: 3,
-      duration: "32:45",
-      topic: "Youth Topics",
-      description: "Guidance for young Muslims navigating modern challenges"
+      duration: "35:20",
+      topic: "Youth Guidance",
+      description: "Navigating modern challenges while maintaining Islamic values"
     },
     {
       id: 4,
-      title: "The Power of Patience in Islam",
-      speaker: "Sheikh Abdullah",
-      speakerId: 1,
-      duration: "28:20",
-      topic: "Khutbah",
-      description: "Understanding sabr (patience) through Islamic teachings"
+      title: "Ethics in Business and Trade",
+      speaker: "Moulana Ahmed Mohamedy",
+      speakerId: 4,
+      duration: "31:45",
+      topic: "Islamic Ethics",
+      description: "Principles of honest trade and business in Islamic teachings"
     },
     {
       id: 5,
-      title: "Women in Early Islamic History",
-      speaker: "Sheikh Fatima",
-      speakerId: 4,
-      duration: "38:45",
-      topic: "Women's Perspectives",
-      description: "Stories of influential women in Islamic history"
+      title: "Beautiful Recitation of Surah Ar-Rahman",
+      speaker: "Qari Ismail Desai",
+      speakerId: 17,
+      duration: "15:30",
+      topic: "Quran Recitation",
+      description: "Melodious recitation of the chapter of the Most Merciful"
     },
     {
       id: 6,
-      title: "Hadith on Brotherhood",
-      speaker: "Dr. Muhammad Ali",
-      speakerId: 2,
-      duration: "35:10",
-      topic: "Hadith",
-      description: "Prophetic traditions on maintaining strong bonds with fellow Muslims"
+      title: "Islamic Finance and Modern Banking",
+      speaker: "Mufti Yaqub Vally",
+      speakerId: 16,
+      duration: "38:25",
+      topic: "Islamic Finance",
+      description: "Understanding halal and haram in contemporary financial systems"
     }
   ];
 
@@ -115,7 +129,7 @@ const AudioSection = () => {
             Audio Library
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Listen to khutbahs, lectures, and Qur'anic recitations from our scholars
+            Trusted Islamic audio advices — wherever you are.
           </p>
         </div>
         
@@ -132,7 +146,7 @@ const AudioSection = () => {
           </TabsList>
           
           <TabsContent value="speakers" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {speakers.map((speaker) => (
                 <Card 
                   key={speaker.id} 
@@ -140,11 +154,11 @@ const AudioSection = () => {
                   onClick={() => handleSpeakerClick(speaker)}
                 >
                   <CardContent className="p-4">
-                    <div className="flex items-center justify-center w-12 h-12 bg-dark-red/10 rounded-full mb-3">
-                      <User className="h-6 w-6 text-dark-red" />
+                    <div className={`flex items-center justify-center w-12 h-12 ${speaker.color} rounded-full mb-3 text-white font-bold text-sm`}>
+                      {speaker.initials}
                     </div>
-                    <h3 className="font-semibold text-foreground mb-1">{speaker.name}</h3>
-                    <p className="text-sm text-muted-foreground mb-2">{speaker.specialty}</p>
+                    <h3 className="font-semibold text-foreground mb-1 text-sm">{speaker.name}</h3>
+                    <p className="text-xs text-muted-foreground mb-2">{speaker.specialty}</p>
                     <p className="text-xs text-muted-foreground">{speaker.tracks} tracks</p>
                   </CardContent>
                 </Card>
