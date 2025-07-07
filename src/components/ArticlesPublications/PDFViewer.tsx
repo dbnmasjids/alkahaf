@@ -17,7 +17,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
 
   const handleDownload = () => {
     const link = document.createElement('a');
-    link.href = `/${pdfPath}`;
+    link.href = pdfPath;
     link.download = pdfPath.split('/').pop() || 'document.pdf';
     document.body.appendChild(link);
     link.click();
@@ -25,7 +25,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
   };
 
   const handleOpenInNewTab = () => {
-    window.open(`/${pdfPath}`, '_blank');
+    window.open(pdfPath, '_blank');
   };
 
   const handleIframeError = () => {
@@ -57,7 +57,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
         <div className="flex-1 border rounded-lg overflow-hidden bg-gray-100">
           {!viewerError ? (
             <iframe 
-              src={`/${pdfPath}#toolbar=1&navpanes=1&scrollbar=1&page=1&view=FitH`}
+              src={`${pdfPath}#toolbar=1&navpanes=1&scrollbar=1&page=1&view=FitH`}
               className="w-full h-full"
               title="PDF Viewer"
               onError={handleIframeError}

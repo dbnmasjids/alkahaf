@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -8,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
-import { Upload, Music, Plus, Image } from "lucide-react";
+import { Upload, Music, Plus, Image, User } from "lucide-react";
 
 interface AudioControlPanelProps {
   isOpen: boolean;
@@ -85,7 +86,7 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Music className="h-5 w-5" />
@@ -94,7 +95,7 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
         </DialogHeader>
         
         <Tabs defaultValue="audio" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-4">
+          <TabsList className="grid w-full grid-cols-3 mb-4">
             <TabsTrigger value="audio" className="flex items-center gap-2">
               <Music className="h-4 w-4" />
               Add Audio
@@ -102,6 +103,10 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
             <TabsTrigger value="background" className="flex items-center gap-2">
               <Image className="h-4 w-4" />
               Background
+            </TabsTrigger>
+            <TabsTrigger value="speakers" className="flex items-center gap-2">
+              <User className="h-4 w-4" />
+              Speaker Images
             </TabsTrigger>
           </TabsList>
 
@@ -168,18 +173,27 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
 
             <div>
               <Label htmlFor="audioFile">Upload Audio File</Label>
-              <div className="flex items-center gap-4">
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-gray-400 transition-colors">
+                <Upload className="h-8 w-8 mx-auto mb-2 text-gray-400" />
+                <p className="text-sm text-gray-600 mb-2">Choose an audio file or drag and drop</p>
                 <Input
                   id="audioFile"
                   type="file"
                   accept="audio/*"
                   onChange={handleFileUpload}
-                  className="flex-1"
+                  className="hidden"
                 />
-                <Button variant="outline" className="flex items-center gap-2">
-                  <Upload className="h-4 w-4" />
-                  Browse
+                <Button 
+                  variant="outline" 
+                  onClick={() => document.getElementById('audioFile')?.click()}
+                >
+                  Browse Files
                 </Button>
+                {formData.audioFile && (
+                  <p className="text-sm text-green-600 mt-2">
+                    Selected: {formData.audioFile.name}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -210,12 +224,12 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
               <>
                 <div>
                   <Label>Preset Background Images</Label>
-                  <div className="grid grid-cols-2 gap-2 mt-2">
+                  <div className="grid grid-cols-2 gap-3 mt-3">
                     {backgroundImages.map((image, index) => (
                       <div
                         key={index}
-                        className={`cursor-pointer border-2 rounded-lg overflow-hidden ${
-                          backgroundSettings.image === image ? 'border-primary' : 'border-border'
+                        className={`cursor-pointer border-2 rounded-lg overflow-hidden transition-all hover:scale-105 ${
+                          backgroundSettings.image === image ? 'border-primary ring-2 ring-primary/20' : 'border-border hover:border-primary/50'
                         }`}
                         onClick={() => onBackgroundSettingsChange({ ...backgroundSettings, image })}
                       >
@@ -226,18 +240,26 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
                 </div>
 
                 <div>
-                  <Label htmlFor="custom-image">Upload Custom Image</Label>
-                  <div className="flex items-center gap-4 mt-2">
+                  <Label>Upload Custom Background Image</Label>
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-gray-400 transition-colors mt-2">
+                    <Image className="h-12 w-12 mx-auto mb-3 text-gray-400" />
+                    <p className="text-sm text-gray-600 mb-3">
+                      Upload a custom background image for the audio section
+                    </p>
                     <Input
                       id="custom-image"
                       type="file"
                       accept="image/*"
                       onChange={handleImageUpload}
-                      className="flex-1"
+                      className="hidden"
                     />
-                    <Button variant="outline" className="flex items-center gap-2">
+                    <Button 
+                      variant="outline" 
+                      onClick={() => document.getElementById('custom-image')?.click()}
+                      className="flex items-center gap-2"
+                    >
                       <Upload className="h-4 w-4" />
-                      Browse
+                      Choose Image
                     </Button>
                   </div>
                 </div>
@@ -257,6 +279,46 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
                 </div>
               </>
             )}
+          </TabsContent>
+
+          <TabsContent value="speakers" className="space-y-4">
+            <div>
+              <Label>Add Images to Speaker Blocks</Label>
+              <p className="text-sm text-muted-foreground mb-4">
+                Upload an image that will be applied to all speaker blocks with a colored overlay matching each speaker's theme.
+              </p>
+              
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-gray-400 transition-colors">
+                <User className="h-12 w-12 mx-auto mb-3 text-gray-400" />
+                <p className="text-sm text-gray-600 mb-3">
+                  Choose an image for speaker blocks background
+                </p>
+                <Input
+                  id="speaker-image"
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                />
+                <Button 
+                  variant="outline" 
+                  onClick={() => document.getElementById('speaker-image')?.click()}
+                  className="flex items-center gap-2"
+                >
+                  <Upload className="h-4 w-4" />
+                  Upload Speaker Image
+                </Button>
+              </div>
+              
+              <div className="mt-4 p-4 bg-muted/50 rounded-lg">
+                <h4 className="font-medium mb-2">How it works:</h4>
+                <ul className="text-sm text-muted-foreground space-y-1">
+                  <li>• The same image will be used for all speaker blocks</li>
+                  <li>• Each speaker block will have a colored overlay matching their icon color</li>
+                  <li>• The overlay will be semi-transparent to show the image underneath</li>
+                  <li>• Speaker information will remain clearly visible on top</li>
+                </ul>
+              </div>
+            </div>
           </TabsContent>
         </Tabs>
       </DialogContent>

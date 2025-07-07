@@ -1,17 +1,20 @@
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
   const quickLinks = [
-    { name: "Home", href: "#home" },
     { name: "Articles", href: "#articles" },
+    { name: "Publications", href: "#articles" },
     { name: "Audio", href: "#audio" },
-    { name: "Publications", href: "#publications" },
-    { name: "Programs", href: "#programs" },
-    { name: "Welfare", href: "#welfare" },
-    { name: "About", href: "#about" },
-    { name: "Contact", href: "#contact" }
+    { name: "Notices", href: "#notices" },
+    { name: "Welfare", href: "#welfare" }
+  ];
+
+  const stayConnectedLinks = [
+    { name: "About", href: "#newsletter" },
+    { name: "Contact", href: "#newsletter" }
   ];
 
   const socialLinks = [
@@ -83,8 +86,8 @@ const Footer = () => {
                 <Mail className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-sm text-primary-foreground/80">Email</p>
-                  <a href="mailto:info@alkahafpublications.org" className="text-sm font-medium hover:text-secondary transition-colors duration-200">
-                    info@alkahafpublications.org
+                  <a href="mailto:alkahafpublications@gmail.com" className="text-sm font-medium hover:text-secondary transition-colors duration-200">
+                    alkahafpublications@gmail.com
                   </a>
                 </div>
               </li>
@@ -92,8 +95,8 @@ const Footer = () => {
                 <Phone className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-sm text-primary-foreground/80">Phone</p>
-                  <a href="tel:+260123456789" className="text-sm font-medium hover:text-secondary transition-colors duration-200">
-                    +260 123 456 789
+                  <a href="tel:+260777542408" className="text-sm font-medium hover:text-secondary transition-colors duration-200">
+                    +260: 777 542 408
                   </a>
                 </div>
               </li>
@@ -109,9 +112,21 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Newsletter Signup */}
+          {/* Stay Connected */}
           <div>
-            <h4 className="text-lg font-semibold mb-6">Newsletter</h4>
+            <h4 className="text-lg font-semibold mb-6">Stay Connected</h4>
+            <ul className="space-y-3 mb-4">
+              {stayConnectedLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200 text-sm"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <p className="text-primary-foreground/80 text-sm mb-4">
               Subscribe to receive our latest content and updates.
             </p>

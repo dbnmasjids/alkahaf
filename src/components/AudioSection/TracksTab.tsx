@@ -31,21 +31,21 @@ interface TracksTabProps {
 const TracksTab = ({ selectedSpeaker, tracks, playingTrack, onBackToSpeakers, onTrackPlay }: TracksTabProps) => {
   const getTopicColors = (topic: string) => {
     const colors: { [key: string]: { bg: string; border: string } } = {
-      'Hadith': { bg: 'bg-blue-50', border: 'border-blue-400' },
-      'Tafsir': { bg: 'bg-green-50', border: 'border-green-400' },
-      'Youth Guidance': { bg: 'bg-purple-50', border: 'border-purple-400' },
-      'Islamic Ethics': { bg: 'bg-orange-50', border: 'border-orange-400' },
-      'Quran Recitation': { bg: 'bg-emerald-50', border: 'border-emerald-400' },
-      'Islamic Finance': { bg: 'bg-teal-50', border: 'border-teal-400' },
-      'Spirituality': { bg: 'bg-indigo-50', border: 'border-indigo-400' },
-      'Fiqh': { bg: 'bg-rose-50', border: 'border-rose-400' },
-      'Islamic History': { bg: 'bg-amber-50', border: 'border-amber-400' },
-      'Prayer & Worship': { bg: 'bg-cyan-50', border: 'border-cyan-400' },
-      'Family & Society': { bg: 'bg-pink-50', border: 'border-pink-400' },
-      'Contemporary Issues': { bg: 'bg-slate-50', border: 'border-slate-400' },
-      'Spiritual Development': { bg: 'bg-violet-50', border: 'border-violet-400' }
+      'Hadith': { bg: 'bg-blue-100/70', border: 'border-blue-500' },
+      'Tafsir': { bg: 'bg-green-100/70', border: 'border-green-500' },
+      'Youth Guidance': { bg: 'bg-purple-100/70', border: 'border-purple-500' },
+      'Islamic Ethics': { bg: 'bg-orange-100/70', border: 'border-orange-500' },
+      'Quran Recitation': { bg: 'bg-emerald-100/70', border: 'border-emerald-500' },
+      'Islamic Finance': { bg: 'bg-teal-100/70', border: 'border-teal-500' },
+      'Spirituality': { bg: 'bg-indigo-100/70', border: 'border-indigo-500' },
+      'Fiqh': { bg: 'bg-rose-100/70', border: 'border-rose-500' },
+      'Islamic History': { bg: 'bg-amber-100/70', border: 'border-amber-500' },
+      'Prayer & Worship': { bg: 'bg-cyan-100/70', border: 'border-cyan-500' },
+      'Family & Society': { bg: 'bg-pink-100/70', border: 'border-pink-500' },
+      'Contemporary Issues': { bg: 'bg-slate-100/70', border: 'border-slate-500' },
+      'Spiritual Development': { bg: 'bg-violet-100/70', border: 'border-violet-500' }
     };
-    return colors[topic] || { bg: 'bg-gray-50', border: 'border-gray-400' };
+    return colors[topic] || { bg: 'bg-gray-100/70', border: 'border-gray-500' };
   };
 
   return (
