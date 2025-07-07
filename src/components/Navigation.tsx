@@ -37,8 +37,14 @@ const Navigation = () => {
               className="h-10 w-auto"
             />
             <div className="hidden sm:block">
-              <h1 className="text-lg font-bold text-primary font-sf-pro">Al Kaḥaf</h1>
-              <p className="text-xs text-muted-foreground">Publications</p>
+              <h1 className="text-xl font-bold text-primary font-sf-pro">Al Kaḥaf</h1>
+              <p className="hidden md:block text-sm text-muted-foreground leading-tight">
+                Wisdom for the Mind, Light for the Soul
+              </p>
+              <div className="md:hidden">
+                <p className="text-xs text-muted-foreground leading-tight">Wisdom for the Mind,</p>
+                <p className="text-xs text-muted-foreground leading-tight">Light for the Soul</p>
+              </div>
             </div>
           </div>
 
@@ -53,17 +59,6 @@ const Navigation = () => {
                 {item.name}
               </button>
             ))}
-          </div>
-
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Button 
-              variant="default" 
-              className="bg-gradient-accent hover:scale-105 transition-transform duration-200"
-              onClick={() => scrollToSection("#welfare")}
-            >
-              Donate
-            </Button>
           </div>
 
           {/* Mobile Menu Trigger */}
@@ -83,7 +78,8 @@ const Navigation = () => {
                   />
                   <div>
                     <h1 className="text-lg font-bold text-primary">Al Kaḥaf</h1>
-                    <p className="text-xs text-muted-foreground">Publications</p>
+                    <p className="text-xs text-muted-foreground">Wisdom for the Mind,</p>
+                    <p className="text-xs text-muted-foreground">Light for the Soul</p>
                   </div>
                 </div>
                 
@@ -96,13 +92,6 @@ const Navigation = () => {
                     {item.name}
                   </button>
                 ))}
-                
-                <Button 
-                  className="mt-6 bg-gradient-accent w-full"
-                  onClick={() => scrollToSection("#welfare")}
-                >
-                  Donate
-                </Button>
               </div>
             </SheetContent>
           </Sheet>

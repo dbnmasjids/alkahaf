@@ -1,0 +1,72 @@
+
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Eye, Download, User } from "lucide-react";
+
+interface Publication {
+  id: number;
+  title: string;
+  author: string;
+  description: string;
+  pages: number;
+  format: string;
+  size: string;
+  category: string;
+  pdfFile: string;
+}
+
+interface PublicationsTabProps {
+  publications: Publication[];
+  onViewPDF: (pdfPath: string) => void;
+}
+
+const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {publications.map((publication) => (
+        <Card key={publication.id} className="group hover:shadow-hover transition-all duration-300 cursor-pointer">
+          <CardContent className="p-6">
+            <div className="mb-4">
+              <span className="inline-block px-2 py-1 text-xs font-medium bg-secondary/10 text-secondary rounded-full mb-2">
+                {publication.category}
+              </span>
+              <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                {publication.title}
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                {publication.description}
+              </p>
+              <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2">
+                <User className="h-3 w-3" />
+                <span>{publication.author}</span>
+              </div>
+            </div>
+            
+            <div className="flex justify-between text-xs text-muted-foreground mb-4">
+              <span>{publication.pages} pages</span>
+              <span>{publication.format} • {publication.size}</span>
+            </div>
+            
+            <div className="flex gap-2">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                className="flex-1"
+                onClick={() => onViewPDF(publication.pdfFile)}
+              >
+                <Eye className="h-3 w-3 mr-2" />
+                Preview
+              </Button>
+              <Button size="sm" className="flex-1 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <Download className="h-3 w-3 mr-2" />
+                Download
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+};
+
+export default PublicationsTab;

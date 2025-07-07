@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -33,16 +33,34 @@ const NoticesSection = () => {
     setCurrentSlide((prev) => (prev - 1 + notices.length) % notices.length);
   };
 
-  const getSlideStyle = (index: number) => {
-    const diff = index - currentSlide;
-    if (diff === 0) {
-      return "transform: translateX(-50%) translateZ(0px) rotateY(0deg) scale(1); z-index: 10; opacity: 1;";
-    } else if (diff === 1 || diff === -(notices.length - 1)) {
-      return "transform: translateX(-20%) translateZ(-200px) rotateY(-25deg) scale(0.8); z-index: 5; opacity: 0.7;";
-    } else {
-      return "transform: translateX(-80%) translateZ(-200px) rotateY(25deg) scale(0.8); z-index: 5; opacity: 0.7;";
-    }
+  const updateSlider = () => {
+    const slides = document.querySelectorAll('.slider-card');
+    slides.forEach((slide, index) => {
+      const offset = index - currentSlide;
+      const slideElement = slide as HTMLElement;
+
+      if (offset === 0) {
+        slideElement.style.transform = 'translateX(-50%) translateZ(0px) rotateY(0deg) scale(1)';
+        slideElement.style.zIndex = '10';
+        slideElement.style.opacity = '1';
+      } else if (offset === 1) {
+        slideElement.style.transform = 'translateX(-20%) translateZ(-200px) rotateY(-25deg) scale(0.8)';
+        slideElement.style.zIndex = '5';
+        slideElement.style.opacity = '0.7';
+      } else if (offset === -1) {
+        slideElement.style.transform = 'translateX(-80%) translateZ(-200px) rotateY(25deg) scale(0.8)';
+        slideElement.style.zIndex = '5';
+        slideElement.style.opacity = '0.7';
+      } else {
+        slideElement.style.opacity = '0';
+        slideElement.style.zIndex = '0';
+      }
+    });
   };
+
+  useEffect(() => {
+    updateSlider();
+  }, [currentSlide]);
 
   return (
     <section id="notices" className="py-20 bg-accent/30 border-b-[3px] border-border">
@@ -80,8 +98,7 @@ const NoticesSection = () => {
                 {notices.map((notice, index) => (
                   <div
                     key={notice.id}
-                    className="absolute left-1/2 transition-all duration-700 ease-out cursor-pointer"
-                    style={{ [Symbol.for('style')]: getSlideStyle(index) }}
+                    className="slider-card absolute left-1/2 transition-all duration-700 ease-out cursor-pointer"
                   >
                     <div className="bg-background rounded-xl shadow-elegant overflow-hidden w-80 h-80">
                       <img 

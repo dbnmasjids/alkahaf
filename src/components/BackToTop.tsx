@@ -35,6 +35,7 @@ const BackToTop = () => {
           size="icon"
         >
           <ArrowUp className="h-5 w-5" />
+          <span className="sr-only">Back to top</span>
         </Button>
       )}
     </>
