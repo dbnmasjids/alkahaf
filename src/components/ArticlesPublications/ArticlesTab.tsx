@@ -20,13 +20,30 @@ interface ArticlesTabProps {
 }
 
 const ArticlesTab = ({ articles, onViewPDF }: ArticlesTabProps) => {
+  const getCategoryBadgeColor = (category: string) => {
+    const colors: { [key: string]: string } = {
+      'Spirituality': 'bg-indigo-600 text-white',
+      'Finance': 'bg-emerald-600 text-white',
+      'Ramadan': 'bg-purple-600 text-white',
+      'Dhikr': 'bg-blue-600 text-white',
+      'Islamic Ethics': 'bg-orange-600 text-white',
+      'Quran Studies': 'bg-green-600 text-white',
+      'Fiqh': 'bg-rose-600 text-white',
+      'Biography': 'bg-teal-600 text-white',
+      'History': 'bg-amber-600 text-white',
+      'Islamic Jurisprudence': 'bg-cyan-600 text-white',
+      'Contemporary Issues': 'bg-slate-600 text-white'
+    };
+    return colors[category] || 'bg-gray-600 text-white';
+  };
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {articles.map((article) => (
         <Card key={article.id} className="group hover:shadow-hover transition-all duration-300 cursor-pointer">
           <CardContent className="p-6">
             <div className="mb-4">
-              <span className="inline-block px-2 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full mb-2">
+              <span className={`inline-block px-3 py-1 text-xs font-medium rounded-full mb-2 ${getCategoryBadgeColor(article.category)}`}>
                 {article.category}
               </span>
               <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">

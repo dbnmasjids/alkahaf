@@ -82,6 +82,7 @@ export default {
 				'arabic': ['Noto Sans Arabic', 'sans-serif'],
 				'inter': ['Inter', 'sans-serif'],
 				'sf-pro': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Helvetica Neue', 'sans-serif'],
+				'poppins': ['Poppins', 'sans-serif'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

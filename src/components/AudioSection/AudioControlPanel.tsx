@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -59,6 +58,18 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
     const file = event.target.files?.[0];
     if (file) {
       setFormData({ ...formData, audioFile: file });
+    }
+  };
+
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const imageDataUrl = e.target?.result as string;
+        onBackgroundSettingsChange({ ...backgroundSettings, image: imageDataUrl });
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -198,7 +209,7 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
             {backgroundSettings.enabled && (
               <>
                 <div>
-                  <Label>Background Images</Label>
+                  <Label>Preset Background Images</Label>
                   <div className="grid grid-cols-2 gap-2 mt-2">
                     {backgroundImages.map((image, index) => (
                       <div
@@ -211,6 +222,23 @@ const AudioControlPanel = ({ isOpen, onClose, onAddAudio, backgroundSettings, on
                         <img src={image} alt={`Background ${index + 1}`} className="w-full h-20 object-cover" />
                       </div>
                     ))}
+                  </div>
+                </div>
+
+                <div>
+                  <Label htmlFor="custom-image">Upload Custom Image</Label>
+                  <div className="flex items-center gap-4 mt-2">
+                    <Input
+                      id="custom-image"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="flex-1"
+                    />
+                    <Button variant="outline" className="flex items-center gap-2">
+                      <Upload className="h-4 w-4" />
+                      Browse
+                    </Button>
                   </div>
                 </div>
 

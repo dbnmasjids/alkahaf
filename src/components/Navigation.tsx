@@ -1,8 +1,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,76 +25,73 @@ const Navigation = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border transition-all duration-300">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center space-x-3">
-            <img 
-              src="/lovable-uploads/9420232f-9127-4050-b828-1bc4c77ccbf7.png" 
-              alt="Al Kahaf Publications" 
-              className="h-10 w-auto"
-            />
-            <div className="hidden sm:block">
-              <h1 className="text-xl font-bold text-primary font-sf-pro">Al Kaḥaf</h1>
-              <p className="hidden md:block text-sm text-muted-foreground leading-tight">
-                Wisdom for the Mind, Light for the Soul
-              </p>
+          <div className="flex items-center space-x-2">
+            <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary/80 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-lg">AK</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-lg md:text-xl text-primary leading-tight">AL KAHF</span>
+              <div className="hidden md:block">
+                <span className="text-xs md:text-sm text-muted-foreground font-medium">PUBLICATIONS</span>
+              </div>
               <div className="md:hidden">
-                <p className="text-xs text-muted-foreground leading-tight">Wisdom for the Mind,</p>
-                <p className="text-xs text-muted-foreground leading-tight">Light for the Soul</p>
+                <div className="text-xs text-muted-foreground font-medium">
+                  <div>Wisdom for the Mind,</div>
+                  <div>Light for the Soul</div>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
-                className="text-foreground hover:text-primary transition-colors duration-200 font-medium text-sm"
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.name}
               </button>
             ))}
           </div>
 
-          {/* Mobile Menu Trigger */}
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="lg:hidden">
-              <Button variant="ghost" size="sm">
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-80">
-              <div className="flex flex-col space-y-4 mt-8">
-                <div className="flex items-center space-x-3 pb-4 border-b border-border">
-                  <img 
-                    src="/lovable-uploads/9420232f-9127-4050-b828-1bc4c77ccbf7.png" 
-                    alt="Al Kahaf Publications" 
-                    className="h-8 w-auto"
-                  />
-                  <div>
-                    <h1 className="text-lg font-bold text-primary">Al Kaḥaf</h1>
-                    <p className="text-xs text-muted-foreground">Wisdom for the Mind,</p>
-                    <p className="text-xs text-muted-foreground">Light for the Soul</p>
-                  </div>
-                </div>
-                
-                {navItems.map((item) => (
-                  <button
-                    key={item.name}
-                    onClick={() => scrollToSection(item.href)}
-                    className="block py-2 text-foreground hover:text-primary transition-colors duration-200 font-medium text-left"
-                  >
-                    {item.name}
-                  </button>
-                ))}
-              </div>
-            </SheetContent>
-          </Sheet>
+          {/* Mobile menu button */}
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </Button>
+          </div>
         </div>
+
+        {/* Mobile Navigation */}
+        {isOpen && (
+          <div className="md:hidden py-4 border-t border-border">
+            <div className="flex flex-col space-y-4">
+              {navItems.map((item) => (
+                <button
+                  key={item.name}
+                  onClick={() => scrollToSection(item.href)}
+                  className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {item.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </nav>
   );

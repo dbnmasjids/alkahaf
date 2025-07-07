@@ -21,13 +21,35 @@ interface PublicationsTabProps {
 }
 
 const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
+  const getCategoryBadgeColor = (category: string) => {
+    const colors: { [key: string]: string } = {
+      'Islamic Ethics': 'bg-orange-600 text-white',
+      'Quran Studies': 'bg-green-600 text-white',
+      'Fiqh': 'bg-rose-600 text-white',
+      'Biography': 'bg-teal-600 text-white',
+      'History': 'bg-amber-600 text-white',
+      'Spirituality': 'bg-indigo-600 text-white',
+      'Contemporary Issues': 'bg-slate-600 text-white'
+    };
+    return colors[category] || 'bg-gray-600 text-white';
+  };
+
+  const handleDownload = (pdfFile: string) => {
+    const link = document.createElement('a');
+    link.href = `/${pdfFile}`;
+    link.download = pdfFile.split('/').pop() || 'document.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {publications.map((publication) => (
         <Card key={publication.id} className="group hover:shadow-hover transition-all duration-300 cursor-pointer">
           <CardContent className="p-6">
             <div className="mb-4">
-              <span className="inline-block px-2 py-1 text-xs font-medium bg-secondary/10 text-secondary rounded-full mb-2">
+              <span className={`inline-block px-3 py-1 text-xs font-medium rounded-full mb-2 ${getCategoryBadgeColor(publication.category)}`}>
                 {publication.category}
               </span>
               <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
@@ -57,7 +79,11 @@ const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
                 <Eye className="h-3 w-3 mr-2" />
                 Preview
               </Button>
-              <Button size="sm" className="flex-1 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              <Button 
+                size="sm" 
+                className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+                onClick={() => handleDownload(publication.pdfFile)}
+              >
                 <Download className="h-3 w-3 mr-2" />
                 Download
               </Button>
