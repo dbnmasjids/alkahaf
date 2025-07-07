@@ -3,11 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Target, Users, Grid3X3, List, Info, TrendingUp } from "lucide-react";
 import { useState } from "react";
+import WelfareControlPanel from "./WelfareControlPanel";
 
 const WelfareSection = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
   
-  const projects = [
+  const [projects, setProjects] = useState([
     {
       id: 1,
       title: "Ramadhaan - Iftaari Feeding Project",
@@ -38,10 +40,22 @@ const WelfareSection = () => {
       supporters: 28,
       progress: 71
     }
-  ];
+  ]);
+
+  const handleAddProject = (projectData) => {
+    const newProject = {
+      id: projects.length + 1,
+      ...projectData
+    };
+    setProjects([...projects, newProject]);
+  };
 
   return (
-    <section id="welfare" className="py-20 bg-accent/20 border-b-[3px] border-border">
+    <section 
+      id="welfare" 
+      className="py-20 bg-accent/20 border-b-[3px] border-border cursor-pointer"
+      onDoubleClick={() => setIsControlPanelOpen(true)}
+    >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
@@ -158,6 +172,12 @@ const WelfareSection = () => {
             ))}
           </div>
         )}
+
+        <WelfareControlPanel
+          isOpen={isControlPanelOpen}
+          onClose={() => setIsControlPanelOpen(false)}
+          onAddProject={handleAddProject}
+        />
       </div>
     </section>
   );

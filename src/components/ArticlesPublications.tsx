@@ -1,11 +1,13 @@
-
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { BookOpen, Download, Eye, Clock, User } from "lucide-react";
+import { useState } from "react";
+import InsightsControlPanel from "./InsightsControlPanel";
 
 const ArticlesPublications = () => {
-  const articles = [
+  const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
+  const [articles, setArticles] = useState([
     {
       id: 1,
       title: "Tahajjud: An Obsession with Night Prayer",
@@ -46,9 +48,9 @@ const ArticlesPublications = () => {
       publishDate: "2024-01-01",
       pdfFile: "Virtues of Reciting Hasbiyallah Daily Poster.pdf"
     }
-  ];
+  ]);
 
-  const publications = [
+  const [publications, setPublications] = useState([
     {
       id: 1,
       title: "Chastity and Modesty",
@@ -115,10 +117,43 @@ const ArticlesPublications = () => {
       category: "Spirituality",
       pdfFile: "ebooks/The Importance of Pious Company .pdf"
     }
-  ];
+  ]);
+
+  const handleAddContent = (contentData) => {
+    if (contentData.type === "article") {
+      const newArticle = {
+        id: articles.length + 1,
+        title: contentData.title,
+        author: contentData.author,
+        excerpt: contentData.description,
+        readTime: "5 min read",
+        category: contentData.category,
+        publishDate: new Date().toISOString().split('T')[0],
+        pdfFile: contentData.pdfFile?.name || ""
+      };
+      setArticles([...articles, newArticle]);
+    } else {
+      const newPublication = {
+        id: publications.length + 1,
+        title: contentData.title,
+        author: contentData.author,
+        description: contentData.description,
+        pages: parseInt(contentData.pages) || 0,
+        format: "PDF",
+        size: contentData.size,
+        category: contentData.category,
+        pdfFile: contentData.pdfFile?.name || ""
+      };
+      setPublications([...publications, newPublication]);
+    }
+  };
 
   return (
-    <section id="articles" className="py-20 bg-muted/30 border-b-[3px] border-border">
+    <section 
+      id="articles" 
+      className="py-20 bg-muted/30 border-b-[3px] border-border cursor-pointer"
+      onDoubleClick={() => setIsControlPanelOpen(true)}
+    >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
@@ -221,6 +256,12 @@ const ArticlesPublications = () => {
             </div>
           </TabsContent>
         </Tabs>
+        
+        <InsightsControlPanel
+          isOpen={isControlPanelOpen}
+          onClose={() => setIsControlPanelOpen(false)}
+          onAddContent={handleAddContent}
+        />
       </div>
     </section>
   );

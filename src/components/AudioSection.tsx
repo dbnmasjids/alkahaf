@@ -3,11 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Play, Pause, Clock, User, Users, Music } from "lucide-react";
 import { useState } from "react";
+import AudioControlPanel from "./AudioControlPanel";
 
 const AudioSection = () => {
   const [activeTab, setActiveTab] = useState("speakers");
   const [selectedSpeaker, setSelectedSpeaker] = useState(null);
   const [playingTrack, setPlayingTrack] = useState(null);
+  const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
 
   const speakers = [
     { id: 1, name: "Moulana Imraan Kajee", tracks: 12, specialty: "Hadith & Fiqh", initials: "MIK", color: "bg-red-500" },
@@ -30,7 +32,7 @@ const AudioSection = () => {
     { id: 18, name: "Mufti Ebrahim Salejee", tracks: 11, specialty: "Hadith & Sunnah", initials: "MES", color: "bg-red-600" }
   ];
 
-  const audioTracks = [
+  const [audioTracks, setAudioTracks] = useState([
     {
       id: 1,
       title: "The Importance of Sunnah in Daily Life",
@@ -85,7 +87,7 @@ const AudioSection = () => {
       topic: "Islamic Finance",
       description: "Understanding halal and haram in contemporary financial systems"
     }
-  ];
+  ]);
 
   const handleSpeakerClick = (speaker) => {
     setSelectedSpeaker(speaker);
@@ -94,6 +96,19 @@ const AudioSection = () => {
 
   const handleTrackPlay = (trackId) => {
     setPlayingTrack(playingTrack === trackId ? null : trackId);
+  };
+
+  const handleAddAudio = (audioData) => {
+    const newTrack = {
+      id: audioTracks.length + 1,
+      title: audioData.title,
+      speaker: audioData.speaker,
+      speakerId: speakers.find(s => s.name === audioData.speaker)?.id || 1,
+      duration: audioData.duration,
+      topic: audioData.topic,
+      description: audioData.description
+    };
+    setAudioTracks([...audioTracks, newTrack]);
   };
 
   const getFilteredTracks = () => {
@@ -122,7 +137,11 @@ const AudioSection = () => {
   );
 
   return (
-    <section id="audio" className="py-20 bg-background border-b-[3px] border-border">
+    <section 
+      id="audio" 
+      className="py-20 bg-background border-b-[3px] border-border cursor-pointer"
+      onDoubleClick={() => setIsControlPanelOpen(true)}
+    >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
@@ -239,6 +258,12 @@ const AudioSection = () => {
             </div>
           </TabsContent>
         </Tabs>
+
+        <AudioControlPanel
+          isOpen={isControlPanelOpen}
+          onClose={() => setIsControlPanelOpen(false)}
+          onAddAudio={handleAddAudio}
+        />
       </div>
     </section>
   );
