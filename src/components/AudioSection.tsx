@@ -12,24 +12,24 @@ const AudioSection = () => {
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
 
   const speakers = [
-    { id: 1, name: "Moulana Imraan Kajee", tracks: 12, specialty: "Hadith & Fiqh", initials: "MIK", color: "bg-red-500" },
-    { id: 2, name: "Moulana Moosa Kajee", tracks: 15, specialty: "Tafsir & Spirituality", initials: "MMK", color: "bg-blue-500" },
-    { id: 3, name: "Moulana Bilal Valli", tracks: 8, specialty: "Youth Guidance", initials: "MBV", color: "bg-green-500" },
-    { id: 4, name: "Moulana Ahmed Mohamedy", tracks: 10, specialty: "Islamic Ethics", initials: "MAM", color: "bg-purple-500" },
-    { id: 5, name: "Moulana Abdurrahman Lambat", tracks: 7, specialty: "Quran Studies", initials: "MAL", color: "bg-orange-500" },
-    { id: 6, name: "Moulana Dawood Seedat", tracks: 9, specialty: "Islamic History", initials: "MDS", color: "bg-teal-500" },
-    { id: 7, name: "Moulana Ismail Bhayat", tracks: 6, specialty: "Prayer & Worship", initials: "MIB", color: "bg-pink-500" },
-    { id: 8, name: "Moulana Abdullah Khan", tracks: 11, specialty: "Family & Society", initials: "MAK", color: "bg-indigo-500" },
-    { id: 9, name: "Moulana Burhaan Mia", tracks: 5, specialty: "Contemporary Issues", initials: "MBM", color: "bg-yellow-500" },
-    { id: 10, name: "Moulana Abdullah Molvi", tracks: 8, specialty: "Spiritual Development", initials: "MAM", color: "bg-cyan-500" },
-    { id: 11, name: "Mufti Muhammad Desai", tracks: 14, specialty: "Islamic Jurisprudence", initials: "MMD", color: "bg-rose-500" },
-    { id: 12, name: "Mufti Radha ul Haq", tracks: 13, specialty: "Fatwa & Legal Issues", initials: "MRH", color: "bg-emerald-500" },
-    { id: 13, name: "Moulana Ridhwan Kajee", tracks: 9, specialty: "Community Relations", initials: "MRK", color: "bg-violet-500" },
-    { id: 14, name: "Moulana Shabbir Saloojee", tracks: 7, specialty: "Islamic Philosophy", initials: "MSS", color: "bg-amber-500" },
-    { id: 15, name: "Mufti Yusuf Desai", tracks: 12, specialty: "Sharia & Fiqh", initials: "MYD", color: "bg-lime-500" },
-    { id: 16, name: "Mufti Yaqub Vally", tracks: 10, specialty: "Islamic Finance", initials: "MYV", color: "bg-fuchsia-500" },
-    { id: 17, name: "Qari Ismail Desai", tracks: 16, specialty: "Quran Recitation", initials: "QID", color: "bg-sky-500" },
-    { id: 18, name: "Mufti Ebrahim Salejee", tracks: 11, specialty: "Hadith & Sunnah", initials: "MES", color: "bg-red-600" }
+    { id: 1, name: "Moulana Imraan Kajee", tracks: 12, specialty: "Hadith & Fiqh", initials: "MIK", color: "from-slate-600 to-slate-700" },
+    { id: 2, name: "Moulana Moosa Kajee", tracks: 15, specialty: "Tafsir & Spirituality", initials: "MMK", color: "from-stone-600 to-stone-700" },
+    { id: 3, name: "Moulana Bilal Valli", tracks: 8, specialty: "Youth Guidance", initials: "MBV", color: "from-zinc-600 to-zinc-700" },
+    { id: 4, name: "Moulana Ahmed Mohamedy", tracks: 10, specialty: "Islamic Ethics", initials: "MAM", color: "from-gray-600 to-gray-700" },
+    { id: 5, name: "Moulana Abdurrahman Lambat", tracks: 7, specialty: "Quran Studies", initials: "MAL", color: "from-neutral-600 to-neutral-700" },
+    { id: 6, name: "Moulana Dawood Seedat", tracks: 9, specialty: "Islamic History", initials: "MDS", color: "from-slate-700 to-slate-800" },
+    { id: 7, name: "Moulana Ismail Bhayat", tracks: 6, specialty: "Prayer & Worship", initials: "MIB", color: "from-stone-700 to-stone-800" },
+    { id: 8, name: "Moulana Abdullah Khan", tracks: 11, specialty: "Family & Society", initials: "MAK", color: "from-zinc-700 to-zinc-800" },
+    { id: 9, name: "Moulana Burhaan Mia", tracks: 5, specialty: "Contemporary Issues", initials: "MBM", color: "from-gray-700 to-gray-800" },
+    { id: 10, name: "Moulana Abdullah Molvi", tracks: 8, specialty: "Spiritual Development", initials: "MAM", color: "from-neutral-700 to-neutral-800" },
+    { id: 11, name: "Mufti Muhammad Desai", tracks: 14, specialty: "Islamic Jurisprudence", initials: "MMD", color: "from-slate-500 to-slate-600" },
+    { id: 12, name: "Mufti Radha ul Haq", tracks: 13, specialty: "Fatwa & Legal Issues", initials: "MRH", color: "from-stone-500 to-stone-600" },
+    { id: 13, name: "Moulana Ridhwan Kajee", tracks: 9, specialty: "Community Relations", initials: "MRK", color: "from-zinc-500 to-zinc-600" },
+    { id: 14, name: "Moulana Shabbir Saloojee", tracks: 7, specialty: "Islamic Philosophy", initials: "MSS", color: "from-gray-500 to-gray-600" },
+    { id: 15, name: "Mufti Yusuf Desai", tracks: 12, specialty: "Sharia & Fiqh", initials: "MYD", color: "from-neutral-500 to-neutral-600" },
+    { id: 16, name: "Mufti Yaqub Vally", tracks: 10, specialty: "Islamic Finance", initials: "MYV", color: "from-slate-800 to-slate-900" },
+    { id: 17, name: "Qari Ismail Desai", tracks: 16, specialty: "Quran Recitation", initials: "QID", color: "from-stone-800 to-stone-900" },
+    { id: 18, name: "Mufti Ebrahim Salejee", tracks: 11, specialty: "Hadith & Sunnah", initials: "MES", color: "from-zinc-800 to-zinc-900" }
   ];
 
   const [audioTracks, setAudioTracks] = useState([
@@ -169,11 +169,11 @@ const AudioSection = () => {
               {speakers.map((speaker) => (
                 <Card 
                   key={speaker.id} 
-                  className="group hover:shadow-hover transition-all duration-300 cursor-pointer"
+                  className="group hover:shadow-hover transition-all duration-300 cursor-pointer border-[1px] hover:border-primary/30"
                   onClick={() => handleSpeakerClick(speaker)}
                 >
                   <CardContent className="p-4">
-                    <div className={`flex items-center justify-center w-12 h-12 ${speaker.color} rounded-full mb-3 text-white font-bold text-sm`}>
+                    <div className={`flex items-center justify-center w-12 h-12 bg-gradient-to-br ${speaker.color} rounded-lg mb-3 text-white font-bold text-sm shadow-md ring-2 ring-white/20`}>
                       {speaker.initials}
                     </div>
                     <h3 className="font-semibold text-foreground mb-1 text-sm">{speaker.name}</h3>

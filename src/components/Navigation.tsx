@@ -1,37 +1,29 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { name: "Home", href: "#home" },
-    { 
-      name: "Articles", 
-      href: "#articles",
-      submenu: ["Tafsīr", "Seerah", "Youth Topics", "Women's Perspectives", "Society & Culture"]
-    },
-    { 
-      name: "Publications", 
-      href: "#publications",
-      submenu: ["Books", "Booklets", "Pamphlets", "Translations"]
-    },
+    { name: "Articles", href: "#articles" },
+    { name: "Publications", href: "#articles" },
     { name: "Audio", href: "#audio" },
-    { 
-      name: "Programs", 
-      href: "#programs",
-      submenu: ["Weekly Halaqahs", "Webinars", "Youth Camps", "Ramadan Activities"]
-    },
-    { 
-      name: "Welfare", 
-      href: "#welfare",
-      submenu: ["Ongoing Projects", "Completed Projects", "Donate"]
-    },
-    { name: "About", href: "#about" },
-    { name: "Contact", href: "#contact" }
+    { name: "Notices", href: "#notices" },
+    { name: "Welfare", href: "#welfare" },
+    { name: "About", href: "#newsletter" },
+    { name: "Contact", href: "#newsletter" }
   ];
+
+  const scrollToSection = (href: string) => {
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsOpen(false);
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border transition-all duration-300">
@@ -53,33 +45,23 @@ const Navigation = () => {
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-8">
             {navItems.map((item) => (
-              <div key={item.name} className="relative group">
-                <a
-                  href={item.href}
-                  className="text-foreground hover:text-primary transition-colors duration-200 font-medium text-sm"
-                >
-                  {item.name}
-                </a>
-                {item.submenu && (
-                  <div className="absolute top-full left-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-elegant opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                    {item.submenu.map((subItem) => (
-                      <a
-                        key={subItem}
-                        href={`${item.href}/${subItem.toLowerCase().replace(/\s+/g, '-')}`}
-                        className="block px-4 py-2 text-sm text-foreground hover:bg-accent hover:text-accent-foreground first:rounded-t-lg last:rounded-b-lg transition-colors duration-150"
-                      >
-                        {subItem}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <button
+                key={item.name}
+                onClick={() => scrollToSection(item.href)}
+                className="text-foreground hover:text-primary transition-colors duration-200 font-medium text-sm"
+              >
+                {item.name}
+              </button>
             ))}
           </div>
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button variant="default" className="bg-gradient-accent hover:scale-105 transition-transform duration-200">
+            <Button 
+              variant="default" 
+              className="bg-gradient-accent hover:scale-105 transition-transform duration-200"
+              onClick={() => scrollToSection("#welfare")}
+            >
               Donate
             </Button>
           </div>
@@ -106,32 +88,19 @@ const Navigation = () => {
                 </div>
                 
                 {navItems.map((item) => (
-                  <div key={item.name} className="space-y-2">
-                    <a
-                      href={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className="block py-2 text-foreground hover:text-primary transition-colors duration-200 font-medium"
-                    >
-                      {item.name}
-                    </a>
-                    {item.submenu && (
-                      <div className="ml-4 space-y-1">
-                        {item.submenu.map((subItem) => (
-                          <a
-                            key={subItem}
-                            href={`${item.href}/${subItem.toLowerCase().replace(/\s+/g, '-')}`}
-                            onClick={() => setIsOpen(false)}
-                            className="block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
-                          >
-                            {subItem}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  <button
+                    key={item.name}
+                    onClick={() => scrollToSection(item.href)}
+                    className="block py-2 text-foreground hover:text-primary transition-colors duration-200 font-medium text-left"
+                  >
+                    {item.name}
+                  </button>
                 ))}
                 
-                <Button className="mt-6 bg-gradient-accent w-full">
+                <Button 
+                  className="mt-6 bg-gradient-accent w-full"
+                  onClick={() => scrollToSection("#welfare")}
+                >
                   Donate
                 </Button>
               </div>
