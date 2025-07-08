@@ -1,11 +1,11 @@
 
-import { useState } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Users, Music } from "lucide-react";
+import { useState } from "react";
 import SpeakersTab from "./SpeakersTab";
 import TracksTab from "./TracksTab";
 import AudioControlPanel from "./AudioControlPanel";
-import { speakers, initialAudioTracks } from "./audioData";
+import { speakers as initialSpeakers, audioTracks as initialAudioTracks } from "./audioData";
 
 const AudioSection = () => {
   const [activeTab, setActiveTab] = useState("speakers");
@@ -13,15 +13,26 @@ const AudioSection = () => {
   const [playingTrack, setPlayingTrack] = useState(null);
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
   const [audioTracks, setAudioTracks] = useState(initialAudioTracks);
+  const [speakerImage, setSpeakerImage] = useState<string>("");
   const [backgroundSettings, setBackgroundSettings] = useState({
     enabled: false,
-    image: "/lovable-uploads/746a838f-3a9c-4d5c-8ae3-d0974bb2d6c6.png",
+    image: "/lovable-uploads/c9ebda8d-e48d-4362-b3e1-4ba54974c590.png",
     opacity: 0.3
   });
+
+  const speakers = initialSpeakers.map(speaker => ({
+    ...speaker,
+    image: speakerImage
+  }));
 
   const handleSpeakerClick = (speaker) => {
     setSelectedSpeaker(speaker);
     setActiveTab("tracks");
+  };
+
+  const handleBackToSpeakers = () => {
+    setSelectedSpeaker(null);
+    setActiveTab("speakers");
   };
 
   const handleTrackPlay = (trackId) => {
@@ -48,12 +59,12 @@ const AudioSection = () => {
     return audioTracks;
   };
 
-  const backgroundStyle = backgroundSettings.enabled ? {
+  const sectionStyle = backgroundSettings.enabled ? {
     backgroundImage: `url(${backgroundSettings.image})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
-    position: 'relative' as const
+    position: 'relative' as const,
   } : {};
 
   const overlayStyle = backgroundSettings.enabled ? {
@@ -63,14 +74,14 @@ const AudioSection = () => {
     left: 0,
     right: 0,
     bottom: 0,
-    zIndex: 1
+    zIndex: 1,
   } : {};
 
   return (
     <section 
       id="audio" 
-      className="py-20 bg-background border-b-[3px] border-border cursor-pointer relative"
-      style={backgroundStyle}
+      className="py-20 bg-background border-b-[3px] border-border cursor-pointer"
+      style={sectionStyle}
       onDoubleClick={() => setIsControlPanelOpen(true)}
     >
       {backgroundSettings.enabled && <div style={overlayStyle} />}
@@ -97,18 +108,18 @@ const AudioSection = () => {
           </TabsList>
           
           <TabsContent value="speakers" className="space-y-6">
-            <SpeakersTab speakers={speakers} onSpeakerClick={handleSpeakerClick} />
+            <SpeakersTab 
+              speakers={speakers}
+              onSpeakerClick={handleSpeakerClick}
+            />
           </TabsContent>
           
           <TabsContent value="tracks" className="space-y-6">
-            <TracksTab 
+            <TracksTab
               selectedSpeaker={selectedSpeaker}
               tracks={getFilteredTracks()}
               playingTrack={playingTrack}
-              onBackToSpeakers={() => {
-                setSelectedSpeaker(null);
-                setActiveTab("speakers");
-              }}
+              onBackToSpeakers={handleBackToSpeakers}
               onTrackPlay={handleTrackPlay}
             />
           </TabsContent>
@@ -120,6 +131,8 @@ const AudioSection = () => {
           onAddAudio={handleAddAudio}
           backgroundSettings={backgroundSettings}
           onBackgroundSettingsChange={setBackgroundSettings}
+          speakerImage={speakerImage}
+          onSpeakerImageChange={setSpeakerImage}
         />
       </div>
     </section>
