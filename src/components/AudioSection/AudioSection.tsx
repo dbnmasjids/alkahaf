@@ -1,11 +1,10 @@
-
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Users, Music } from "lucide-react";
 import { useState } from "react";
 import SpeakersTab from "./SpeakersTab";
 import TracksTab from "./TracksTab";
 import AudioControlPanel from "./AudioControlPanel";
-import { speakers as initialSpeakers, audioTracks as initialAudioTracks } from "./audioData";
+import { speakers as initialSpeakers, initialAudioTracks } from "./audioData";
 
 const AudioSection = () => {
   const [activeTab, setActiveTab] = useState("speakers");
