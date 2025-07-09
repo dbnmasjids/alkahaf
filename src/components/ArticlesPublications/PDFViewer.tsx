@@ -16,16 +16,27 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
   if (!pdfPath) return null;
 
   const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = pdfPath;
-    link.download = pdfPath.split('/').pop() || 'document.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    try {
+      const link = document.createElement('a');
+      link.href = pdfPath;
+      link.download = pdfPath.split('/').pop() || 'document.pdf';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error('Download failed:', error);
+      handleOpenInNewTab();
+    }
   };
 
   const handleOpenInNewTab = () => {
-    window.open(pdfPath, '_blank');
+    try {
+      window.open(pdfPath, '_blank', 'noopener,noreferrer');
+    } catch (error) {
+      console.error('Failed to open PDF in new tab:', error);
+    }
   };
 
   const handleIframeLoad = () => {
@@ -36,8 +47,9 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
     setViewerError(true);
   };
 
-  // Create the proper iframe URL for PDF viewing
-  const pdfViewerUrl = `${pdfPath}#toolbar=1&navpanes=1&scrollbar=1&page=1&view=FitH`;
+  // Create a proper PDF URL with Google Docs viewer as fallback
+  const googleDocsUrl = `https://docs.google.com/gview?url=${encodeURIComponent(window.location.origin + pdfPath)}&embedded=true`;
+  const directPdfUrl = `${pdfPath}#toolbar=1&navpanes=1&scrollbar=1&page=1&view=FitH`;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -65,12 +77,13 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
           {!viewerError ? (
             <>
               <iframe 
-                src={pdfViewerUrl}
+                src={directPdfUrl}
                 className="w-full h-full border-none"
                 title="PDF Viewer"
                 onLoad={handleIframeLoad}
                 onError={handleIframeError}
                 style={{ minHeight: '500px' }}
+                allow="fullscreen"
               />
               <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg px-3 py-2 text-sm text-muted-foreground">
                 <p className="font-poppins">PDF Document Viewer</p>
@@ -105,6 +118,14 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
             <div className="flex gap-2">
               <Button variant="ghost" size="sm" onClick={() => setViewerError(false)}>
                 Retry
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => {
+                const iframe = document.querySelector('iframe[title="PDF Viewer"]') as HTMLIFrameElement;
+                if (iframe) {
+                  iframe.src = googleDocsUrl;
+                }
+              }}>
+                Try Alternative Viewer
               </Button>
             </div>
           </div>
