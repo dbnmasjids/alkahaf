@@ -4,9 +4,13 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { BookOpen, Download, Eye, Clock, User } from "lucide-react";
 import { useState } from "react";
 import InsightsControlPanel from "./InsightsControlPanel";
+import PDFViewer from "./ArticlesPublications/PDFViewer";
 
 const ArticlesPublications = () => {
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
+  const [pdfViewerOpen, setPdfViewerOpen] = useState(false);
+  const [selectedPdfPath, setSelectedPdfPath] = useState<string | null>(null);
+
   const [articles, setArticles] = useState([
     {
       id: 1,
@@ -16,7 +20,7 @@ const ArticlesPublications = () => {
       readTime: "12 min read",
       category: "Spirituality",
       publishDate: "2024-01-15",
-      pdfFile: "Tahajjud An Obession.pdf"
+      pdfFile: "/Tahajjud An Obession.pdf"
     },
     {
       id: 2,
@@ -26,7 +30,7 @@ const ArticlesPublications = () => {
       readTime: "8 min read",
       category: "Finance",
       publishDate: "2024-01-10",
-      pdfFile: "The Considerate Creditor Kahf.pdf"
+      pdfFile: "/The Considerate Creditor Kahf.pdf"
     },
     {
       id: 3,
@@ -36,7 +40,7 @@ const ArticlesPublications = () => {
       readTime: "6 min read",
       category: "Ramadan",
       publishDate: "2024-01-05",
-      pdfFile: "Things to be avoided during Ramadhan.pdf"
+      pdfFile: "/Things to be avoided during Ramadhan.pdf"
     },
     {
       id: 4,
@@ -46,7 +50,7 @@ const ArticlesPublications = () => {
       readTime: "4 min read",
       category: "Dhikr",
       publishDate: "2024-01-01",
-      pdfFile: "Virtues of Reciting Hasbiyallah Daily Poster.pdf"
+      pdfFile: "/Virtues of Reciting Hasbiyallah Daily Poster.pdf"
     }
   ]);
 
@@ -60,7 +64,7 @@ const ArticlesPublications = () => {
       format: "PDF",
       size: "2.1 MB",
       category: "Islamic Ethics",
-      pdfFile: "ebooks/Chastity and Modesty.pdf"
+      pdfFile: "/ebooks/Chastity and Modesty.pdf"
     },
     {
       id: 2,
@@ -71,7 +75,7 @@ const ArticlesPublications = () => {
       format: "PDF",
       size: "3.2 MB",
       category: "Quran Studies",
-      pdfFile: "ebooks/Huqooq ul Quran.pdf"
+      pdfFile: "/ebooks/Huqooq ul Quran.pdf"
     },
     {
       id: 3,
@@ -82,7 +86,7 @@ const ArticlesPublications = () => {
       format: "PDF",
       size: "2.8 MB",
       category: "Fiqh",
-      pdfFile: "ebooks/Irshadus Sawwam.pdf"
+      pdfFile: "/ebooks/Irshadus Sawwam.pdf"
     },
     {
       id: 4,
@@ -93,7 +97,7 @@ const ArticlesPublications = () => {
       format: "PDF",
       size: "4.1 MB",
       category: "Biography",
-      pdfFile: "ebooks/Women of Paradise.pdf"
+      pdfFile: "/ebooks/Women of Paradise.pdf"
     },
     {
       id: 5,
@@ -104,7 +108,7 @@ const ArticlesPublications = () => {
       format: "PDF",
       size: "5.2 MB",
       category: "History",
-      pdfFile: "ebooks/Women of Wonder in Islamic History.pdf"
+      pdfFile: "/ebooks/Women of Wonder in Islamic History.pdf"
     },
     {
       id: 6,
@@ -115,7 +119,7 @@ const ArticlesPublications = () => {
       format: "PDF",
       size: "1.9 MB",
       category: "Spirituality",
-      pdfFile: "ebooks/The Importance of Pious Company .pdf"
+      pdfFile: "/ebooks/The Importance of Pious Company .pdf"
     }
   ]);
 
@@ -145,6 +149,36 @@ const ArticlesPublications = () => {
         pdfFile: contentData.pdfFile?.name || ""
       };
       setPublications([...publications, newPublication]);
+    }
+  };
+
+  const handleViewPDF = (pdfPath: string) => {
+    console.log('Opening PDF viewer for:', pdfPath);
+    setSelectedPdfPath(pdfPath);
+    setPdfViewerOpen(true);
+  };
+
+  const handleDownloadPDF = async (pdfPath: string, title: string) => {
+    try {
+      console.log('Downloading PDF:', pdfPath);
+      const response = await fetch(pdfPath);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Download failed:', error);
+      // Fallback: open in new tab
+      window.open(pdfPath, '_blank');
     }
   };
 
@@ -204,7 +238,12 @@ const ArticlesPublications = () => {
                       </div>
                     </div>
                     
-                    <Button variant="outline" size="sm" className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                      onClick={() => handleViewPDF(article.pdfFile)}
+                    >
                       <Eye className="h-3 w-3 mr-2" />
                       Read Article
                     </Button>
@@ -241,11 +280,20 @@ const ArticlesPublications = () => {
                     </div>
                     
                     <div className="flex gap-2">
-                      <Button variant="outline" size="sm" className="flex-1">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="flex-1"
+                        onClick={() => handleViewPDF(publication.pdfFile)}
+                      >
                         <Eye className="h-3 w-3 mr-2" />
                         Preview
                       </Button>
-                      <Button size="sm" className="flex-1 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                      <Button 
+                        size="sm" 
+                        className="flex-1 group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                        onClick={() => handleDownloadPDF(publication.pdfFile, publication.title)}
+                      >
                         <Download className="h-3 w-3 mr-2" />
                         Download
                       </Button>
@@ -261,6 +309,15 @@ const ArticlesPublications = () => {
           isOpen={isControlPanelOpen}
           onClose={() => setIsControlPanelOpen(false)}
           onAddContent={handleAddContent}
+        />
+
+        <PDFViewer
+          pdfPath={selectedPdfPath}
+          isOpen={pdfViewerOpen}
+          onClose={() => {
+            setPdfViewerOpen(false);
+            setSelectedPdfPath(null);
+          }}
         />
       </div>
     </section>

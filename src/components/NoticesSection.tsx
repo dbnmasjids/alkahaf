@@ -10,18 +10,43 @@ const NoticesSection = () => {
   const notices = [
     {
       id: 1,
-      image: "https://drive.google.com/thumbnail?id=1-geBISj0Wl3PNK1Ki5AO27BKywFMlh0U&sz=w800",
-      title: "Upcoming Notice 1"
+      image: "/lovable-uploads/ea40fef9-8fb6-441f-af02-fcd42846058b.png",
+      title: "Signs of the Hour - Special Program"
     },
     {
       id: 2,
-      image: "https://drive.google.com/thumbnail?id=1DudPwqDu8BHPceCie6fcwL2PJrZp2ttS&sz=w800",
-      title: "Upcoming Notice 2"
+      image: "/lovable-uploads/fe554b02-2364-4c3e-90c7-aeaba6af1385.png",
+      title: "Zambia Programme Schedule"
     },
     {
       id: 3,
-      image: "https://drive.google.com/thumbnail?id=1POZ_CuqygZ3WR2nMMmyNH0hfo3f9rRrU&sz=w800",
-      title: "Upcoming Notice 3"
+      image: "/lovable-uploads/f725318d-2955-4deb-ab4a-286787b476c8.png",
+      title: "Hazrat Moulana Fazlur Rahman Azmi Program"
+    },
+    {
+      id: 4,
+      image: "/lovable-uploads/69b858b2-3663-4314-8fa3-eae5479148b3.png",
+      title: "Dilemmas Facing the Youth"
+    },
+    {
+      id: 5,
+      image: "/lovable-uploads/b1ce7ce5-eac8-4226-9d40-857e1075611a.png",
+      title: "Turkey/Syria Earthquake Report"
+    },
+    {
+      id: 6,
+      image: "/lovable-uploads/791a675b-c150-4e6a-be54-48833a6c3613.png",
+      title: "Zambia Programme Details"
+    },
+    {
+      id: 7,
+      image: "/lovable-uploads/d3ca1919-749b-43f7-a542-07776013dd2c.png",
+      title: "Islaahi Programme"
+    },
+    {
+      id: 8,
+      image: "/lovable-uploads/514cf2b8-afa8-433c-b94e-af1f31443489.png",
+      title: "Annual Islaahi Jalsa"
     }
   ];
 
@@ -61,6 +86,15 @@ const NoticesSection = () => {
   useEffect(() => {
     updateSlider();
   }, [currentSlide]);
+
+  // Auto-rotate slides every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextSlide();
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section id="notices" className="py-20 bg-accent/30 border-b-[3px] border-border">
@@ -104,7 +138,8 @@ const NoticesSection = () => {
                       <img 
                         src={notice.image} 
                         alt={notice.title}
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-contain p-2"
+                        style={{ objectFit: 'contain' }}
                       />
                     </div>
                   </div>
