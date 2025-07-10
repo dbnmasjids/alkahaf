@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Play, Pause, Clock, User, Users, Music } from "lucide-react";
 import { useState } from "react";
-import AudioControlPanel from "./AudioControlPanel";
+import AudioControlPanel from "./AudioSection/AudioControlPanel";
 
 const AudioSection = () => {
   const [activeTab, setActiveTab] = useState("speakers");
