@@ -32,21 +32,21 @@ interface TracksTabProps {
 const TracksTab = ({ selectedSpeaker, tracks, playingTrack, onBackToSpeakers, onTrackPlay }: TracksTabProps) => {
   const getTopicColors = (topic: string) => {
     const colors: { [key: string]: { bg: string; border: string; badge: string } } = {
-      'Hadith': { bg: 'bg-blue-50/80', border: 'border-blue-700/80', badge: 'bg-blue-700' },
-      'Tafsir': { bg: 'bg-green-50/80', border: 'border-green-700/80', badge: 'bg-green-700' },
-      'Youth Guidance': { bg: 'bg-purple-50/80', border: 'border-purple-700/80', badge: 'bg-purple-700' },
-      'Islamic Ethics': { bg: 'bg-orange-50/80', border: 'border-orange-700/80', badge: 'bg-orange-700' },
-      'Quran Recitation': { bg: 'bg-emerald-50/80', border: 'border-emerald-700/80', badge: 'bg-emerald-700' },
-      'Islamic Finance': { bg: 'bg-teal-50/80', border: 'border-teal-700/80', badge: 'bg-teal-700' },
-      'Spirituality': { bg: 'bg-indigo-50/80', border: 'border-indigo-700/80', badge: 'bg-indigo-700' },
-      'Fiqh': { bg: 'bg-rose-50/80', border: 'border-rose-700/80', badge: 'bg-rose-700' },
-      'Islamic History': { bg: 'bg-amber-50/80', border: 'border-amber-700/80', badge: 'bg-amber-700' },
-      'Prayer & Worship': { bg: 'bg-cyan-50/80', border: 'border-cyan-700/80', badge: 'bg-cyan-700' },
-      'Family & Society': { bg: 'bg-pink-50/80', border: 'border-pink-700/80', badge: 'bg-pink-700' },
-      'Contemporary Issues': { bg: 'bg-slate-50/80', border: 'border-slate-700/80', badge: 'bg-slate-700' },
-      'Spiritual Development': { bg: 'bg-violet-50/80', border: 'border-violet-700/80', badge: 'bg-violet-700' }
+      'Hadith': { bg: 'bg-blue-50/90', border: 'border-blue-800', badge: 'bg-blue-800' },
+      'Tafsir': { bg: 'bg-green-50/90', border: 'border-green-800', badge: 'bg-green-800' },
+      'Youth Guidance': { bg: 'bg-purple-50/90', border: 'border-purple-800', badge: 'bg-purple-800' },
+      'Islamic Ethics': { bg: 'bg-orange-50/90', border: 'border-orange-800', badge: 'bg-orange-800' },
+      'Quran Recitation': { bg: 'bg-emerald-50/90', border: 'border-emerald-800', badge: 'bg-emerald-800' },
+      'Islamic Finance': { bg: 'bg-teal-50/90', border: 'border-teal-800', badge: 'bg-teal-800' },
+      'Spirituality': { bg: 'bg-indigo-50/90', border: 'border-indigo-800', badge: 'bg-indigo-800' },
+      'Fiqh': { bg: 'bg-rose-50/90', border: 'border-rose-800', badge: 'bg-rose-800' },
+      'Islamic History': { bg: 'bg-amber-50/90', border: 'border-amber-800', badge: 'bg-amber-800' },
+      'Prayer & Worship': { bg: 'bg-cyan-50/90', border: 'border-cyan-800', badge: 'bg-cyan-800' },
+      'Family & Society': { bg: 'bg-pink-50/90', border: 'border-pink-800', badge: 'bg-pink-800' },
+      'Contemporary Issues': { bg: 'bg-slate-50/90', border: 'border-slate-800', badge: 'bg-slate-800' },
+      'Spiritual Development': { bg: 'bg-violet-50/90', border: 'border-violet-800', badge: 'bg-violet-800' }
     };
-    return colors[topic] || { bg: 'bg-gray-50/80', border: 'border-gray-700/80', badge: 'bg-gray-700' };
+    return colors[topic] || { bg: 'bg-gray-50/90', border: 'border-gray-800', badge: 'bg-gray-800' };
   };
 
   return (
@@ -103,7 +103,7 @@ const TracksTab = ({ selectedSpeaker, tracks, playingTrack, onBackToSpeakers, on
                       <div className="flex items-center gap-4 text-xs text-muted-foreground font-poppins">
                         <span>{track.speaker}</span>
                         <span>•</span>
-                        <Badge className={`${badge} text-white border-0 hover:${badge}/90`}>
+                        <Badge className={`${badge} text-white border-[2px] ${border} hover:${badge}/90`}>
                           {track.topic}
                         </Badge>
                       </div>

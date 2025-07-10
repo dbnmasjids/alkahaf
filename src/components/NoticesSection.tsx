@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -87,7 +86,6 @@ const NoticesSection = () => {
     updateSlider();
   }, [currentSlide]);
 
-  // Auto-rotate slides every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       nextSlide();
@@ -134,17 +132,11 @@ const NoticesSection = () => {
                     key={notice.id}
                     className="slider-card absolute left-1/2 transition-all duration-700 ease-out cursor-pointer"
                   >
-                    <div className="bg-background rounded-xl shadow-elegant overflow-hidden w-80 h-80">
+                    <div className="rounded-xl shadow-elegant overflow-hidden w-80 h-80 bg-transparent">
                       <img 
                         src={notice.image} 
                         alt={notice.title}
-                        className="w-full h-full object-contain"
-                        style={{ 
-                          objectFit: 'contain',
-                          display: 'block',
-                          width: '100%',
-                          height: '100%'
-                        }}
+                        className="w-full h-full object-cover rounded-xl"
                       />
                     </div>
                   </div>

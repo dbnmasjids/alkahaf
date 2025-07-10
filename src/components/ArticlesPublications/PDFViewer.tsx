@@ -13,99 +13,96 @@ interface PDFViewerProps {
 const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
   const [viewerError, setViewerError] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [retryCount, setRetryCount] = useState(0);
+  const [fileExists, setFileExists] = useState(false);
 
   useEffect(() => {
     if (isOpen && pdfPath) {
       console.log('PDF Viewer opened with path:', pdfPath);
-      setViewerError(false);
-      setLoading(true);
-      setRetryCount(0);
+      checkFileExists();
     }
   }, [isOpen, pdfPath]);
 
+  const checkFileExists = async () => {
+    if (!pdfPath) return;
+    
+    setLoading(true);
+    setViewerError(false);
+    
+    try {
+      // Clean up the path - remove any URL encoding issues
+      const cleanPath = pdfPath.startsWith('/') ? pdfPath : `/${pdfPath}`;
+      const fullUrl = `${window.location.origin}${cleanPath}`;
+      
+      console.log('Checking file at:', fullUrl);
+      
+      const response = await fetch(fullUrl, { method: 'HEAD' });
+      const exists = response.ok;
+      
+      console.log('File exists:', exists, 'Status:', response.status);
+      setFileExists(exists);
+      
+      if (!exists) {
+        setViewerError(true);
+      }
+    } catch (error) {
+      console.error('Error checking file:', error);
+      setFileExists(false);
+      setViewerError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (!pdfPath) return null;
 
-  const handleDownload = async () => {
+  const getCleanPdfUrl = () => {
+    const cleanPath = pdfPath.startsWith('/') ? pdfPath : `/${pdfPath}`;
+    return `${window.location.origin}${cleanPath}`;
+  };
+
+  const handleDownload = () => {
     try {
-      console.log('Attempting to download PDF:', pdfPath);
+      const pdfUrl = getCleanPdfUrl();
+      console.log('Downloading PDF from:', pdfUrl);
       
-      // Create a temporary anchor element for download
       const link = document.createElement('a');
-      link.href = pdfPath;
-      link.download = pdfPath.split('/').pop() || 'document.pdf';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      
-      // Append to body, click, and remove
-      document.body.appendChild(link);
+      link.href = pdfUrl;
+      link.download = pdfPath.split('/').pop()?.replace(/\s+/g, '_') || 'document.pdf';
       link.click();
-      document.body.removeChild(link);
       
-      console.log('PDF download initiated successfully');
+      console.log('Download initiated');
     } catch (error) {
       console.error('Download failed:', error);
-      // Fallback: open in new tab for manual download
-      handleOpenInNewTab();
     }
   };
 
   const handleOpenInNewTab = () => {
     try {
-      console.log('Opening PDF in new tab:', pdfPath);
-      const fullUrl = pdfPath.startsWith('http') ? pdfPath : `${window.location.origin}${pdfPath}`;
-      console.log('Full URL:', fullUrl);
+      const pdfUrl = getCleanPdfUrl();
+      console.log('Opening PDF in new tab:', pdfUrl);
       
-      // Open in new window/tab
-      const newWindow = window.open(fullUrl, '_blank', 'noopener,noreferrer');
+      const newWindow = window.open(pdfUrl, '_blank', 'noopener,noreferrer');
       
-      // Check if popup was blocked
-      if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
+      if (!newWindow) {
         console.warn('Popup blocked, trying alternative method');
-        // Alternative method if popup is blocked
-        const link = document.createElement('a');
-        link.href = fullUrl;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.click();
+        window.location.href = pdfUrl;
       }
     } catch (error) {
-      console.error('Failed to open PDF in new tab:', error);
+      console.error('Failed to open PDF:', error);
     }
   };
 
   const handleIframeLoad = () => {
-    console.log('PDF iframe loaded successfully');
-    setViewerError(false);
+    console.log('PDF iframe loaded');
     setLoading(false);
+    setViewerError(false);
   };
 
   const handleIframeError = () => {
-    console.error('PDF iframe failed to load');
-    setViewerError(true);
+    console.error('PDF iframe error');
     setLoading(false);
+    setViewerError(true);
   };
-
-  const handleRetry = () => {
-    console.log('Retrying PDF load, attempt:', retryCount + 1);
-    setRetryCount(prev => prev + 1);
-    setViewerError(false);
-    setLoading(true);
-    
-    // Force iframe reload by changing src
-    const iframe = document.querySelector('iframe[title="PDF Viewer"]') as HTMLIFrameElement;
-    if (iframe) {
-      const originalSrc = iframe.src;
-      iframe.src = '';
-      setTimeout(() => {
-        iframe.src = originalSrc + (originalSrc.includes('?') ? '&' : '?') + 'v=' + Date.now();
-      }, 100);
-    }
-  };
-
-  // Create proper PDF URL with cache busting and viewer parameters
-  const fullPdfPath = pdfPath.startsWith('http') ? pdfPath : `${window.location.origin}${pdfPath}`;
-  const pdfViewerUrl = `${fullPdfPath}#toolbar=1&navpanes=1&scrollbar=1&page=1&view=FitH&zoom=page-width`;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -132,7 +129,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
         </DialogHeader>
         
         <div className="flex-1 border rounded-lg overflow-hidden bg-gray-50 relative">
-          {loading && !viewerError && (
+          {loading && (
             <div className="absolute inset-0 flex items-center justify-center bg-background/80 z-20">
               <div className="flex flex-col items-center gap-3">
                 <RefreshCw className="h-8 w-8 animate-spin text-primary" />
@@ -141,57 +138,37 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
             </div>
           )}
           
-          {!viewerError ? (
-            <>
-              <iframe 
-                src={pdfViewerUrl}
-                className="w-full h-full border-none"
-                title="PDF Viewer"
-                onLoad={handleIframeLoad}
-                onError={handleIframeError}
-                style={{ minHeight: '500px' }}
-                allow="fullscreen"
-                sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
-              />
-              <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg px-3 py-2 text-sm text-muted-foreground z-10">
-                <p className="font-poppins">PDF Document Viewer</p>
-              </div>
-            </>
-          ) : (
+          {!loading && !viewerError && fileExists && (
+            <iframe 
+              src={`${getCleanPdfUrl()}#toolbar=1&navpanes=1&scrollbar=1`}
+              className="w-full h-full border-none"
+              title="PDF Viewer"
+              onLoad={handleIframeLoad}
+              onError={handleIframeError}
+            />
+          )}
+          
+          {!loading && (viewerError || !fileExists) && (
             <div className="flex flex-col items-center justify-center h-full p-8">
               <AlertCircle className="h-12 w-12 text-muted-foreground mb-4" />
               <h3 className="text-lg font-semibold text-foreground mb-2 font-poppins">
-                Unable to Display PDF
+                PDF Not Available
               </h3>
               <p className="text-muted-foreground mb-6 text-center max-w-md font-poppins">
-                The PDF cannot be displayed in this viewer. You can still download it or open it in a new tab.
+                The PDF file could not be loaded. It may not exist or there may be a server issue.
               </p>
               <div className="flex gap-3">
                 <Button onClick={handleOpenInNewTab} className="font-poppins">
                   <ExternalLink className="h-4 w-4 mr-2" />
-                  Open in New Tab
+                  Try Opening Directly
                 </Button>
-                <Button variant="outline" onClick={handleDownload} className="font-poppins">
-                  <Download className="h-4 w-4 mr-2" />
-                  Download PDF
+                <Button variant="outline" onClick={checkFileExists} className="font-poppins">
+                  <RefreshCw className="h-4 w-4 mr-2" />
+                  Retry
                 </Button>
               </div>
             </div>
           )}
-        </div>
-        
-        <div className="flex-shrink-0 pt-4 border-t">
-          <div className="flex items-center justify-between text-sm text-muted-foreground">
-            <p className="font-poppins">
-              PDF: {pdfPath.split('/').pop()} {retryCount > 0 && `(Retry ${retryCount})`}
-            </p>
-            <div className="flex gap-2">
-              <Button variant="ghost" size="sm" onClick={handleRetry}>
-                <RefreshCw className="h-3 w-3 mr-1" />
-                Retry
-              </Button>
-            </div>
-          </div>
         </div>
       </DialogContent>
     </Dialog>
