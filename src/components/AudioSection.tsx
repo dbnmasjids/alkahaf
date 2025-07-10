@@ -10,6 +10,11 @@ const AudioSection = () => {
   const [selectedSpeaker, setSelectedSpeaker] = useState(null);
   const [playingTrack, setPlayingTrack] = useState(null);
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
+  const [backgroundSettings, setBackgroundSettings] = useState({
+    enabled: false,
+    image: "",
+    opacity: 0.3
+  });
 
   const speakers = [
     { id: 1, name: "Moulana Imraan Kajee", tracks: 12, specialty: "Hadith & Fiqh", initials: "MIK", color: "from-slate-600 to-slate-700" },
@@ -263,6 +268,8 @@ const AudioSection = () => {
           isOpen={isControlPanelOpen}
           onClose={() => setIsControlPanelOpen(false)}
           onAddAudio={handleAddAudio}
+          backgroundSettings={backgroundSettings}
+          onBackgroundSettingsChange={setBackgroundSettings}
         />
       </div>
     </section>
