@@ -43,6 +43,7 @@ const AudioControlPanel = ({
   });
 
   const [previewSpeakerImage, setPreviewSpeakerImage] = useState<string>(speakerImage || "");
+  const [previewBackgroundImage, setPreviewBackgroundImage] = useState<string>(backgroundSettings.image);
 
   const speakers = [
     "Moulana Imraan Kajee", "Moulana Moosa Kajee", "Moulana Bilal Valli",
@@ -60,10 +61,10 @@ const AudioControlPanel = ({
   ];
 
   const backgroundImages = [
-    "/lovable-uploads/746a838f-3a9c-4d5c-8ae3-d0974bb2d6c6.png",
-    "/lovable-uploads/01058906-e800-4676-806d-281e2e540c85.png",
-    "/lovable-uploads/717c993e-bfe9-4edd-83f1-b6216733359b.png",
-    "/lovable-uploads/c9ebda8d-e48d-4362-b3e1-4ba54974c590.png"
+    "/lovable-uploads/a2dae7b6-ded1-4c3e-9a37-11417c057e90.png",
+    "/lovable-uploads/629d3a6a-3a76-41da-99e9-2824f19e0aaa.png",
+    "/lovable-uploads/5042618a-8376-411e-98e7-77130806bb5a.png",
+    "/lovable-uploads/ceda82dd-a1dd-4b4f-ae2c-6b6e84fcaa17.png"
   ];
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -79,7 +80,7 @@ const AudioControlPanel = ({
       const reader = new FileReader();
       reader.onload = (e) => {
         const imageDataUrl = e.target?.result as string;
-        onBackgroundSettingsChange({ ...backgroundSettings, image: imageDataUrl });
+        setPreviewBackgroundImage(imageDataUrl);
       };
       reader.readAsDataURL(file);
     }
@@ -95,6 +96,10 @@ const AudioControlPanel = ({
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const applyBackgroundChanges = () => {
+    onBackgroundSettingsChange({ ...backgroundSettings, image: previewBackgroundImage });
   };
 
   const applySpeakerImage = () => {
@@ -265,9 +270,9 @@ const AudioControlPanel = ({
                       <div
                         key={index}
                         className={`cursor-pointer border-2 rounded-lg overflow-hidden transition-all hover:scale-105 ${
-                          backgroundSettings.image === image ? 'border-primary ring-2 ring-primary/20' : 'border-border hover:border-primary/50'
+                          previewBackgroundImage === image ? 'border-primary ring-2 ring-primary/20' : 'border-border hover:border-primary/50'
                         }`}
-                        onClick={() => onBackgroundSettingsChange({ ...backgroundSettings, image })}
+                        onClick={() => setPreviewBackgroundImage(image)}
                       >
                         <img src={image} alt={`Background ${index + 1}`} className="w-full h-20 object-cover" />
                       </div>
@@ -319,6 +324,13 @@ const AudioControlPanel = ({
                     step={0.1}
                     className="mt-2"
                   />
+                </div>
+
+                <div className="flex justify-end pt-4 border-t">
+                  <Button onClick={applyBackgroundChanges} className="flex items-center gap-2">
+                    <Image className="h-4 w-4" />
+                    Apply Background Changes
+                  </Button>
                 </div>
               </>
             )}

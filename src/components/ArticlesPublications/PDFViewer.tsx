@@ -17,6 +17,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
 
   useEffect(() => {
     if (isOpen && pdfPath) {
+      console.log('PDF Viewer opened with path:', pdfPath);
       setViewerError(false);
       setLoading(true);
       setRetryCount(0);
@@ -29,33 +30,22 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
     try {
       console.log('Attempting to download PDF:', pdfPath);
       
-      // First try to fetch the file to check if it exists
-      const response = await fetch(pdfPath);
-      if (!response.ok) {
-        console.error('PDF file not found:', response.status);
-        throw new Error(`PDF file not found: ${response.status}`);
-      }
-
-      // Create download link
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
+      // Create a temporary anchor element for download
       const link = document.createElement('a');
-      link.href = url;
+      link.href = pdfPath;
       link.download = pdfPath.split('/').pop() || 'document.pdf';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       
+      // Append to body, click, and remove
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       
-      // Clean up the object URL
-      window.URL.revokeObjectURL(url);
-      
       console.log('PDF download initiated successfully');
     } catch (error) {
       console.error('Download failed:', error);
-      // Fallback to opening in new tab
+      // Fallback: open in new tab for manual download
       handleOpenInNewTab();
     }
   };
@@ -64,7 +54,21 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
     try {
       console.log('Opening PDF in new tab:', pdfPath);
       const fullUrl = pdfPath.startsWith('http') ? pdfPath : `${window.location.origin}${pdfPath}`;
-      window.open(fullUrl, '_blank', 'noopener,noreferrer');
+      console.log('Full URL:', fullUrl);
+      
+      // Open in new window/tab
+      const newWindow = window.open(fullUrl, '_blank', 'noopener,noreferrer');
+      
+      // Check if popup was blocked
+      if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
+        console.warn('Popup blocked, trying alternative method');
+        // Alternative method if popup is blocked
+        const link = document.createElement('a');
+        link.href = fullUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.click();
+      }
     } catch (error) {
       console.error('Failed to open PDF in new tab:', error);
     }
@@ -88,17 +92,20 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
     setViewerError(false);
     setLoading(true);
     
-    // Force iframe reload
+    // Force iframe reload by changing src
     const iframe = document.querySelector('iframe[title="PDF Viewer"]') as HTMLIFrameElement;
     if (iframe) {
-      iframe.src = iframe.src;
+      const originalSrc = iframe.src;
+      iframe.src = '';
+      setTimeout(() => {
+        iframe.src = originalSrc + (originalSrc.includes('?') ? '&' : '?') + 'v=' + Date.now();
+      }, 100);
     }
   };
 
-  // Create proper PDF URLs
+  // Create proper PDF URL with cache busting and viewer parameters
   const fullPdfPath = pdfPath.startsWith('http') ? pdfPath : `${window.location.origin}${pdfPath}`;
-  const googleDocsUrl = `https://docs.google.com/gview?url=${encodeURIComponent(fullPdfPath)}&embedded=true`;
-  const directPdfUrl = `${pdfPath}#toolbar=1&navpanes=1&scrollbar=1&page=1&view=FitH`;
+  const pdfViewerUrl = `${fullPdfPath}#toolbar=1&navpanes=1&scrollbar=1&page=1&view=FitH&zoom=page-width`;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -137,15 +144,16 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
           {!viewerError ? (
             <>
               <iframe 
-                src={directPdfUrl}
+                src={pdfViewerUrl}
                 className="w-full h-full border-none"
                 title="PDF Viewer"
                 onLoad={handleIframeLoad}
                 onError={handleIframeError}
                 style={{ minHeight: '500px' }}
                 allow="fullscreen"
+                sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
               />
-              <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg px-3 py-2 text-sm text-muted-foreground">
+              <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg px-3 py-2 text-sm text-muted-foreground z-10">
                 <p className="font-poppins">PDF Document Viewer</p>
               </div>
             </>
@@ -156,7 +164,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
                 Unable to Display PDF
               </h3>
               <p className="text-muted-foreground mb-6 text-center max-w-md font-poppins">
-                The PDF cannot be displayed in this browser. This might be because the file doesn't exist or there's a browser compatibility issue.
+                The PDF cannot be displayed in this viewer. You can still download it or open it in a new tab.
               </p>
               <div className="flex gap-3">
                 <Button onClick={handleOpenInNewTab} className="font-poppins">
@@ -175,23 +183,12 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
         <div className="flex-shrink-0 pt-4 border-t">
           <div className="flex items-center justify-between text-sm text-muted-foreground">
             <p className="font-poppins">
-              PDF Path: {pdfPath} {retryCount > 0 && `(Retry ${retryCount})`}
+              PDF: {pdfPath.split('/').pop()} {retryCount > 0 && `(Retry ${retryCount})`}
             </p>
             <div className="flex gap-2">
               <Button variant="ghost" size="sm" onClick={handleRetry}>
                 <RefreshCw className="h-3 w-3 mr-1" />
                 Retry
-              </Button>
-              <Button variant="ghost" size="sm" onClick={() => {
-                const iframe = document.querySelector('iframe[title="PDF Viewer"]') as HTMLIFrameElement;
-                if (iframe) {
-                  console.log('Switching to Google Docs viewer');
-                  iframe.src = googleDocsUrl;
-                  setLoading(true);
-                  setViewerError(false);
-                }
-              }}>
-                Try Alternative Viewer
               </Button>
             </div>
           </div>

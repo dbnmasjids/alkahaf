@@ -1,4 +1,3 @@
-
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Users, Music } from "lucide-react";
 import { useState } from "react";
@@ -16,8 +15,8 @@ const AudioSection = () => {
   const [speakerImage, setSpeakerImage] = useState<string>("/lovable-uploads/808fdc30-37e7-46eb-8dfe-6761b68a681c.png");
   const [backgroundSettings, setBackgroundSettings] = useState({
     enabled: true,
-    image: "/lovable-uploads/c9ebda8d-e48d-4362-b3e1-4ba54974c590.png",
-    opacity: 0.4
+    image: "/lovable-uploads/a2dae7b6-ded1-4c3e-9a37-11417c057e90.png",
+    opacity: 0.3
   });
 
   const speakers = initialSpeakers.map(speaker => ({

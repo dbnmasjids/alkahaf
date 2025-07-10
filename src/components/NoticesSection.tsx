@@ -138,8 +138,13 @@ const NoticesSection = () => {
                       <img 
                         src={notice.image} 
                         alt={notice.title}
-                        className="w-full h-full object-contain p-2"
-                        style={{ objectFit: 'contain' }}
+                        className="w-full h-full object-contain"
+                        style={{ 
+                          objectFit: 'contain',
+                          display: 'block',
+                          width: '100%',
+                          height: '100%'
+                        }}
                       />
                     </div>
                   </div>
