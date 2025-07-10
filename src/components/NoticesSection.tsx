@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -126,17 +127,17 @@ const NoticesSection = () => {
 
           <TabsContent value="upcoming">
             <div className="relative mb-8 md:mb-12">
-              <div className="relative h-80 md:h-96 flex items-center justify-center" style={{ perspective: "1200px" }}>
+              <div className="relative h-[500px] md:h-[600px] flex items-center justify-center" style={{ perspective: "1200px" }}>
                 {notices.map((notice, index) => (
                   <div
                     key={notice.id}
                     className="slider-card absolute left-1/2 transition-all duration-700 ease-out cursor-pointer"
                   >
-                    <div className="rounded-xl shadow-elegant overflow-hidden w-80 h-80 bg-transparent">
+                    <div className="rounded-xl shadow-elegant overflow-hidden w-80 h-[450px] md:h-[500px] bg-transparent">
                       <img 
                         src={notice.image} 
                         alt={notice.title}
-                        className="w-full h-full object-cover rounded-xl"
+                        className="w-full h-full object-contain rounded-xl"
                       />
                     </div>
                   </div>
