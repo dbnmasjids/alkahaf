@@ -12,8 +12,8 @@ const Navigation = () => {
     { name: "Audio", href: "#audio" },
     { name: "Notices", href: "#notices" },
     { name: "Welfare", href: "#welfare" },
-    { name: "About", href: "#newsletter" },
-    { name: "Contact", href: "#newsletter" }
+    { name: "About", href: "#stay-connected" },
+    { name: "Contact", href: "#stay-connected" }
   ];
 
   const scrollToSection = (href: string) => {
@@ -30,11 +30,13 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary/80 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg">AK</span>
-            </div>
+            <img 
+              src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png" 
+              alt="Al Kahaf Publications" 
+              className="w-10 h-10"
+            />
             <div className="flex flex-col">
-              <span className="font-bold text-lg md:text-xl text-primary leading-tight">AL KAHF</span>
+              <span className="font-bold text-lg md:text-xl text-primary leading-tight">AL KAHAF</span>
               <div className="hidden md:block">
                 <span className="text-xs md:text-sm text-muted-foreground font-medium">PUBLICATIONS</span>
               </div>

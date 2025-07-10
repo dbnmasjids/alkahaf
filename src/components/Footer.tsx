@@ -1,9 +1,13 @@
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import FooterModals from "./FooterModals";
 
 const Footer = () => {
+  const [modalType, setModalType] = useState<string | null>(null);
+
   const quickLinks = [
     { name: "Articles", href: "#articles" },
     { name: "Publications", href: "#articles" },
@@ -24,6 +28,10 @@ const Footer = () => {
     { icon: Youtube, href: "#", name: "YouTube" }
   ];
 
+  const handleModalOpen = (type: string) => {
+    setModalType(type);
+  };
+
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 py-16">
@@ -32,7 +40,7 @@ const Footer = () => {
           <div className="lg:col-span-1">
             <div className="flex items-center space-x-3 mb-6">
               <img 
-                src="/lovable-uploads/9420232f-9127-4050-b828-1bc4c77ccbf7.png" 
+                src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png" 
                 alt="Al Kahaf Publications" 
                 className="h-12 w-auto"
               />
@@ -113,7 +121,7 @@ const Footer = () => {
           </div>
 
           {/* Stay Connected */}
-          <div>
+          <div id="stay-connected">
             <h4 className="text-lg font-semibold mb-6">Stay Connected</h4>
             <ul className="space-y-3 mb-4">
               {stayConnectedLinks.map((link) => (
@@ -152,19 +160,33 @@ const Footer = () => {
               © 2026 Simtech W for Al Kaḥaf Publications. All Rights Reserved.
             </p>
             <div className="flex space-x-6 text-sm">
-              <a href="#" className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200">
+              <button 
+                onClick={() => handleModalOpen("privacy")}
+                className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200"
+              >
                 Privacy Policy
-              </a>
-              <a href="#" className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200">
+              </button>
+              <button 
+                onClick={() => handleModalOpen("terms")}
+                className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200"
+              >
                 Terms of Service
-              </a>
-              <a href="#" className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200">
+              </button>
+              <button 
+                onClick={() => handleModalOpen("sitemap")}
+                className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200"
+              >
                 Sitemap
-              </a>
+              </button>
             </div>
           </div>
         </div>
       </div>
+      
+      <FooterModals 
+        modalType={modalType} 
+        onClose={() => setModalType(null)} 
+      />
     </footer>
   );
 };

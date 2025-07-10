@@ -20,7 +20,7 @@ interface PublicationsTabProps {
   onViewPDF: (pdfPath: string) => void;
 }
 
-const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
+const PublicationsTab = ({ publications }: PublicationsTabProps) => {
   const getCategoryBadgeColor = (category: string) => {
     const colors: { [key: string]: string } = {
       'Islamic Ethics': 'bg-orange-600 text-white',
@@ -41,6 +41,10 @@ const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
+
+  const handlePreview = (pdfFile: string) => {
+    window.open(`/${pdfFile}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -74,7 +78,7 @@ const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
                 variant="outline" 
                 size="sm" 
                 className="flex-1"
-                onClick={() => onViewPDF(publication.pdfFile)}
+                onClick={() => handlePreview(publication.pdfFile)}
               >
                 <Eye className="h-3 w-3 mr-2" />
                 Preview
