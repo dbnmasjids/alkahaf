@@ -6,6 +6,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Upload, Plus } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { uploadFile, getFileSize, validateAudioFile } from "@/lib/supabaseStorage";
+import { toast } from "sonner";
 
 interface AudioFormData {
   title: string;
@@ -30,6 +33,7 @@ const AudioFormTab = ({ onAddAudio, onClose }: AudioFormTabProps) => {
     description: "",
     audioFile: null
   });
+  const [isUploading, setIsUploading] = useState(false);
 
   const speakers = [
     "Moulana Imraan Kajee", "Moulana Moosa Kajee", "Moulana Bilal Valli",
@@ -48,18 +52,55 @@ const AudioFormTab = ({ onAddAudio, onClose }: AudioFormTabProps) => {
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) {
+    if (file && validateAudioFile(file)) {
       setFormData({ ...formData, audioFile: file });
+    } else if (file) {
+      toast.error("Please select a valid audio file (max 100MB)");
     }
   };
 
-  const handleSubmit = () => {
-    if (formData.title && formData.speaker && formData.topic) {
-      onAddAudio(formData);
+  const handleSubmit = async () => {
+    if (!formData.title || !formData.speaker || !formData.topic || !formData.audioFile) {
+      toast.error("Please fill in all required fields and upload an audio file");
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      // Upload file to Supabase storage
+      const { url, fileName } = await uploadFile(formData.audioFile, 'audios');
+      
+      // Save to database
+      const tableData = {
+        title: formData.title,
+        speaker: formData.speaker,
+        duration: formData.duration || "Unknown",
+        topic: formData.topic,
+        description: formData.description,
+        audio_file_url: url,
+        audio_file_name: fileName,
+        file_size_mb: getFileSize(formData.audioFile)
+      };
+
+      const { error } = await (supabase as any)
+        .from('audio_tracks')
+        .insert(tableData);
+
+      if (error) throw error;
+
+      toast.success("Audio uploaded successfully!");
+      
+      // Reset form
       setFormData({
         title: "", speaker: "", duration: "", topic: "", description: "", audioFile: null
       });
       onClose();
+      
+    } catch (error) {
+      console.error('Upload error:', error);
+      toast.error("Upload failed. Please try again.");
+    } finally {
+      setIsUploading(false);
     }
   };
 
@@ -155,9 +196,9 @@ const AudioFormTab = ({ onAddAudio, onClose }: AudioFormTabProps) => {
         <Button variant="outline" onClick={onClose}>
           Cancel
         </Button>
-        <Button onClick={handleSubmit}>
+        <Button onClick={handleSubmit} disabled={isUploading}>
           <Plus className="h-4 w-4 mr-2" />
-          Add Audio
+          {isUploading ? "Uploading..." : "Add Audio"}
         </Button>
       </div>
     </div>

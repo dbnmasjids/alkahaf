@@ -7,6 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Upload, BookOpen, Plus } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { uploadFile, getFileSize, validatePDFFile } from "@/lib/supabaseStorage";
+import { toast } from "sonner";
 
 interface InsightsControlPanelProps {
   isOpen: boolean;
@@ -25,6 +28,7 @@ const InsightsControlPanel = ({ isOpen, onClose, onAddContent }: InsightsControl
     size: "",
     pdfFile: null as File | null
   });
+  const [isUploading, setIsUploading] = useState(false);
 
   const categories = [
     "Spirituality", "Finance", "Ramadan", "Dhikr", "Islamic Ethics", "Quran Studies",
@@ -33,22 +37,74 @@ const InsightsControlPanel = ({ isOpen, onClose, onAddContent }: InsightsControl
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file && file.type === 'application/pdf') {
+    if (file && validatePDFFile(file)) {
       setFormData({ ...formData, pdfFile: file });
       // Auto-calculate file size
-      const sizeInMB = (file.size / (1024 * 1024)).toFixed(1);
+      const sizeInMB = getFileSize(file);
       setFormData(prev => ({ ...prev, size: `${sizeInMB} MB` }));
+    } else if (file) {
+      toast.error("Please select a valid PDF file (max 50MB)");
     }
   };
 
-  const handleSubmit = () => {
-    if (formData.title && formData.type && formData.category && formData.pdfFile) {
-      onAddContent(formData);
+  const handleSubmit = async () => {
+    if (!formData.title || !formData.type || !formData.category || !formData.pdfFile) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      // Determine bucket based on content type
+      const bucket = formData.type === 'article' ? 'articles' : 'ebools';
+      
+      // Upload file to Supabase storage
+      const { url, fileName } = await uploadFile(formData.pdfFile, bucket);
+      
+      // Save to database
+      const tableData = {
+        title: formData.title,
+        author: formData.author,
+        category: formData.category,
+        pdf_file_url: url,
+        pdf_file_name: fileName,
+        file_size_mb: getFileSize(formData.pdfFile),
+        ...(formData.type === 'article' ? {
+          excerpt: formData.description,
+          read_time: "5 min read",
+        } : {
+          description: formData.description,
+          pages: parseInt(formData.pages) || 0,
+          format: "PDF"
+        })
+      };
+
+      if (formData.type === 'article') {
+        const { error } = await (supabase as any)
+          .from('articles')
+          .insert(tableData);
+        if (error) throw error;
+      } else {
+        const { error } = await (supabase as any)
+          .from('publications')
+          .insert(tableData);
+        if (error) throw error;
+      }
+
+      toast.success(`${formData.type === 'article' ? 'Article' : 'Publication'} uploaded successfully!`);
+      
+      // Reset form
       setFormData({
         title: "", author: "Al Kahaf Publications", type: "", category: "",
         description: "", pages: "", size: "", pdfFile: null
       });
       onClose();
+      
+    } catch (error) {
+      console.error('Upload error:', error);
+      toast.error("Upload failed. Please try again.");
+    } finally {
+      setIsUploading(false);
     }
   };
 
@@ -166,9 +222,9 @@ const InsightsControlPanel = ({ isOpen, onClose, onAddContent }: InsightsControl
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={handleSubmit}>
+          <Button onClick={handleSubmit} disabled={isUploading}>
             <Plus className="h-4 w-4 mr-2" />
-            Add Content
+            {isUploading ? "Uploading..." : "Add Content"}
           </Button>
         </div>
       </DialogContent>
