@@ -11,9 +11,9 @@ interface DisplayModeState {
 const STORAGE_KEY = 'module-display-modes';
 
 const defaultState: DisplayModeState = {
-  insights: 'home',
-  audio: 'home',
-  welfare: 'home'
+  insights: 'dedicated',
+  audio: 'dedicated',
+  welfare: 'dedicated'
 };
 
 export const useDisplayMode = () => {
