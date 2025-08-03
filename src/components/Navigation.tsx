@@ -2,9 +2,61 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { useDisplayMode } from "@/hooks/useDisplayMode";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { displayModes } = useDisplayMode();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleNavigation = (itemName: string, href: string) => {
+    // If we're not on homepage, first go to homepage
+    if (location.pathname !== '/') {
+      navigate('/');
+      // Wait a bit for navigation to complete, then scroll
+      setTimeout(() => scrollToSection(href), 100);
+      setIsOpen(false);
+      return;
+    }
+
+    // Handle navigation based on display mode and item type
+    switch (itemName.toLowerCase()) {
+      case 'articles':
+      case 'publications':
+        if (displayModes.insights === 'dedicated') {
+          navigate('/islamic-insights');
+        } else {
+          scrollToSection('#articles');
+        }
+        break;
+      case 'audio':
+        if (displayModes.audio === 'dedicated') {
+          navigate('/audio-library');
+        } else {
+          scrollToSection('#audio');
+        }
+        break;
+      case 'welfare':
+        if (displayModes.welfare === 'dedicated') {
+          navigate('/welfare-projects');
+        } else {
+          scrollToSection('#welfare');
+        }
+        break;
+      default:
+        scrollToSection(href);
+    }
+    setIsOpen(false);
+  };
+
+  const scrollToSection = (href: string) => {
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const navItems = [
     { name: "Articles", href: "#articles" },
@@ -16,20 +68,15 @@ const Navigation = () => {
     { name: "Contact", href: "#stay-connected" }
   ];
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setIsOpen(false);
-  };
-
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
+          <button 
+            onClick={() => location.pathname !== '/' ? navigate('/') : scrollToSection('#home')}
+            className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
+          >
             <img 
               src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png" 
               alt="Al Kahaf Publications" 
@@ -47,14 +94,14 @@ const Navigation = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <button
                 key={item.name}
-                onClick={() => scrollToSection(item.href)}
+                onClick={() => handleNavigation(item.name, item.href)}
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.name}
@@ -85,7 +132,7 @@ const Navigation = () => {
               {navItems.map((item) => (
                 <button
                   key={item.name}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={() => handleNavigation(item.name, item.href)}
                   className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {item.name}

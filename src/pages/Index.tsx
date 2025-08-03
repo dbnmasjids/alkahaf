@@ -64,13 +64,32 @@ const Index = () => {
       <HeroSection />
       
       {hasSummaryCards && (
-        <section className="py-16 bg-gray-50 dark:bg-gray-900">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-4">Explore Our Resources</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Discover our comprehensive collection of Islamic knowledge, audio content, and community initiatives.
+        <section className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 relative overflow-hidden">
+          {/* Elegant background decoration */}
+          <div className="absolute inset-0 opacity-5">
+            <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary rounded-full blur-3xl transform -translate-y-1/2"></div>
+            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary rounded-full blur-3xl transform translate-y-1/2"></div>
+          </div>
+          
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="text-center mb-16">
+              <div className="inline-block mb-4">
+                <div className="w-24 h-1 bg-gradient-to-r from-primary via-secondary to-primary mx-auto mb-6 rounded-full"></div>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-primary via-foreground to-primary bg-clip-text text-transparent">
+                Explore Our Resources
+              </h2>
+              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+                Discover our comprehensive collection of Islamic knowledge, audio content, and community initiatives 
+                designed to enrich your spiritual journey.
               </p>
+              <div className="mt-8 flex justify-center">
+                <div className="flex space-x-2">
+                  <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                  <div className="w-2 h-2 bg-secondary rounded-full animate-pulse" style={{animationDelay: '0.2s'}}></div>
+                  <div className="w-2 h-2 bg-primary rounded-full animate-pulse" style={{animationDelay: '0.4s'}}></div>
+                </div>
+              </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {displayModes.insights === 'dedicated' && (
