@@ -56,6 +56,23 @@ export default {
 				'islamic-green-light': 'hsl(var(--islamic-green-light))',
 				'dark-red': 'hsl(var(--dark-red))',
 				'dark-yellow': 'hsl(var(--dark-yellow))',
+				
+				// Themed section colors
+				'insights': {
+					primary: 'hsl(var(--insights-primary))',
+					light: 'hsl(var(--insights-light))',
+					accent: 'hsl(var(--insights-accent))',
+				},
+				'audio': {
+					primary: 'hsl(var(--audio-primary))',
+					light: 'hsl(var(--audio-light))',
+					accent: 'hsl(var(--audio-accent))',
+				},
+				'welfare': {
+					primary: 'hsl(var(--welfare-primary))',
+					light: 'hsl(var(--welfare-light))',
+					accent: 'hsl(var(--welfare-accent))',
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',

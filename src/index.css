@@ -55,6 +55,19 @@ All colors MUST be HSL.
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --elegant-border: 3px solid hsl(var(--border));
 
+    /* Themed Section Colors */
+    --insights-primary: 210 55% 25%;      /* Deep blue for Islamic Insights */
+    --insights-light: 210 40% 97%;        /* Very light blue background */
+    --insights-accent: 210 50% 92%;       /* Light blue accent */
+    
+    --audio-primary: 0 75% 35%;           /* Deep red for Audio Library */
+    --audio-light: 0 30% 97%;             /* Very light red background */
+    --audio-accent: 0 50% 92%;            /* Light red accent */
+    
+    --welfare-primary: 45 85% 30%;        /* Golden yellow for Welfare */
+    --welfare-light: 45 40% 97%;          /* Very light yellow background */
+    --welfare-accent: 45 60% 92%;         /* Light golden accent */
+
     --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;

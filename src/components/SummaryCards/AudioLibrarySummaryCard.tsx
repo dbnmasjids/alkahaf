@@ -15,35 +15,36 @@ const AudioLibrarySummaryCard = ({
   const navigate = useNavigate();
 
   return (
-    <Card className="h-full">
+    <Card className="h-full bg-audio-light border-audio-accent hover:shadow-elegant transition-all duration-300">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Music className="h-5 w-5" />
+        <CardTitle className="flex items-center gap-2 text-audio-primary">
+          <Music className="h-5 w-5 text-audio-primary" />
           Audio Library
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div className="text-center">
-            <div className="text-2xl font-bold text-primary">{tracksCount}</div>
-            <div className="text-sm text-muted-foreground flex items-center justify-center gap-1">
+            <div className="text-2xl font-bold text-audio-primary">{tracksCount}</div>
+            <div className="text-sm text-audio-primary/70 flex items-center justify-center gap-1">
               <Music className="h-3 w-3" />
               Tracks
             </div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-primary">{speakersCount}</div>
-            <div className="text-sm text-muted-foreground flex items-center justify-center gap-1">
+            <div className="text-2xl font-bold text-audio-primary">{speakersCount}</div>
+            <div className="text-sm text-audio-primary/70 flex items-center justify-center gap-1">
               <Users className="h-3 w-3" />
               Speakers
             </div>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-audio-primary/80">
           Listen to inspiring Islamic lectures and speeches from renowned scholars 
           covering various topics of Islamic knowledge.
         </p>
         <Button 
+          variant="audio"
           className="w-full" 
           onClick={() => navigate('/audio-library')}
         >

@@ -18,6 +18,16 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        
+        // Elegant themed variants
+        insights: "bg-insights-primary text-white hover:bg-insights-primary/90 shadow-elegant hover:shadow-hover",
+        audio: "bg-audio-primary text-white hover:bg-audio-primary/90 shadow-elegant hover:shadow-hover",
+        welfare: "bg-welfare-primary text-white hover:bg-welfare-primary/90 shadow-elegant hover:shadow-hover",
+        
+        // Light variants for cards
+        "insights-light": "bg-insights-light text-insights-primary border border-insights-accent hover:bg-insights-accent",
+        "audio-light": "bg-audio-light text-audio-primary border border-audio-accent hover:bg-audio-accent",
+        "welfare-light": "bg-welfare-light text-welfare-primary border border-welfare-accent hover:bg-welfare-accent",
       },
       size: {
         default: "h-10 px-4 py-2",

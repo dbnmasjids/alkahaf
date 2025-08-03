@@ -42,27 +42,30 @@ const HeroSection = () => {
           </p>
           
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
             <Button 
+              variant="insights"
               size="lg" 
               onClick={() => document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-white text-primary hover:bg-white/90 hover:scale-105 transition-all duration-200 shadow-hover min-w-[140px]"
+              className="hover:scale-105 transition-all duration-300 min-w-[140px] backdrop-blur-sm"
             >
               <BookOpen className="mr-2 h-5 w-5" />
               Read
             </Button>
             <Button 
+              variant="audio"
               size="lg" 
               onClick={() => document.getElementById('audio')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-dark-red text-white hover:bg-dark-red/90 hover:scale-105 transition-all duration-200 shadow-hover min-w-[140px]"
+              className="hover:scale-105 transition-all duration-300 min-w-[140px] backdrop-blur-sm"
             >
               <Headphones className="mr-2 h-5 w-5" />
               Listen
             </Button>
             <Button 
+              variant="welfare"
               size="lg" 
               onClick={() => document.getElementById('welfare')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-gradient-accent hover:scale-105 transition-all duration-200 shadow-hover min-w-[140px]"
+              className="hover:scale-105 transition-all duration-300 min-w-[140px] backdrop-blur-sm"
             >
               <Heart className="mr-2 h-5 w-5" />
               Donate
