@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { BookOpen, FileText, Users, Headphones } from "lucide-react";
+import { BookOpen, FileText, Users, Headphones, TrendingUp } from "lucide-react";
 import CounterSettingsDialog from "./CounterSettingsDialog";
 
 const CounterSection = () => {
@@ -40,14 +40,14 @@ const CounterSection = () => {
   }, [isVisible]);
 
   const animateCounters = () => {
-    const duration = 2000; // 2 seconds
-    const steps = 60;
+    const duration = 2500; // 2.5 seconds for smoother animation
+    const steps = 100;
     const stepDuration = duration / steps;
 
     let currentStep = 0;
     const timer = setInterval(() => {
       currentStep++;
-      const progress = currentStep / steps;
+      const progress = easeOutCubic(currentStep / steps);
 
       setCounts({
         articles: Math.floor(finalCounts.articles * progress),
@@ -63,95 +63,166 @@ const CounterSection = () => {
     }, stepDuration);
   };
 
+  // Smooth easing function for better animation feel
+  const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
   const counterItems = [
     {
       icon: BookOpen,
       label: "Articles",
       count: counts.articles,
-      color: "text-primary"
+      theme: "insights",
+      bgClass: "bg-insights-light border-insights-accent",
+      iconBg: "bg-insights-primary",
+      textColor: "text-insights-primary",
+      glowColor: "insights-primary"
     },
     {
       icon: FileText,
-      label: "Publications",
+      label: "Publications", 
       count: counts.publications,
-      color: "text-secondary"
+      theme: "insights",
+      bgClass: "bg-insights-light border-insights-accent",
+      iconBg: "bg-insights-primary",
+      textColor: "text-insights-primary",
+      glowColor: "insights-primary"
     },
     {
       icon: Users,
       label: "Speakers",
       count: counts.speakers,
-      color: "text-islamic-green"
+      theme: "audio",
+      bgClass: "bg-audio-light border-audio-accent",
+      iconBg: "bg-audio-primary",
+      textColor: "text-audio-primary",
+      glowColor: "audio-primary"
     },
     {
       icon: Headphones,
-      label: "Audios",
+      label: "Audio Tracks",
       count: counts.audios,
-      color: "text-primary"
+      theme: "audio",
+      bgClass: "bg-audio-light border-audio-accent",
+      iconBg: "bg-audio-primary",
+      textColor: "text-audio-primary",
+      glowColor: "audio-primary"
     }
   ];
 
   return (
     <section 
       ref={sectionRef}
-      className="relative py-20 overflow-hidden border-b-[3px] border-border cursor-pointer"
+      className="relative py-24 overflow-hidden border-b-[3px] border-border cursor-pointer"
       style={{
-        backgroundImage: `url('${backgroundImage}')`,
+        backgroundImage: `linear-gradient(135deg, rgba(30, 58, 138, 0.15), rgba(30, 58, 138, 0.05)), url('${backgroundImage}')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed'
       }}
       onDoubleClick={() => setIsSettingsOpen(true)}
     >
-      {/* Background overlay */}
-      <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px]"></div>
+      {/* Elegant background elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/10 via-transparent to-secondary/10"></div>
+        <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl"></div>
+      </div>
       
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-sf-pro">
-            Our Impact in Numbers
+        {/* Enhanced Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-white/10 rounded-full border border-white/20 backdrop-blur-lg">
+            <TrendingUp className="h-5 w-5 text-white" />
+            <span className="text-white/90 font-medium">Impact Metrics</span>
+          </div>
+          
+          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-sf-pro">
+            Our Impact in 
+            <span className="block bg-gradient-to-r from-white via-white/90 to-white bg-clip-text text-transparent">
+              Numbers
+            </span>
           </h2>
-          <p className="text-lg text-white/90 max-w-2xl mx-auto">
-            Discover the reach and influence of Al Kaḥaf Publications
+          
+          <p className="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+            Discover the reach and influence of Al Kaḥaf Publications across our 
+            comprehensive collection of Islamic knowledge and community engagement
           </p>
+          
+          {/* Decorative line */}
+          <div className="mt-8 flex justify-center">
+            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white/50 to-transparent rounded-full"></div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        {/* Enhanced Counter Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
           {counterItems.map((item, index) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
-                className="group relative p-8 rounded-2xl backdrop-blur-lg bg-white/10 border border-white/20 hover:bg-white/15 transition-all duration-300 hover:scale-105"
+                className={`group relative overflow-hidden rounded-3xl ${item.bgClass} border-2 hover:shadow-elegant transition-all duration-500 hover:scale-105 hover:-translate-y-2`}
                 style={{
-                  animationDelay: `${index * 0.1}s`,
-                  animation: isVisible ? 'fade-in 0.6s ease-out forwards' : 'none'
+                  animationDelay: `${index * 0.15}s`,
+                  animation: isVisible ? 'fade-in 0.8s ease-out forwards' : 'none'
                 }}
               >
-                {/* Glass morphism effect */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-lg border border-white/20"></div>
+                {/* Gradient overlay for depth */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
                 
-                <div className="relative z-10 text-center">
-                  <div className="flex justify-center mb-4">
-                    <div className="p-3 rounded-full bg-white/20 backdrop-blur-lg border border-white/30">
-                      <Icon className={`h-8 w-8 text-white`} />
+                {/* Content */}
+                <div className="relative z-10 p-8 text-center">
+                  {/* Icon with themed background */}
+                  <div className="flex justify-center mb-6">
+                    <div className={`p-4 rounded-2xl ${item.iconBg} shadow-hover`}>
+                      <Icon className="h-10 w-10 text-white" />
                     </div>
                   </div>
                   
-                  <div className="text-4xl md:text-5xl font-bold text-white mb-2 font-sf-pro">
-                    {item.count.toLocaleString()}
-                    {item.count > 0 && "+"}
+                  {/* Counter with enhanced styling */}
+                  <div className={`text-5xl md:text-6xl font-bold ${item.textColor} mb-3 font-sf-pro`}>
+                    <span className="block">
+                      {item.count.toLocaleString()}
+                      {item.count > 0 && (
+                        <span className="text-3xl align-top">+</span>
+                      )}
+                    </span>
                   </div>
                   
-                  <div className="text-lg font-medium text-white/90">
+                  {/* Label with better typography */}
+                  <div className={`text-lg font-semibold ${item.textColor}/80 uppercase tracking-wide`}>
                     {item.label}
+                  </div>
+                  
+                  {/* Growth indicator */}
+                  <div className="mt-4 flex justify-center">
+                    <div className={`px-3 py-1 bg-${item.glowColor}/10 rounded-full border border-${item.glowColor}/20`}>
+                      <span className={`text-sm text-${item.glowColor} font-medium`}>
+                        Growing
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Glow effect on hover */}
-                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 bg-gradient-to-br from-white/30 to-transparent"></div>
+                {/* Hover glow effect */}
+                <div 
+                  className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gradient-to-br from-${item.glowColor}/20 to-transparent pointer-events-none`}
+                ></div>
+                
+                {/* Bottom accent line */}
+                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-${item.glowColor} to-${item.glowColor}/50 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500`}></div>
               </div>
             );
           })}
+        </div>
+
+        {/* Additional decorative elements */}
+        <div className="mt-16 text-center">
+          <div className="inline-flex items-center gap-4 text-white/60">
+            <div className="w-8 h-px bg-gradient-to-r from-transparent to-white/30"></div>
+            <span className="text-sm font-medium">Since our founding</span>
+            <div className="w-8 h-px bg-gradient-to-l from-transparent to-white/30"></div>
+          </div>
         </div>
       </div>
       
