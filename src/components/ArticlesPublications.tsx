@@ -260,6 +260,8 @@ const ArticlesPublications = () => {
           isOpen={isControlPanelOpen}
           onClose={() => setIsControlPanelOpen(false)}
           onAddContent={handleAddContent}
+          displayMode="home"
+          onDisplayModeChange={() => {}}
         />
 
         <PDFViewer

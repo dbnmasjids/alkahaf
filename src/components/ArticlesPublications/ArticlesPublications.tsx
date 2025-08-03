@@ -7,12 +7,14 @@ import PublicationsTab from "./PublicationsTab";
 import PDFViewer from "./PDFViewer";
 import InsightsControlPanel from "../InsightsControlPanel";
 import { initialArticles, initialPublications } from "./articlesData";
+import { useDisplayMode } from "@/hooks/useDisplayMode";
 
 const ArticlesPublications = () => {
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
   const [articles, setArticles] = useState(initialArticles);
   const [publications, setPublications] = useState(initialPublications);
   const [selectedPDF, setSelectedPDF] = useState<string | null>(null);
+  const { displayModes, updateDisplayMode } = useDisplayMode();
 
   const handleAddContent = (contentData) => {
     if (contentData.type === "article") {
@@ -88,6 +90,8 @@ const ArticlesPublications = () => {
           isOpen={isControlPanelOpen}
           onClose={() => setIsControlPanelOpen(false)}
           onAddContent={handleAddContent}
+          displayMode={displayModes.insights}
+          onDisplayModeChange={(mode) => updateDisplayMode('insights', mode)}
         />
 
         <PDFViewer 

@@ -6,14 +6,24 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Upload, Heart, Plus } from "lucide-react";
+import ModuleToggleSwitch from "@/components/ModuleToggleSwitch";
+import { DisplayMode } from "@/hooks/useDisplayMode";
 
 interface WelfareControlPanelProps {
   isOpen: boolean;
   onClose: () => void;
   onAddProject: (projectData: any) => void;
+  displayMode: DisplayMode;
+  onDisplayModeChange: (mode: DisplayMode) => void;
 }
 
-const WelfareControlPanel = ({ isOpen, onClose, onAddProject }: WelfareControlPanelProps) => {
+const WelfareControlPanel = ({ 
+  isOpen, 
+  onClose, 
+  onAddProject, 
+  displayMode, 
+  onDisplayModeChange 
+}: WelfareControlPanelProps) => {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -57,6 +67,12 @@ const WelfareControlPanel = ({ isOpen, onClose, onAddProject }: WelfareControlPa
             Welfare Project Control Panel
           </DialogTitle>
         </DialogHeader>
+        
+        <ModuleToggleSwitch 
+          mode={displayMode}
+          onModeChange={onDisplayModeChange}
+          moduleName="Welfare Projects"
+        />
         
         <div className="space-y-4">
           <div>

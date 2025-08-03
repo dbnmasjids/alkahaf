@@ -270,6 +270,10 @@ const AudioSection = () => {
           onAddAudio={handleAddAudio}
           backgroundSettings={backgroundSettings}
           onBackgroundSettingsChange={setBackgroundSettings}
+          speakerImage=""
+          onSpeakerImageChange={() => {}}
+          displayMode="home"
+          onDisplayModeChange={() => {}}
         />
       </div>
     </section>

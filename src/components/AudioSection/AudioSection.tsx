@@ -5,6 +5,7 @@ import SpeakersTab from "./SpeakersTab";
 import TracksTab from "./TracksTab";
 import AudioControlPanel from "./AudioControlPanel";
 import { speakers as initialSpeakers, initialAudioTracks } from "./audioData";
+import { useDisplayMode } from "@/hooks/useDisplayMode";
 
 const AudioSection = () => {
   const [activeTab, setActiveTab] = useState("speakers");
@@ -18,6 +19,7 @@ const AudioSection = () => {
     image: "/lovable-uploads/a2dae7b6-ded1-4c3e-9a37-11417c057e90.png",
     opacity: 0.3
   });
+  const { displayModes, updateDisplayMode } = useDisplayMode();
 
   const speakers = initialSpeakers.map(speaker => ({
     ...speaker,
@@ -132,6 +134,8 @@ const AudioSection = () => {
           onBackgroundSettingsChange={setBackgroundSettings}
           speakerImage={speakerImage}
           onSpeakerImageChange={setSpeakerImage}
+          displayMode={displayModes.audio}
+          onDisplayModeChange={(mode) => updateDisplayMode('audio', mode)}
         />
       </div>
     </section>

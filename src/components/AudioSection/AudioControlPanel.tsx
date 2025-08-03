@@ -5,6 +5,8 @@ import { Music, Image, User } from "lucide-react";
 import AudioFormTab from "./AudioFormTab";
 import BackgroundTab from "./BackgroundTab";
 import SpeakerImageTab from "./SpeakerImageTab";
+import ModuleToggleSwitch from "@/components/ModuleToggleSwitch";
+import { DisplayMode } from "@/hooks/useDisplayMode";
 
 interface AudioControlPanelProps {
   isOpen: boolean;
@@ -18,6 +20,8 @@ interface AudioControlPanelProps {
   onBackgroundSettingsChange: (settings: any) => void;
   speakerImage?: string;
   onSpeakerImageChange?: (image: string) => void;
+  displayMode: DisplayMode;
+  onDisplayModeChange: (mode: DisplayMode) => void;
 }
 
 const AudioControlPanel = ({ 
@@ -27,7 +31,9 @@ const AudioControlPanel = ({
   backgroundSettings, 
   onBackgroundSettingsChange,
   speakerImage,
-  onSpeakerImageChange 
+  onSpeakerImageChange,
+  displayMode,
+  onDisplayModeChange 
 }: AudioControlPanelProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -38,6 +44,12 @@ const AudioControlPanel = ({
             Audio Library Control Panel
           </DialogTitle>
         </DialogHeader>
+        
+        <ModuleToggleSwitch 
+          mode={displayMode}
+          onModeChange={onDisplayModeChange}
+          moduleName="Audio Library"
+        />
         
         <Tabs defaultValue="audio" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-4">

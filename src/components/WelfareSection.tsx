@@ -4,10 +4,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Target, Users, Grid3X3, List, Info, TrendingUp } from "lucide-react";
 import { useState } from "react";
 import WelfareControlPanel from "./WelfareControlPanel";
+import { useDisplayMode } from "@/hooks/useDisplayMode";
 
 const WelfareSection = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
+  const { displayModes, updateDisplayMode } = useDisplayMode();
   
   const [projects, setProjects] = useState([
     {
@@ -177,6 +179,8 @@ const WelfareSection = () => {
           isOpen={isControlPanelOpen}
           onClose={() => setIsControlPanelOpen(false)}
           onAddProject={handleAddProject}
+          displayMode={displayModes.welfare}
+          onDisplayModeChange={(mode) => updateDisplayMode('welfare', mode)}
         />
       </div>
     </section>
