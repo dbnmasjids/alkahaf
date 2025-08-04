@@ -5,8 +5,8 @@ import CounterSettingsDialog from "./CounterSettingsDialog";
 const CounterSection = () => {
   const [counts, setCounts] = useState({
     readers: 0,
-    countries: 0,
-    raised: 0,
+    traffic: 0,
+    projects: 0,
     downloads: 0
   });
   const [isVisible, setIsVisible] = useState(false);
@@ -16,8 +16,8 @@ const CounterSection = () => {
 
   const finalCounts = {
     readers: 25000,
-    countries: 15,
-    raised: 250000,
+    traffic: 95,
+    projects: 100,
     downloads: 10000
   };
 
@@ -51,8 +51,8 @@ const CounterSection = () => {
 
       setCounts({
         readers: Math.floor(finalCounts.readers * progress),
-        countries: Math.floor(finalCounts.countries * progress),
-        raised: Math.floor(finalCounts.raised * progress),
+        traffic: Math.floor(finalCounts.traffic * progress),
+        projects: Math.floor(finalCounts.projects * progress),
         downloads: Math.floor(finalCounts.downloads * progress)
       });
 
@@ -80,8 +80,8 @@ const CounterSection = () => {
     },
     {
       icon: Users,
-      label: "Countries Reached", 
-      count: counts.countries,
+      label: "Global Traffic", 
+      count: counts.traffic,
       suffix: "+",
       theme: "audio",
       bgClass: "bg-audio-light border-audio-accent",
@@ -91,9 +91,8 @@ const CounterSection = () => {
     },
     {
       icon: Heart,
-      label: "Rupees Raised",
-      count: counts.raised,
-      prefix: "₹",
+      label: "Projects Completed",
+      count: counts.projects,
       suffix: "+",
       theme: "welfare",
       bgClass: "bg-welfare-light border-welfare-accent",
@@ -108,9 +107,9 @@ const CounterSection = () => {
       suffix: "+",
       theme: "insights",
       bgClass: "bg-insights-light border-insights-accent",
-      iconBg: "bg-insights-secondary",
-      textColor: "text-insights-secondary",
-      glowColor: "insights-secondary"
+      iconBg: "bg-insights-primary",
+      textColor: "text-insights-primary",
+      glowColor: "insights-primary"
     }
   ];
 
@@ -184,10 +183,10 @@ const CounterSection = () => {
                     </div>
                   </div>
                   
-                  {/* Counter with enhanced styling */}
+                   {/* Counter with enhanced styling */}
                   <div className={`text-5xl md:text-6xl font-bold ${item.textColor} mb-3 font-sf-pro`}>
                     <span className="block">
-                      {item.prefix || ""}{item.count.toLocaleString()}{item.suffix || ""}
+                      {item.count.toLocaleString()}{item.suffix || ""}
                     </span>
                   </div>
                   
