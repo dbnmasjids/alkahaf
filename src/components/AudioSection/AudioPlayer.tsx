@@ -101,7 +101,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
     <div className={`group hover:shadow-hover transition-all duration-300 border-[3px] ${themeColors.border} ${themeColors.bg} shadow-lg rounded-lg p-6`}>
       <audio 
         ref={audioRef} 
-        src={track.audio_file_url || `https://www.soundjay.com/misc/sounds/bell-ringing-05.wav`}
+        src={track.audio_file_url ? encodeURI(track.audio_file_url) : `https://www.soundjay.com/misc/sounds/bell-ringing-05.wav`}
         preload="metadata"
         crossOrigin="anonymous"
       />
