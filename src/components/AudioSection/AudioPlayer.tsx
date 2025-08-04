@@ -112,7 +112,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
         <Button 
           size="icon" 
           variant="ghost" 
-          className="flex-shrink-0"
+          className="flex-shrink-0 rounded-full border-2 border-muted-foreground/20 hover:border-muted-foreground/40"
           onClick={onTogglePlay}
         >
           {isPlaying ? (
@@ -155,7 +155,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
               onClick={handleProgressClick}
             >
               <div 
-                className="bg-dark-red h-2 rounded-full transition-all duration-300"
+                className="bg-green-700 h-2 rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
