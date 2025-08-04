@@ -1,10 +1,11 @@
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Music, Image, User } from "lucide-react";
+import { Music, Image, User, List } from "lucide-react";
 import AudioFormTab from "./AudioFormTab";
 import BackgroundTab from "./BackgroundTab";
 import SpeakerImageTab from "./SpeakerImageTab";
+import AudioManageTab from "./AudioManageTab";
 interface AudioControlPanelProps {
   isOpen: boolean;
   onClose: () => void;
@@ -39,10 +40,14 @@ const AudioControlPanel = ({
         </DialogHeader>
         
         <Tabs defaultValue="audio" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 mb-4">
+          <TabsList className="grid w-full grid-cols-4 mb-4">
             <TabsTrigger value="audio" className="flex items-center gap-2">
               <Music className="h-4 w-4" />
               Add Audio
+            </TabsTrigger>
+            <TabsTrigger value="manage" className="flex items-center gap-2">
+              <List className="h-4 w-4" />
+              Manage
             </TabsTrigger>
             <TabsTrigger value="background" className="flex items-center gap-2">
               <Image className="h-4 w-4" />
@@ -59,6 +64,10 @@ const AudioControlPanel = ({
               onAddAudio={onAddAudio}
               onClose={onClose}
             />
+          </TabsContent>
+
+          <TabsContent value="manage">
+            <AudioManageTab onRefresh={() => onAddAudio({})} />
           </TabsContent>
 
           <TabsContent value="background">
