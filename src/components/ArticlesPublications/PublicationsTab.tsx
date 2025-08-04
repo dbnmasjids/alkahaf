@@ -35,8 +35,10 @@ const PublicationsTab = ({ publications }: PublicationsTabProps) => {
   };
 
   const handleDownload = (pdfFile: string) => {
+    // Ensure URL is properly encoded
+    const encodedUrl = encodeURI(pdfFile);
     const link = document.createElement('a');
-    link.href = pdfFile;
+    link.href = encodedUrl;
     link.download = pdfFile.split('/').pop() || 'document.pdf';
     link.target = '_blank';
     document.body.appendChild(link);
@@ -45,7 +47,9 @@ const PublicationsTab = ({ publications }: PublicationsTabProps) => {
   };
 
   const handlePreview = (pdfFile: string) => {
-    window.open(pdfFile, '_blank', 'noopener,noreferrer');
+    // Ensure URL is properly encoded
+    const encodedUrl = encodeURI(pdfFile);
+    window.open(encodedUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
