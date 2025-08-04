@@ -80,8 +80,9 @@ const Index = () => {
                 Explore Our Resources
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                Discover our comprehensive collection of Islamic knowledge, audio content, and community initiatives 
-                designed to enrich your spiritual journey.
+                Discover our comprehensive collection of Islamic knowledge including scholarly articles, 
+                downloadable e-books, enlightening audio lectures, and community welfare initiatives 
+                designed to enrich your spiritual journey and strengthen your faith.
               </p>
               <div className="mt-8 flex justify-center">
                 <div className="flex space-x-2">
