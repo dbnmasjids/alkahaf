@@ -10,23 +10,16 @@ import { Upload, BookOpen, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadFile, getFileSize, validatePDFFile } from "@/lib/supabaseStorage";
 import { toast } from "sonner";
-import ModuleToggleSwitch from "@/components/ModuleToggleSwitch";
-import { DisplayMode } from "@/hooks/useDisplayMode";
-
 interface InsightsControlPanelProps {
   isOpen: boolean;
   onClose: () => void;
   onAddContent: (contentData: any) => void;
-  displayMode: DisplayMode;
-  onDisplayModeChange: (mode: DisplayMode) => void;
 }
 
 const InsightsControlPanel = ({ 
   isOpen, 
   onClose, 
-  onAddContent, 
-  displayMode, 
-  onDisplayModeChange 
+  onAddContent
 }: InsightsControlPanelProps) => {
   const [formData, setFormData] = useState({
     title: "",
@@ -127,12 +120,6 @@ const InsightsControlPanel = ({
             Islamic Insights Control Panel
           </DialogTitle>
         </DialogHeader>
-        
-        <ModuleToggleSwitch 
-          mode={displayMode}
-          onModeChange={onDisplayModeChange}
-          moduleName="Islamic Insights"
-        />
         
         <div className="space-y-4">
           <div>

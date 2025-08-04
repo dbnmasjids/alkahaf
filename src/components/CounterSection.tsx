@@ -1,13 +1,13 @@
 import { useState, useEffect, useRef } from "react";
-import { BookOpen, FileText, Users, Headphones, TrendingUp } from "lucide-react";
+import { Globe, Users, Heart, Download, TrendingUp } from "lucide-react";
 import CounterSettingsDialog from "./CounterSettingsDialog";
 
 const CounterSection = () => {
   const [counts, setCounts] = useState({
-    articles: 0,
-    publications: 0,
-    speakers: 0,
-    audios: 0
+    readers: 0,
+    countries: 0,
+    raised: 0,
+    downloads: 0
   });
   const [isVisible, setIsVisible] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -15,10 +15,10 @@ const CounterSection = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const finalCounts = {
-    articles: 150,
-    publications: 45,
-    speakers: 25,
-    audios: 320
+    readers: 25000,
+    countries: 15,
+    raised: 250000,
+    downloads: 10000
   };
 
   useEffect(() => {
@@ -50,10 +50,10 @@ const CounterSection = () => {
       const progress = easeOutCubic(currentStep / steps);
 
       setCounts({
-        articles: Math.floor(finalCounts.articles * progress),
-        publications: Math.floor(finalCounts.publications * progress),
-        speakers: Math.floor(finalCounts.speakers * progress),
-        audios: Math.floor(finalCounts.audios * progress)
+        readers: Math.floor(finalCounts.readers * progress),
+        countries: Math.floor(finalCounts.countries * progress),
+        raised: Math.floor(finalCounts.raised * progress),
+        downloads: Math.floor(finalCounts.downloads * progress)
       });
 
       if (currentStep >= steps) {
@@ -68,19 +68,10 @@ const CounterSection = () => {
 
   const counterItems = [
     {
-      icon: BookOpen,
-      label: "Articles",
-      count: counts.articles,
-      theme: "insights",
-      bgClass: "bg-insights-light border-insights-accent",
-      iconBg: "bg-insights-primary",
-      textColor: "text-insights-primary",
-      glowColor: "insights-primary"
-    },
-    {
-      icon: FileText,
-      label: "Publications", 
-      count: counts.publications,
+      icon: Globe,
+      label: "Monthly Readers",
+      count: counts.readers,
+      suffix: "+",
       theme: "insights",
       bgClass: "bg-insights-light border-insights-accent",
       iconBg: "bg-insights-primary",
@@ -89,8 +80,9 @@ const CounterSection = () => {
     },
     {
       icon: Users,
-      label: "Speakers",
-      count: counts.speakers,
+      label: "Countries Reached", 
+      count: counts.countries,
+      suffix: "+",
       theme: "audio",
       bgClass: "bg-audio-light border-audio-accent",
       iconBg: "bg-audio-primary",
@@ -98,14 +90,27 @@ const CounterSection = () => {
       glowColor: "audio-primary"
     },
     {
-      icon: Headphones,
-      label: "Audio Tracks",
-      count: counts.audios,
-      theme: "audio",
-      bgClass: "bg-audio-light border-audio-accent",
-      iconBg: "bg-audio-primary",
-      textColor: "text-audio-primary",
-      glowColor: "audio-primary"
+      icon: Heart,
+      label: "Rupees Raised",
+      count: counts.raised,
+      prefix: "₹",
+      suffix: "+",
+      theme: "welfare",
+      bgClass: "bg-welfare-light border-welfare-accent",
+      iconBg: "bg-welfare-primary",
+      textColor: "text-welfare-primary",
+      glowColor: "welfare-primary"
+    },
+    {
+      icon: Download,
+      label: "Total Downloads",
+      count: counts.downloads,
+      suffix: "+",
+      theme: "insights",
+      bgClass: "bg-insights-light border-insights-accent",
+      iconBg: "bg-insights-secondary",
+      textColor: "text-insights-secondary",
+      glowColor: "insights-secondary"
     }
   ];
 
@@ -182,10 +187,7 @@ const CounterSection = () => {
                   {/* Counter with enhanced styling */}
                   <div className={`text-5xl md:text-6xl font-bold ${item.textColor} mb-3 font-sf-pro`}>
                     <span className="block">
-                      {item.count.toLocaleString()}
-                      {item.count > 0 && (
-                        <span className="text-3xl align-top">+</span>
-                      )}
+                      {item.prefix || ""}{item.count.toLocaleString()}{item.suffix || ""}
                     </span>
                   </div>
                   

@@ -134,8 +134,6 @@ const AudioSection = () => {
           onBackgroundSettingsChange={setBackgroundSettings}
           speakerImage={speakerImage}
           onSpeakerImageChange={setSpeakerImage}
-          displayMode={displayModes.audio}
-          onDisplayModeChange={(mode) => updateDisplayMode('audio', mode)}
         />
       </div>
     </section>

@@ -179,8 +179,6 @@ const WelfareSection = () => {
           isOpen={isControlPanelOpen}
           onClose={() => setIsControlPanelOpen(false)}
           onAddProject={handleAddProject}
-          displayMode={displayModes.welfare}
-          onDisplayModeChange={(mode) => updateDisplayMode('welfare', mode)}
         />
       </div>
     </section>

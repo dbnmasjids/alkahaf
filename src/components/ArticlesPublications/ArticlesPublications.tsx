@@ -90,8 +90,6 @@ const ArticlesPublications = () => {
           isOpen={isControlPanelOpen}
           onClose={() => setIsControlPanelOpen(false)}
           onAddContent={handleAddContent}
-          displayMode={displayModes.insights}
-          onDisplayModeChange={(mode) => updateDisplayMode('insights', mode)}
         />
 
         <PDFViewer 
