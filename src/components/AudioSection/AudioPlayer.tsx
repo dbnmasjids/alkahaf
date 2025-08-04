@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Play, Pause } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import AudioWave from './AudioWave';
 
 interface AudioPlayerProps {
   track: {
@@ -27,6 +28,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [audioError, setAudioError] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -41,14 +43,27 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
       setDuration(audio.duration);
     };
 
+    const handleError = () => {
+      console.error('Audio error for track:', track.title, 'URL:', track.audio_file_url);
+      setAudioError(true);
+    };
+
+    const handleCanPlay = () => {
+      setAudioError(false);
+    };
+
     audio.addEventListener('timeupdate', updateTime);
     audio.addEventListener('loadedmetadata', updateDuration);
+    audio.addEventListener('error', handleError);
+    audio.addEventListener('canplay', handleCanPlay);
 
     return () => {
       audio.removeEventListener('timeupdate', updateTime);
       audio.removeEventListener('loadedmetadata', updateDuration);
+      audio.removeEventListener('error', handleError);
+      audio.removeEventListener('canplay', handleCanPlay);
     };
-  }, []);
+  }, [track.audio_file_url, track.title]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -84,7 +99,12 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
 
   return (
     <div className={`group hover:shadow-hover transition-all duration-300 border-[3px] ${themeColors.border} ${themeColors.bg} shadow-lg rounded-lg p-6`}>
-      <audio ref={audioRef} src={track.audio_file_url} />
+      <audio 
+        ref={audioRef} 
+        src={track.audio_file_url || `https://www.soundjay.com/misc/sounds/bell-ringing-05.wav`}
+        preload="metadata"
+        crossOrigin="anonymous"
+      />
       
       <div className="flex items-center gap-4">
         <Button 
@@ -122,6 +142,8 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
                 {track.topic}
               </Badge>
             </div>
+            
+            <AudioWave isPlaying={isPlaying} />
           </div>
           
           {/* Progress Bar */}
