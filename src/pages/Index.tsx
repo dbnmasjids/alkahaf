@@ -30,17 +30,17 @@ const Index = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const [articlesRes, ebooksRes, audioRes] = await Promise.all([
-          (supabase as any).from('articles').select('id', { count: 'exact', head: true }),
-          supabase.storage.from('ebooks').list('', { limit: 1000 }),
-          (supabase as any).from('audio_tracks').select('speaker', { count: 'exact' })
+        const [articlesRes, publicationsRes, audioRes] = await Promise.all([
+          supabase.from('articles').select('id', { count: 'exact', head: true }),
+          supabase.from('publications').select('id', { count: 'exact', head: true }),
+          supabase.from('audio_tracks').select('speaker', { count: 'exact' })
         ]);
 
         const uniqueSpeakers = new Set(audioRes.data?.map((track: any) => track.speaker)).size;
 
         setStats({
           articles: articlesRes.count || 0,
-          ebooks: ebooksRes.data?.length || 0,
+          ebooks: publicationsRes.count || 0,
           audioTracks: audioRes.count || 0,
           speakers: uniqueSpeakers,
           activeProjects: 3, // Static for now
