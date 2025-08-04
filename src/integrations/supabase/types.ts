@@ -188,6 +188,63 @@ export type Database = {
         }
         Relationships: []
       }
+      welfare_projects: {
+        Row: {
+          beneficiaries: number | null
+          created_at: string
+          current_amount: number | null
+          description: string | null
+          end_date: string | null
+          id: string
+          image_file_name: string | null
+          image_url: string | null
+          is_active: boolean | null
+          location: string | null
+          priority: number | null
+          start_date: string | null
+          status: string
+          target_amount: number | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          beneficiaries?: number | null
+          created_at?: string
+          current_amount?: number | null
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          image_file_name?: string | null
+          image_url?: string | null
+          is_active?: boolean | null
+          location?: string | null
+          priority?: number | null
+          start_date?: string | null
+          status?: string
+          target_amount?: number | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          beneficiaries?: number | null
+          created_at?: string
+          current_amount?: number | null
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          image_file_name?: string | null
+          image_url?: string | null
+          is_active?: boolean | null
+          location?: string | null
+          priority?: number | null
+          start_date?: string | null
+          status?: string
+          target_amount?: number | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
