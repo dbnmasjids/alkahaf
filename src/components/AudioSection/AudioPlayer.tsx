@@ -1,0 +1,150 @@
+import { useState, useRef, useEffect } from 'react';
+import { Play, Pause } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+
+interface AudioPlayerProps {
+  track: {
+    id: number;
+    title: string;
+    speaker: string;
+    duration: string;
+    topic: string;
+    description: string;
+    audio_file_url?: string;
+  };
+  isPlaying: boolean;
+  onTogglePlay: () => void;
+  themeColors: {
+    bg: string;
+    border: string;
+    badge: string;
+  };
+}
+
+const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlayerProps) => {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const updateTime = () => {
+      setCurrentTime(audio.currentTime);
+      setProgress((audio.currentTime / audio.duration) * 100);
+    };
+
+    const updateDuration = () => {
+      setDuration(audio.duration);
+    };
+
+    audio.addEventListener('timeupdate', updateTime);
+    audio.addEventListener('loadedmetadata', updateDuration);
+
+    return () => {
+      audio.removeEventListener('timeupdate', updateTime);
+      audio.removeEventListener('loadedmetadata', updateDuration);
+    };
+  }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      audio.play();
+    } else {
+      audio.pause();
+    }
+  }, [isPlaying]);
+
+  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const width = rect.width;
+    const percentage = clickX / width;
+    const newTime = percentage * audio.duration;
+    
+    audio.currentTime = newTime;
+    setCurrentTime(newTime);
+    setProgress(percentage * 100);
+  };
+
+  const formatTime = (time: number) => {
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  };
+
+  return (
+    <div className={`group hover:shadow-hover transition-all duration-300 border-[3px] ${themeColors.border} ${themeColors.bg} shadow-lg rounded-lg p-6`}>
+      <audio ref={audioRef} src={track.audio_file_url} />
+      
+      <div className="flex items-center gap-4">
+        <Button 
+          size="icon" 
+          variant="ghost" 
+          className="flex-shrink-0"
+          onClick={onTogglePlay}
+        >
+          {isPlaying ? (
+            <Pause className="h-4 w-4 text-dark-red" />
+          ) : (
+            <Play className="h-4 w-4 text-dark-red" />
+          )}
+        </Button>
+        
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center justify-between mb-2">
+            <h4 className="font-medium text-foreground truncate font-poppins">{track.title}</h4>
+            <span className="text-sm text-muted-foreground font-poppins">
+              {track.duration}
+            </span>
+          </div>
+          
+          <p className="text-sm text-muted-foreground mb-3 font-poppins">{track.description}</p>
+          
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-4 text-xs font-poppins">
+              <Badge 
+                variant="outline" 
+                className={`border-2 ${themeColors.border.replace('border-', 'border-')} ${themeColors.badge.replace('bg-', 'text-')} bg-transparent hover:${themeColors.bg}`}
+              >
+                {track.speaker}
+              </Badge>
+              <Badge className={`${themeColors.badge} text-white border-2 ${themeColors.border} hover:${themeColors.badge}/90`}>
+                {track.topic}
+              </Badge>
+            </div>
+          </div>
+          
+          {/* Progress Bar */}
+          <div className="space-y-2">
+            <div 
+              className="w-full bg-muted rounded-full h-2 cursor-pointer"
+              onClick={handleProgressClick}
+            >
+              <div 
+                className="bg-dark-red h-2 rounded-full transition-all duration-300"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            
+            <div className="flex justify-between text-xs text-muted-foreground font-poppins">
+              <span>{formatTime(currentTime)}</span>
+              <span>{formatTime(duration)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AudioPlayer;

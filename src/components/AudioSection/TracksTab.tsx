@@ -1,9 +1,6 @@
 
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Play, Pause, Clock } from "lucide-react";
-import AudioWave from "./AudioWave";
+import AudioPlayer from "./AudioPlayer";
 
 interface Track {
   id: number;
@@ -70,56 +67,15 @@ const TracksTab = ({ selectedSpeaker, tracks, playingTrack, onBackToSpeakers, on
       
       <div className="space-y-3">
         {tracks.map((track) => {
-          const { bg, border, badge } = getTopicColors(track.topic);
+          const themeColors = getTopicColors(track.topic);
           return (
-            <Card key={track.id} className={`group hover:shadow-hover transition-all duration-300 border-[3px] ${border} ${bg} shadow-lg`}>
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4">
-                  <Button 
-                    size="icon" 
-                    variant="ghost" 
-                    className="flex-shrink-0"
-                    onClick={() => onTrackPlay(track.id)}
-                  >
-                    {playingTrack === track.id ? (
-                      <Pause className="h-4 w-4 text-dark-red" />
-                    ) : (
-                      <Play className="h-4 w-4 text-dark-red" />
-                    )}
-                  </Button>
-                  
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-medium text-foreground truncate font-poppins">{track.title}</h4>
-                      <span className="text-sm text-muted-foreground flex items-center gap-1 font-poppins">
-                        <Clock className="h-3 w-3" />
-                        {track.duration}
-                      </span>
-                    </div>
-                    
-                    <p className="text-sm text-muted-foreground mb-3 font-poppins">{track.description}</p>
-                    
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4 text-xs text-muted-foreground font-poppins">
-                        <span>{track.speaker}</span>
-                        <span>•</span>
-                        <Badge className={`${badge} text-white border-[2px] ${border} hover:${badge}/90`}>
-                          {track.topic}
-                        </Badge>
-                      </div>
-                      
-                      <AudioWave isPlaying={playingTrack === track.id} />
-                    </div>
-                    
-                    {playingTrack === track.id && (
-                      <div className="mt-3 w-full bg-muted rounded-full h-1">
-                        <div className="bg-dark-red h-1 rounded-full w-1/3 transition-all duration-1000"></div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <AudioPlayer
+              key={track.id}
+              track={track}
+              isPlaying={playingTrack === track.id}
+              onTogglePlay={() => onTrackPlay(track.id)}
+              themeColors={themeColors}
+            />
           );
         })}
       </div>
