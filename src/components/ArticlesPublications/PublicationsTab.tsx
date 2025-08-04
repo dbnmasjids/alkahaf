@@ -36,15 +36,16 @@ const PublicationsTab = ({ publications }: PublicationsTabProps) => {
 
   const handleDownload = (pdfFile: string) => {
     const link = document.createElement('a');
-    link.href = `/${pdfFile}`;
+    link.href = pdfFile;
     link.download = pdfFile.split('/').pop() || 'document.pdf';
+    link.target = '_blank';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
   const handlePreview = (pdfFile: string) => {
-    window.open(`/${pdfFile}`, '_blank', 'noopener,noreferrer');
+    window.open(pdfFile, '_blank', 'noopener,noreferrer');
   };
 
   return (

@@ -9,6 +9,7 @@ interface Track {
   duration: string;
   topic: string;
   description: string;
+  audio_file_url?: string;
 }
 
 interface Speaker {

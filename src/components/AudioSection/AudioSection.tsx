@@ -36,7 +36,8 @@ const AudioSection = () => {
           speakerId: 1, // Map to speaker ID based on your logic
           duration: track.duration,
           topic: track.topic,
-          description: track.description || ''
+          description: track.description || '',
+          audio_file_url: track.audio_file_url
         }));
         setAudioTracks(formattedTracks);
       }

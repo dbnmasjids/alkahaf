@@ -36,7 +36,7 @@ const ArticlesPublications = () => {
           excerpt: article.excerpt || '',
           readTime: article.read_time || '5 min read',
           category: article.category,
-          pdfPath: article.pdf_file_url
+          pdfFile: article.pdf_file_url
         }));
         setArticles(formattedArticles);
       }
@@ -50,7 +50,7 @@ const ArticlesPublications = () => {
           pages: publication.pages || 0,
           format: publication.format || 'PDF',
           category: publication.category,
-          pdfPath: publication.pdf_file_url
+          pdfFile: publication.pdf_file_url
         }));
         setPublications(formattedPublications);
       }
