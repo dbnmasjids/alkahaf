@@ -38,6 +38,9 @@ const Navigation = () => {
           scrollToSection('#audio');
         }
         break;
+      case 'notices':
+        navigate('/notices');
+        break;
       case 'welfare':
         if (displayModes.welfare === 'dedicated') {
           navigate('/welfare-projects');
