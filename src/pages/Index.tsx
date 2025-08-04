@@ -44,7 +44,7 @@ const Index = () => {
           audioTracks: audioRes.count || 0,
           speakers: uniqueSpeakers,
           activeProjects: 3, // Static for now
-          totalRaised: 150000 // Static for now
+          totalRaised: 9350 // Static for now
         });
       } catch (error) {
         console.error('Error fetching stats:', error);

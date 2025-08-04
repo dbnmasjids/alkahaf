@@ -32,7 +32,7 @@ const WelfareProjectsSummaryCard = ({
             </div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-welfare-primary">R{totalRaised.toLocaleString()}</div>
+            <div className="text-2xl font-bold text-welfare-primary">${totalRaised.toLocaleString()}</div>
             <div className="text-sm text-welfare-primary/70 flex items-center justify-center gap-1">
               <Heart className="h-3 w-3" />
               Total Raised
