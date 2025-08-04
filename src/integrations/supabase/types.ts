@@ -101,6 +101,48 @@ export type Database = {
         }
         Relationships: []
       }
+      notices: {
+        Row: {
+          created_at: string
+          description: string | null
+          event_date: string | null
+          id: string
+          is_active: boolean | null
+          notice_type: string
+          poster_file_name: string
+          poster_url: string
+          priority: number | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          event_date?: string | null
+          id?: string
+          is_active?: boolean | null
+          notice_type?: string
+          poster_file_name: string
+          poster_url: string
+          priority?: number | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          event_date?: string | null
+          id?: string
+          is_active?: boolean | null
+          notice_type?: string
+          poster_file_name?: string
+          poster_url?: string
+          priority?: number | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       publications: {
         Row: {
           author: string

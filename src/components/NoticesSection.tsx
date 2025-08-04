@@ -3,52 +3,44 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { supabase } from "@/integrations/supabase/client";
 
 const NoticesSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [upcomingNotices, setUpcomingNotices] = useState<any[]>([]);
+  const [infoNotices, setInfoNotices] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const notices = [
-    {
-      id: 1,
-      image: "/lovable-uploads/ea40fef9-8fb6-441f-af02-fcd42846058b.png",
-      title: "Signs of the Hour - Special Program"
-    },
-    {
-      id: 2,
-      image: "/lovable-uploads/fe554b02-2364-4c3e-90c7-aeaba6af1385.png",
-      title: "Zambia Programme Schedule"
-    },
-    {
-      id: 3,
-      image: "/lovable-uploads/f725318d-2955-4deb-ab4a-286787b476c8.png",
-      title: "Hazrat Moulana Fazlur Rahman Azmi Program"
-    },
-    {
-      id: 4,
-      image: "/lovable-uploads/69b858b2-3663-4314-8fa3-eae5479148b3.png",
-      title: "Dilemmas Facing the Youth"
-    },
-    {
-      id: 5,
-      image: "/lovable-uploads/b1ce7ce5-eac8-4226-9d40-857e1075611a.png",
-      title: "Turkey/Syria Earthquake Report"
-    },
-    {
-      id: 6,
-      image: "/lovable-uploads/791a675b-c150-4e6a-be54-48833a6c3613.png",
-      title: "Zambia Programme Details"
-    },
-    {
-      id: 7,
-      image: "/lovable-uploads/d3ca1919-749b-43f7-a542-07776013dd2c.png",
-      title: "Islaahi Programme"
-    },
-    {
-      id: 8,
-      image: "/lovable-uploads/514cf2b8-afa8-433c-b94e-af1f31443489.png",
-      title: "Annual Islaahi Jalsa"
-    }
-  ];
+  useEffect(() => {
+    const fetchNotices = async () => {
+      try {
+        const { data: notices, error } = await supabase
+          .from('notices')
+          .select('*')
+          .eq('is_active', true)
+          .order('priority', { ascending: false });
+
+        if (error) {
+          console.error('Error fetching notices:', error);
+          return;
+        }
+
+        const upcoming = notices.filter(notice => notice.notice_type === 'upcoming');
+        const info = notices.filter(notice => notice.notice_type === 'info');
+
+        setUpcomingNotices(upcoming);
+        setInfoNotices(info);
+      } catch (error) {
+        console.error('Error fetching notices:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchNotices();
+  }, []);
+
+  const notices = upcomingNotices; // Use for slider
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % notices.length);
@@ -88,12 +80,14 @@ const NoticesSection = () => {
   }, [currentSlide]);
 
   useEffect(() => {
+    if (notices.length === 0) return;
+    
     const interval = setInterval(() => {
       nextSlide();
     }, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [notices.length]);
 
   return (
     <section id="notices" className="py-20 bg-accent/30 border-b-[3px] border-border">
@@ -126,60 +120,99 @@ const NoticesSection = () => {
           </div>
 
           <TabsContent value="upcoming">
-            <div className="relative mb-8 md:mb-12">
-              <div className="relative h-[500px] md:h-[600px] flex items-center justify-center" style={{ perspective: "1200px" }}>
-                {notices.map((notice, index) => (
-                  <div
-                    key={notice.id}
-                    className="slider-card absolute left-1/2 transition-all duration-700 ease-out cursor-pointer"
-                  >
-                    <div className="rounded-xl shadow-elegant overflow-hidden w-80 h-[450px] md:h-[500px] bg-transparent">
-                      <img 
-                        src={notice.image} 
-                        alt={notice.title}
-                        className="w-full h-full object-contain rounded-xl"
-                      />
+            {loading ? (
+              <div className="text-center py-20">
+                <p className="text-muted-foreground">Loading notices...</p>
+              </div>
+            ) : notices.length === 0 ? (
+              <div className="text-center py-20">
+                <p className="text-muted-foreground">No upcoming notices at this time.</p>
+              </div>
+            ) : (
+              <div className="relative mb-8 md:mb-12">
+                <div className="relative h-[500px] md:h-[600px] flex items-center justify-center" style={{ perspective: "1200px" }}>
+                  {notices.map((notice, index) => (
+                    <div
+                      key={notice.id}
+                      className="slider-card absolute left-1/2 transition-all duration-700 ease-out cursor-pointer"
+                    >
+                      <div className="rounded-xl shadow-elegant overflow-hidden w-80 h-[450px] md:h-[500px] bg-transparent">
+                        <img 
+                          src={notice.poster_url} 
+                          alt={notice.title}
+                          className="w-full h-full object-contain rounded-xl"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 bg-background/90 hover:bg-background shadow-elegant rounded-full hidden md:flex"
+                  onClick={prevSlide}
+                >
+                  <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
+                </Button>
+                
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 bg-background/90 hover:bg-background shadow-elegant rounded-full hidden md:flex"
+                  onClick={nextSlide}
+                >
+                  <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
+                </Button>
+
+                <div className="flex justify-center mt-8 md:mt-10 space-x-2">
+                  {notices.map((_, index) => (
+                    <button
+                      key={index}
+                      className={`w-2 h-2 md:w-3 md:h-3 rounded-full transition-colors duration-300 ${
+                        index === currentSlide ? 'bg-dark-yellow' : 'bg-muted'
+                      }`}
+                      onClick={() => setCurrentSlide(index)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="info">
+            {loading ? (
+              <div className="text-center py-20">
+                <p className="text-muted-foreground">Loading information...</p>
+              </div>
+            ) : infoNotices.length === 0 ? (
+              <div className="text-center py-20">
+                <p className="text-muted-foreground">No information notices at this time.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {infoNotices.map((notice) => (
+                  <div key={notice.id} className="bg-background rounded-xl shadow-elegant overflow-hidden border border-border">
+                    <img 
+                      src={notice.poster_url} 
+                      alt={notice.title}
+                      className="w-full h-48 object-cover"
+                    />
+                    <div className="p-4">
+                      <h3 className="font-semibold text-foreground mb-2">{notice.title}</h3>
+                      {notice.description && (
+                        <p className="text-sm text-muted-foreground mb-3">{notice.description}</p>
+                      )}
+                      {notice.event_date && (
+                        <p className="text-xs text-primary font-medium">
+                          {new Date(notice.event_date).toLocaleDateString()}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}
               </div>
-
-              <Button
-                variant="outline"
-                size="icon"
-                className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 bg-background/90 hover:bg-background shadow-elegant rounded-full hidden md:flex"
-                onClick={prevSlide}
-              >
-                <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
-              </Button>
-              
-              <Button
-                variant="outline"
-                size="icon"
-                className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 bg-background/90 hover:bg-background shadow-elegant rounded-full hidden md:flex"
-                onClick={nextSlide}
-              >
-                <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
-              </Button>
-
-              <div className="flex justify-center mt-8 md:mt-10 space-x-2">
-                {notices.map((_, index) => (
-                  <button
-                    key={index}
-                    className={`w-2 h-2 md:w-3 md:h-3 rounded-full transition-colors duration-300 ${
-                      index === currentSlide ? 'bg-dark-yellow' : 'bg-muted'
-                    }`}
-                    onClick={() => setCurrentSlide(index)}
-                  />
-                ))}
-              </div>
-            </div>
-          </TabsContent>
-
-          <TabsContent value="info">
-            <div className="text-center py-20">
-              <p className="text-muted-foreground">Information content will be displayed here.</p>
-            </div>
+            )}
           </TabsContent>
         </Tabs>
       </div>
