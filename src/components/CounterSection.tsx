@@ -105,11 +105,11 @@ const CounterSection = () => {
       label: "Total Downloads",
       count: counts.downloads,
       suffix: "+",
-      theme: "insights",
-      bgClass: "bg-insights-light border-insights-accent",
-      iconBg: "bg-insights-primary",
-      textColor: "text-insights-primary",
-      glowColor: "insights-primary"
+      theme: "dark",
+      bgClass: "bg-muted/50 border-border",
+      iconBg: "bg-foreground",
+      textColor: "text-foreground",
+      glowColor: "foreground"
     }
   ];
 
@@ -159,7 +159,7 @@ const CounterSection = () => {
         </div>
 
         {/* Enhanced Counter Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 max-w-7xl mx-auto">
           {counterItems.map((item, index) => {
             const Icon = item.icon;
             return (

@@ -9,31 +9,31 @@ const WelfareProjects = () => {
   return (
     <div className="min-h-screen bg-background font-sf-pro">
       <div className="container mx-auto px-4 py-8">
-        <div className="relative mb-12 p-8 bg-gradient-to-br from-welfare-light to-white rounded-3xl border-2 border-welfare-accent shadow-elegant">
-          <div className="absolute inset-0 bg-gradient-to-br from-welfare-primary/5 to-transparent rounded-3xl"></div>
+        <div className="relative mb-8 md:mb-12 p-4 md:p-8 bg-gradient-to-br from-welfare-light to-white rounded-2xl md:rounded-3xl border-2 border-welfare-accent shadow-elegant">
+          <div className="absolute inset-0 bg-gradient-to-br from-welfare-primary/5 to-transparent rounded-2xl md:rounded-3xl"></div>
           
           <div className="relative z-10">
             <Button 
               variant="outline" 
               onClick={() => navigate('/')}
-              className="mb-6 flex items-center gap-2 border-welfare-primary text-welfare-primary hover:bg-welfare-primary hover:text-white transition-all duration-300"
+              className="mb-4 md:mb-6 flex items-center gap-2 border-welfare-primary text-welfare-primary hover:bg-welfare-primary hover:text-white transition-all duration-300 text-sm md:text-base"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
               Back to Home
             </Button>
             
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 bg-welfare-primary rounded-2xl flex items-center justify-center shadow-hover">
-                <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-                  <div className="w-4 h-4 bg-welfare-primary rounded-sm"></div>
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-4">
+              <div className="w-12 h-12 md:w-16 md:h-16 bg-welfare-primary rounded-xl md:rounded-2xl flex items-center justify-center shadow-hover">
+                <div className="w-6 h-6 md:w-8 md:h-8 bg-white rounded-lg flex items-center justify-center">
+                  <div className="w-3 h-3 md:w-4 md:h-4 bg-welfare-primary rounded-sm"></div>
                 </div>
               </div>
               
-              <div>
-                <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-welfare-primary to-welfare-primary/80 bg-clip-text text-transparent mb-2">
+              <div className="flex-1">
+                <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-welfare-primary to-welfare-primary/80 bg-clip-text text-transparent mb-1 md:mb-2">
                   Welfare Projects
                 </h1>
-                <p className="text-lg text-welfare-primary/70 font-medium">
+                <p className="text-sm md:text-lg text-welfare-primary/70 font-medium leading-relaxed">
                   Support our meaningful community initiatives and charitable work
                 </p>
               </div>
