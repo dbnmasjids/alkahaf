@@ -47,8 +47,10 @@ const PublicationsTab = ({ publications }: PublicationsTabProps) => {
   };
 
   const handlePreview = (pdfFile: string) => {
-    // Ensure URL is properly encoded
+    // Debug logging
+    console.log('Original PDF URL:', pdfFile);
     const encodedUrl = encodeURI(pdfFile);
+    console.log('Encoded PDF URL:', encodedUrl);
     window.open(encodedUrl, '_blank', 'noopener,noreferrer');
   };
 
