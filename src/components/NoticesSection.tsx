@@ -1,42 +1,44 @@
 
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
+import NoticesControlPanel from "./NoticesControlPanel";
 
 const NoticesSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [upcomingNotices, setUpcomingNotices] = useState<any[]>([]);
   const [infoNotices, setInfoNotices] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
+
+  const fetchNotices = async () => {
+    try {
+      const { data: notices, error } = await supabase
+        .from('notices')
+        .select('*')
+        .eq('is_active', true)
+        .order('priority', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching notices:', error);
+        return;
+      }
+
+      const upcoming = notices.filter(notice => notice.notice_type === 'upcoming');
+      const info = notices.filter(notice => notice.notice_type === 'info');
+
+      setUpcomingNotices(upcoming);
+      setInfoNotices(info);
+    } catch (error) {
+      console.error('Error fetching notices:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchNotices = async () => {
-      try {
-        const { data: notices, error } = await supabase
-          .from('notices')
-          .select('*')
-          .eq('is_active', true)
-          .order('priority', { ascending: false });
-
-        if (error) {
-          console.error('Error fetching notices:', error);
-          return;
-        }
-
-        const upcoming = notices.filter(notice => notice.notice_type === 'upcoming');
-        const info = notices.filter(notice => notice.notice_type === 'info');
-
-        setUpcomingNotices(upcoming);
-        setInfoNotices(info);
-      } catch (error) {
-        console.error('Error fetching notices:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchNotices();
   }, []);
 
@@ -90,7 +92,21 @@ const NoticesSection = () => {
   }, [notices.length]);
 
   return (
-    <section id="notices" className="py-20 bg-accent/30 border-b-[3px] border-border">
+    <section 
+      id="notices" 
+      className="py-20 bg-accent/30 border-b-[3px] border-border relative"
+      onDoubleClick={() => setIsControlPanelOpen(true)}
+    >
+      {/* Admin Control Button */}
+      <Button
+        variant="outline"
+        size="sm"
+        className="absolute top-4 right-4 z-10 opacity-50 hover:opacity-100 transition-opacity"
+        onClick={() => setIsControlPanelOpen(true)}
+      >
+        <Settings className="h-4 w-4" />
+      </Button>
+
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
@@ -216,6 +232,12 @@ const NoticesSection = () => {
           </TabsContent>
         </Tabs>
       </div>
+
+      <NoticesControlPanel 
+        isOpen={isControlPanelOpen}
+        onClose={() => setIsControlPanelOpen(false)}
+        onAddNotice={fetchNotices}
+      />
     </section>
   );
 };

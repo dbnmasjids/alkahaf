@@ -99,3 +99,27 @@ export const deleteAudioTrack = async (id: string, audioUrl: string) => {
     console.warn('Failed to delete audio file:', storageError);
   }
 };
+
+export const deleteNotice = async (id: string, posterUrl: string) => {
+  // Delete from database
+  const { error } = await supabase
+    .from('notices')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    throw new Error(`Failed to delete notice: ${error.message}`);
+  }
+
+  // Delete poster from storage if it's a Supabase URL
+  try {
+    if (posterUrl.includes('supabase.co')) {
+      const path = posterUrl.split('/').pop();
+      if (path) {
+        await deleteFileFromStorage('posters', path);
+      }
+    }
+  } catch (storageError) {
+    console.warn('Failed to delete poster:', storageError);
+  }
+};
