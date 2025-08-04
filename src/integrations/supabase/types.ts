@@ -10,11 +10,142 @@ export type Database = {
   // Allows to automatically instanciate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "12.2.3 (519615d)"
+    PostgrestVersion: "12.2.12 (cd3cf9e)"
   }
   public: {
     Tables: {
-      [_ in never]: never
+      articles: {
+        Row: {
+          author: string
+          category: string
+          created_at: string
+          excerpt: string | null
+          file_size_mb: number | null
+          id: string
+          pdf_file_name: string
+          pdf_file_url: string
+          publish_date: string
+          read_time: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author: string
+          category: string
+          created_at?: string
+          excerpt?: string | null
+          file_size_mb?: number | null
+          id?: string
+          pdf_file_name: string
+          pdf_file_url: string
+          publish_date?: string
+          read_time?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          category?: string
+          created_at?: string
+          excerpt?: string | null
+          file_size_mb?: number | null
+          id?: string
+          pdf_file_name?: string
+          pdf_file_url?: string
+          publish_date?: string
+          read_time?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      audio_tracks: {
+        Row: {
+          audio_file_name: string
+          audio_file_url: string
+          created_at: string
+          description: string | null
+          duration: string
+          file_size_mb: number | null
+          id: string
+          speaker: string
+          title: string
+          topic: string
+          updated_at: string
+        }
+        Insert: {
+          audio_file_name: string
+          audio_file_url: string
+          created_at?: string
+          description?: string | null
+          duration: string
+          file_size_mb?: number | null
+          id?: string
+          speaker: string
+          title: string
+          topic: string
+          updated_at?: string
+        }
+        Update: {
+          audio_file_name?: string
+          audio_file_url?: string
+          created_at?: string
+          description?: string | null
+          duration?: string
+          file_size_mb?: number | null
+          id?: string
+          speaker?: string
+          title?: string
+          topic?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      publications: {
+        Row: {
+          author: string
+          category: string
+          created_at: string
+          description: string | null
+          file_size_mb: number | null
+          format: string | null
+          id: string
+          pages: number | null
+          pdf_file_name: string
+          pdf_file_url: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author: string
+          category: string
+          created_at?: string
+          description?: string | null
+          file_size_mb?: number | null
+          format?: string | null
+          id?: string
+          pages?: number | null
+          pdf_file_name: string
+          pdf_file_url: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          category?: string
+          created_at?: string
+          description?: string | null
+          file_size_mb?: number | null
+          format?: string | null
+          id?: string
+          pages?: number | null
+          pdf_file_name?: string
+          pdf_file_url?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
