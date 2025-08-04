@@ -51,7 +51,7 @@ const ArticlesPublications = () => {
           format: publication.format || 'PDF',
           size: publication.file_size_mb ? `${publication.file_size_mb} MB` : 'Unknown',
           category: publication.category,
-          pdfFile: `https://pmgwhsdwctqkgyxdacro.supabase.co/storage/v1/object/public/publications/publications/${publication.pdf_file_name}`
+          pdfFile: publication.pdf_file_url
         }));
         setPublications(formattedPublications);
       }
