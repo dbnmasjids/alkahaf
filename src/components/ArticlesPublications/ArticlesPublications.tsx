@@ -1,48 +1,69 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { BookOpen, Download } from "lucide-react";
 import ArticlesTab from "./ArticlesTab";
 import PublicationsTab from "./PublicationsTab";
 import PDFViewer from "./PDFViewer";
 import InsightsControlPanel from "../InsightsControlPanel";
-import { initialArticles, initialPublications } from "./articlesData";
 import { useDisplayMode } from "@/hooks/useDisplayMode";
+import { supabase } from "@/integrations/supabase/client";
 
 const ArticlesPublications = () => {
+  const [articles, setArticles] = useState([]);
+  const [publications, setPublications] = useState([]);
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
-  const [articles, setArticles] = useState(initialArticles);
-  const [publications, setPublications] = useState(initialPublications);
   const [selectedPDF, setSelectedPDF] = useState<string | null>(null);
-  const { displayModes, updateDisplayMode } = useDisplayMode();
+  const [loading, setLoading] = useState(true);
+  const { displayModes } = useDisplayMode();
 
-  const handleAddContent = (contentData) => {
-    if (contentData.type === "article") {
-      const newArticle = {
-        id: articles.length + 1,
-        title: contentData.title,
-        author: contentData.author,
-        excerpt: contentData.description,
-        readTime: "5 min read",
-        category: contentData.category,
-        publishDate: new Date().toISOString().split('T')[0],
-        pdfFile: contentData.pdfFile?.name || ""
-      };
-      setArticles([...articles, newArticle]);
-    } else {
-      const newPublication = {
-        id: publications.length + 1,
-        title: contentData.title,
-        author: contentData.author,
-        description: contentData.description,
-        pages: parseInt(contentData.pages) || 0,
-        format: "PDF",
-        size: contentData.size,
-        category: contentData.category,
-        pdfFile: contentData.pdfFile?.name || ""
-      };
-      setPublications([...publications, newPublication]);
+  useEffect(() => {
+    loadContent();
+  }, []);
+
+  const loadContent = async () => {
+    try {
+      setLoading(true);
+      const [articlesResponse, publicationsResponse] = await Promise.all([
+        supabase.from('articles').select('*').order('created_at', { ascending: false }),
+        supabase.from('publications').select('*').order('created_at', { ascending: false })
+      ]);
+
+      if (articlesResponse.data) {
+        const formattedArticles = articlesResponse.data.map(article => ({
+          id: article.id,
+          title: article.title,
+          author: article.author,
+          excerpt: article.excerpt || '',
+          readTime: article.read_time || '5 min read',
+          category: article.category,
+          pdfPath: article.pdf_file_url
+        }));
+        setArticles(formattedArticles);
+      }
+
+      if (publicationsResponse.data) {
+        const formattedPublications = publicationsResponse.data.map(publication => ({
+          id: publication.id,
+          title: publication.title,
+          author: publication.author,
+          description: publication.description || '',
+          pages: publication.pages || 0,
+          format: publication.format || 'PDF',
+          category: publication.category,
+          pdfPath: publication.pdf_file_url
+        }));
+        setPublications(formattedPublications);
+      }
+    } catch (error) {
+      console.error('Error loading content:', error);
+    } finally {
+      setLoading(false);
     }
+  };
+
+  const handleAddContent = () => {
+    // Refresh content after adding new items
+    loadContent();
   };
 
   const handleViewPDF = (pdfPath: string) => {

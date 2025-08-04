@@ -1,18 +1,51 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Users, Music } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import SpeakersTab from "./SpeakersTab";
 import TracksTab from "./TracksTab";
 import AudioControlPanel from "./AudioControlPanel";
-import { speakers as initialSpeakers, initialAudioTracks } from "./audioData";
+import { speakers as initialSpeakers } from "./audioData";
 import { useDisplayMode } from "@/hooks/useDisplayMode";
+import { supabase } from "@/integrations/supabase/client";
 
 const AudioSection = () => {
   const [activeTab, setActiveTab] = useState("speakers");
   const [selectedSpeaker, setSelectedSpeaker] = useState(null);
   const [playingTrack, setPlayingTrack] = useState(null);
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
-  const [audioTracks, setAudioTracks] = useState(initialAudioTracks);
+  const [audioTracks, setAudioTracks] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadAudioTracks();
+  }, []);
+
+  const loadAudioTracks = async () => {
+    try {
+      setLoading(true);
+      const { data } = await supabase
+        .from('audio_tracks')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (data) {
+        const formattedTracks = data.map(track => ({
+          id: track.id,
+          title: track.title,
+          speaker: track.speaker,
+          speakerId: 1, // Map to speaker ID based on your logic
+          duration: track.duration,
+          topic: track.topic,
+          description: track.description || ''
+        }));
+        setAudioTracks(formattedTracks);
+      }
+    } catch (error) {
+      console.error('Error loading audio tracks:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
   const [speakerImage, setSpeakerImage] = useState<string>("/lovable-uploads/808fdc30-37e7-46eb-8dfe-6761b68a681c.png");
   const [backgroundSettings, setBackgroundSettings] = useState({
     enabled: true,
@@ -40,17 +73,9 @@ const AudioSection = () => {
     setPlayingTrack(playingTrack === trackId ? null : trackId);
   };
 
-  const handleAddAudio = (audioData) => {
-    const newTrack = {
-      id: audioTracks.length + 1,
-      title: audioData.title,
-      speaker: audioData.speaker,
-      speakerId: speakers.find(s => s.name === audioData.speaker)?.id || 1,
-      duration: audioData.duration,
-      topic: audioData.topic,
-      description: audioData.description
-    };
-    setAudioTracks([...audioTracks, newTrack]);
+  const handleAddAudio = () => {
+    // Refresh audio tracks after adding new items
+    loadAudioTracks();
   };
 
   const getFilteredTracks = () => {
