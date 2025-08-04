@@ -78,7 +78,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
 
   const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !audio.duration || !isFinite(audio.duration)) return;
 
     const rect = e.currentTarget.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
@@ -86,9 +86,11 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
     const percentage = clickX / width;
     const newTime = percentage * audio.duration;
     
-    audio.currentTime = newTime;
-    setCurrentTime(newTime);
-    setProgress(percentage * 100);
+    if (isFinite(newTime)) {
+      audio.currentTime = newTime;
+      setCurrentTime(newTime);
+      setProgress(percentage * 100);
+    }
   };
 
   const formatTime = (time: number) => {
