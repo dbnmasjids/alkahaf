@@ -165,7 +165,7 @@ const CounterSection = () => {
             return (
               <div
                 key={item.label}
-                className="group relative overflow-hidden rounded-3xl bg-white/10 backdrop-blur-lg border-2 border-white/20 hover:shadow-elegant transition-all duration-500 hover:scale-105 hover:-translate-y-2"
+                className="group relative overflow-hidden rounded-3xl bg-white/20 backdrop-blur-lg border-2 border-white/30 hover:shadow-elegant transition-all duration-500 hover:scale-105 hover:-translate-y-2"
                 style={{
                   animationDelay: `${index * 0.15}s`,
                   animation: isVisible ? 'fade-in 0.8s ease-out forwards' : 'none'
