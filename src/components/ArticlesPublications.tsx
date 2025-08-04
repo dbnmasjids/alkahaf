@@ -13,7 +13,7 @@ const ArticlesPublications = () => {
   const [pdfViewerOpen, setPdfViewerOpen] = useState(false);
   const [selectedPdfPath, setSelectedPdfPath] = useState<string | null>(null);
   const [articles, setArticles] = useState<any[]>([]);
-  const [publications, setPublications] = useState<any[]>([]);
+  const [ebooks, setEbooks] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -32,13 +32,16 @@ const ArticlesPublications = () => {
 
       if (articlesError) throw articlesError;
 
-      // Load publications  
-      const { data: publicationsData, error: publicationsError } = await (supabase as any)
-        .from('publications')
-        .select('*')
-        .order('created_at', { ascending: false });
+      // Load e-books from storage bucket
+      const { data: ebooksData, error: ebooksError } = await supabase.storage
+        .from('ebooks')
+        .list('', {
+          limit: 100,
+          offset: 0,
+          sortBy: { column: 'created_at', order: 'desc' }
+        });
 
-      if (publicationsError) throw publicationsError;
+      if (ebooksError) throw ebooksError;
 
       // Format articles data
       const formattedArticles = articlesData?.map((article: any) => ({
@@ -52,21 +55,21 @@ const ArticlesPublications = () => {
         pdfFile: article.pdf_file_url
       })) || [];
 
-      // Format publications data
-      const formattedPublications = publicationsData?.map((pub: any) => ({
-        id: pub.id,
-        title: pub.title,
-        author: pub.author,
-        description: pub.description,
-        pages: pub.pages,
-        format: pub.format,
-        size: `${pub.file_size_mb} MB`,
-        category: pub.category,
-        pdfFile: pub.pdf_file_url
+      // Format e-books data
+      const formattedEbooks = ebooksData?.map((file: any) => ({
+        id: file.id || file.name,
+        title: file.name.replace('.pdf', '').replace(/_/g, ' '),
+        author: 'Various Authors',
+        description: `A comprehensive Islamic e-book covering important topics.`,
+        pages: 'Unknown',
+        format: 'PDF',
+        size: file.metadata?.size ? `${(file.metadata.size / (1024 * 1024)).toFixed(1)} MB` : 'Unknown',
+        category: 'Islamic Literature',
+        pdfFile: `https://pmgwhsdwctqkgyxdacro.supabase.co/storage/v1/object/public/ebooks/${file.name}`
       })) || [];
 
       setArticles(formattedArticles);
-      setPublications(formattedPublications);
+      setEbooks(formattedEbooks);
       
     } catch (error) {
       console.error('Error loading content:', error);
@@ -135,7 +138,7 @@ const ArticlesPublications = () => {
             </TabsTrigger>
             <TabsTrigger value="publications" className="flex items-center gap-2">
               <Download className="h-4 w-4" />
-              Publications
+              E-Books
             </TabsTrigger>
           </TabsList>
           
@@ -206,7 +209,7 @@ const ArticlesPublications = () => {
                     </CardContent>
                   </Card>
                 ))
-              ) : publications.map((publication) => (
+              ) : ebooks.map((publication) => (
                 <Card key={publication.id} className="group hover:shadow-hover transition-all duration-300 cursor-pointer">
                   <CardContent className="p-6">
                     <div className="mb-4">

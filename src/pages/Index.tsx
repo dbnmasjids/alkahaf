@@ -1,7 +1,7 @@
 
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
-import ArticlesPublications from "@/components/ArticlesPublications/ArticlesPublications";
+import ArticlesPublications from "@/components/ArticlesPublications";
 import AudioSection from "@/components/AudioSection/AudioSection";
 import NoticesSection from "@/components/NoticesSection";
 import WelfareSection from "@/components/WelfareSection";
@@ -20,7 +20,7 @@ const Index = () => {
   const { displayModes } = useDisplayMode();
   const [stats, setStats] = useState({
     articles: 0,
-    publications: 0,
+    ebooks: 0,
     audioTracks: 0,
     speakers: 0,
     activeProjects: 0,
@@ -30,9 +30,9 @@ const Index = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const [articlesRes, publicationsRes, audioRes] = await Promise.all([
+        const [articlesRes, ebooksRes, audioRes] = await Promise.all([
           (supabase as any).from('articles').select('id', { count: 'exact', head: true }),
-          (supabase as any).from('publications').select('id', { count: 'exact', head: true }),
+          supabase.storage.from('ebooks').list('', { limit: 1000 }),
           (supabase as any).from('audio_tracks').select('speaker', { count: 'exact' })
         ]);
 
@@ -40,7 +40,7 @@ const Index = () => {
 
         setStats({
           articles: articlesRes.count || 0,
-          publications: publicationsRes.count || 0,
+          ebooks: ebooksRes.data?.length || 0,
           audioTracks: audioRes.count || 0,
           speakers: uniqueSpeakers,
           activeProjects: 3, // Static for now
@@ -94,10 +94,10 @@ const Index = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {displayModes.insights === 'dedicated' && (
-                <IslamicInsightsSummaryCard 
-                  articlesCount={stats.articles}
-                  publicationsCount={stats.publications}
-                />
+              <IslamicInsightsSummaryCard 
+                articlesCount={stats.articles}
+                ebooksCount={stats.ebooks}
+              />
               )}
               {displayModes.audio === 'dedicated' && (
                 <AudioLibrarySummaryCard 

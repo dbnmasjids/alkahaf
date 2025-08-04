@@ -5,12 +5,12 @@ import { useNavigate } from "react-router-dom";
 
 interface IslamicInsightsSummaryCardProps {
   articlesCount: number;
-  publicationsCount: number;
+  ebooksCount: number;
 }
 
 const IslamicInsightsSummaryCard = ({ 
   articlesCount, 
-  publicationsCount 
+  ebooksCount 
 }: IslamicInsightsSummaryCardProps) => {
   const navigate = useNavigate();
 
@@ -32,7 +32,7 @@ const IslamicInsightsSummaryCard = ({
             </div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-insights-primary">{publicationsCount}</div>
+            <div className="text-2xl font-bold text-insights-primary">{ebooksCount}</div>
             <div className="text-sm text-insights-primary/70 flex items-center justify-center gap-1">
               <BookOpen className="h-3 w-3" />
               E-Books
