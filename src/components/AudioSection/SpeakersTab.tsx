@@ -22,26 +22,26 @@ interface SpeakersTabProps {
 
 const getBorderColor = (color: string): string => {
   const colorMap: { [key: string]: string } = {
-    blue: 'border-slate-300',
-    green: 'border-slate-300',
-    purple: 'border-slate-300',
-    orange: 'border-slate-300',
-    red: 'border-slate-300',
-    teal: 'border-slate-300',
-    indigo: 'border-slate-300',
-    pink: 'border-slate-300',
-    cyan: 'border-slate-300',
-    amber: 'border-slate-300',
-    emerald: 'border-slate-300',
-    violet: 'border-slate-300',
-    rose: 'border-slate-300',
-    sky: 'border-slate-300',
-    lime: 'border-slate-300',
-    fuchsia: 'border-slate-300',
-    slate: 'border-slate-300',
-    stone: 'border-slate-300',
+    blue: 'border-slate-400',
+    green: 'border-stone-400',
+    purple: 'border-neutral-400',
+    orange: 'border-slate-400',
+    red: 'border-stone-400',
+    teal: 'border-neutral-400',
+    indigo: 'border-slate-400',
+    pink: 'border-stone-400',
+    cyan: 'border-neutral-400',
+    amber: 'border-slate-400',
+    emerald: 'border-stone-400',
+    violet: 'border-neutral-400',
+    rose: 'border-slate-400',
+    sky: 'border-stone-400',
+    lime: 'border-neutral-400',
+    fuchsia: 'border-slate-400',
+    slate: 'border-stone-400',
+    stone: 'border-neutral-400',
   };
-  return colorMap[color] || 'border-slate-300';
+  return colorMap[color] || 'border-slate-400';
 };
 
 const getBackgroundColor = (color: string): string => {
@@ -186,7 +186,7 @@ const SpeakersTab: React.FC<SpeakersTabProps> = ({ onSpeakerClick, speakerImage 
       {speakers.map((speaker) => (
         <Card 
           key={speaker.id} 
-          className={`group hover:shadow-hover transition-all duration-300 cursor-pointer border-[3px] ${getBorderColor(speaker.color)} ${getBackgroundColor(speaker.color)} hover:border-primary/30 relative overflow-hidden`}
+          className={`group hover:shadow-hover transition-all duration-300 cursor-pointer border-2 ${getBorderColor(speaker.color)} ${getBackgroundColor(speaker.color)} hover:border-primary/30 relative overflow-hidden`}
           onClick={() => onSpeakerClick(speaker)}
         >
           {speaker.image && (

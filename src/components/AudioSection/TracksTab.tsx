@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import AudioPlayer from "./AudioPlayer";
+import { supabase } from "@/integrations/supabase/client";
+import { useEffect, useState } from "react";
 
 interface Track {
   id: number;
@@ -27,23 +29,52 @@ interface TracksTabProps {
 }
 
 const TracksTab = ({ selectedSpeaker, tracks, playingTrack, onBackToSpeakers, onTrackPlay }: TracksTabProps) => {
-  const getTopicColors = (topic: string) => {
-    const colors: { [key: string]: { bg: string; border: string; badge: string } } = {
-      'Hadith': { bg: 'bg-blue-50/90', border: 'border-blue-800', badge: 'bg-blue-800' },
-      'Tafsir': { bg: 'bg-green-50/90', border: 'border-green-800', badge: 'bg-green-800' },
-      'Youth Guidance': { bg: 'bg-purple-50/90', border: 'border-purple-800', badge: 'bg-purple-800' },
-      'Islamic Ethics': { bg: 'bg-orange-50/90', border: 'border-orange-800', badge: 'bg-orange-800' },
-      'Quran Recitation': { bg: 'bg-emerald-50/90', border: 'border-emerald-800', badge: 'bg-emerald-800' },
-      'Islamic Finance': { bg: 'bg-teal-50/90', border: 'border-teal-800', badge: 'bg-teal-800' },
-      'Spirituality': { bg: 'bg-indigo-50/90', border: 'border-indigo-800', badge: 'bg-indigo-800' },
-      'Fiqh': { bg: 'bg-rose-50/90', border: 'border-rose-800', badge: 'bg-rose-800' },
-      'Islamic History': { bg: 'bg-amber-50/90', border: 'border-amber-800', badge: 'bg-amber-800' },
-      'Prayer & Worship': { bg: 'bg-cyan-50/90', border: 'border-cyan-800', badge: 'bg-cyan-800' },
-      'Family & Society': { bg: 'bg-pink-50/90', border: 'border-pink-800', badge: 'bg-pink-800' },
-      'Contemporary Issues': { bg: 'bg-slate-50/90', border: 'border-slate-800', badge: 'bg-slate-800' },
-      'Spiritual Development': { bg: 'bg-violet-50/90', border: 'border-violet-800', badge: 'bg-violet-800' }
+  const [speakerData, setSpeakerData] = useState<any>(null);
+
+  useEffect(() => {
+    if (selectedSpeaker) {
+      loadSpeakerData();
+    }
+  }, [selectedSpeaker]);
+
+  const loadSpeakerData = async () => {
+    if (!selectedSpeaker) return;
+    
+    try {
+      const { data } = await supabase
+        .from('speakers')
+        .select('*')
+        .eq('name', selectedSpeaker.name)
+        .single();
+      
+      setSpeakerData(data);
+    } catch (error) {
+      console.error('Error loading speaker data:', error);
+    }
+  };
+
+  const getSpeakerThemeColors = (speakerColor: string) => {
+    const colorMap: { [key: string]: { bg: string; border: string; badge: string } } = {
+      blue: { bg: 'bg-slate-50/90', border: 'border-slate-400', badge: 'bg-slate-600' },
+      green: { bg: 'bg-stone-50/90', border: 'border-stone-400', badge: 'bg-stone-600' },
+      purple: { bg: 'bg-neutral-50/90', border: 'border-neutral-400', badge: 'bg-neutral-600' },
+      orange: { bg: 'bg-slate-50/90', border: 'border-slate-400', badge: 'bg-slate-600' },
+      red: { bg: 'bg-stone-50/90', border: 'border-stone-400', badge: 'bg-stone-600' },
+      teal: { bg: 'bg-neutral-50/90', border: 'border-neutral-400', badge: 'bg-neutral-600' },
+      indigo: { bg: 'bg-slate-50/90', border: 'border-slate-400', badge: 'bg-slate-600' },
+      pink: { bg: 'bg-stone-50/90', border: 'border-stone-400', badge: 'bg-stone-600' },
+      cyan: { bg: 'bg-neutral-50/90', border: 'border-neutral-400', badge: 'bg-neutral-600' },
+      amber: { bg: 'bg-slate-50/90', border: 'border-slate-400', badge: 'bg-slate-600' },
+      emerald: { bg: 'bg-stone-50/90', border: 'border-stone-400', badge: 'bg-stone-600' },
+      violet: { bg: 'bg-neutral-50/90', border: 'border-neutral-400', badge: 'bg-neutral-600' },
+      rose: { bg: 'bg-slate-50/90', border: 'border-slate-400', badge: 'bg-slate-600' },
+      sky: { bg: 'bg-stone-50/90', border: 'border-stone-400', badge: 'bg-stone-600' },
+      lime: { bg: 'bg-neutral-50/90', border: 'border-neutral-400', badge: 'bg-neutral-600' },
+      fuchsia: { bg: 'bg-slate-50/90', border: 'border-slate-400', badge: 'bg-slate-600' },
+      slate: { bg: 'bg-stone-50/90', border: 'border-stone-400', badge: 'bg-stone-600' },
+      stone: { bg: 'bg-neutral-50/90', border: 'border-neutral-400', badge: 'bg-neutral-600' },
     };
-    return colors[topic] || { bg: 'bg-gray-50/90', border: 'border-gray-800', badge: 'bg-gray-800' };
+    return colorMap[speakerColor] || { bg: 'bg-slate-50/90', border: 'border-slate-400', badge: 'bg-slate-600' };
   };
 
   return (
@@ -67,7 +98,11 @@ const TracksTab = ({ selectedSpeaker, tracks, playingTrack, onBackToSpeakers, on
       
       <div className="space-y-3">
         {tracks.map((track) => {
-          const themeColors = getTopicColors(track.topic);
+          // Use speaker color theme instead of topic colors for consistency
+          const themeColors = speakerData 
+            ? getSpeakerThemeColors(speakerData.color)
+            : getSpeakerThemeColors('slate');
+          
           return (
             <AudioPlayer
               key={track.id}
