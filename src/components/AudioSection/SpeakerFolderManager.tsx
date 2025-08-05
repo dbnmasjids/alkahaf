@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { CheckCircle, AlertCircle, Folder, Users } from "lucide-react";
+import { CheckCircle, AlertCircle, Folder, Users, Trash2, RefreshCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { deleteFileFromStorage } from "@/lib/deleteHelpers";
 
 interface FolderResult {
   speaker: string;
@@ -34,7 +35,93 @@ interface BulkCreateResult {
 export const SpeakerFolderManager: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [results, setResults] = useState<BulkCreateResult | null>(null);
+  const [currentFolders, setCurrentFolders] = useState<string[]>([]);
+  const [speakers, setSpeakers] = useState<any[]>([]);
+  const [isLoadingFolders, setIsLoadingFolders] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    loadCurrentFolders();
+    loadSpeakers();
+  }, []);
+
+  const loadCurrentFolders = async () => {
+    setIsLoadingFolders(true);
+    try {
+      const { data, error } = await supabase.storage
+        .from('audios')
+        .list('', { limit: 100 });
+
+      if (error) throw error;
+      
+      // Filter out files and get only folders
+      const folders = data?.filter(item => !item.name.includes('.')) || [];
+      setCurrentFolders(folders.map(folder => folder.name));
+    } catch (error) {
+      console.error('Error loading folders:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load current folders",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoadingFolders(false);
+    }
+  };
+
+  const loadSpeakers = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('speakers')
+        .select('*')
+        .eq('is_active', true)
+        .order('name');
+
+      if (error) throw error;
+      setSpeakers(data || []);
+    } catch (error) {
+      console.error('Error loading speakers:', error);
+    }
+  };
+
+  const deleteSpeakerFolder = async (folderName: string, speakerId?: string) => {
+    try {
+      // First delete all files in the folder
+      const { data: files } = await supabase.storage
+        .from('audios')
+        .list(folderName);
+
+      if (files && files.length > 0) {
+        const filePaths = files.map(file => `${folderName}/${file.name}`);
+        await supabase.storage
+          .from('audios')
+          .remove(filePaths);
+      }
+
+      // If speaker exists, deactivate it
+      if (speakerId) {
+        await supabase
+          .from('speakers')
+          .update({ is_active: false })
+          .eq('id', speakerId);
+      }
+
+      await loadCurrentFolders();
+      await loadSpeakers();
+      
+      toast({
+        title: "Folder Deleted",
+        description: `Successfully deleted folder: ${folderName}`,
+      });
+    } catch (error) {
+      console.error('Error deleting folder:', error);
+      toast({
+        title: "Error",
+        description: `Failed to delete folder: ${error.message}`,
+        variant: "destructive",
+      });
+    }
+  };
 
   const handleBulkCreate = async () => {
     setIsProcessing(true);
@@ -54,6 +141,9 @@ export const SpeakerFolderManager: React.FC = () => {
           title: "Folders Created Successfully",
           description: `Created ${data.summary.foldersCreated} new folders, skipped ${data.summary.foldersSkipped} existing ones`,
         });
+        // Refresh the current folders list
+        await loadCurrentFolders();
+        await loadSpeakers();
       }
     } catch (error) {
       console.error('Failed to create speaker folders:', error);
@@ -86,20 +176,78 @@ export const SpeakerFolderManager: React.FC = () => {
           </AlertDescription>
         </Alert>
 
-        <Button 
-          onClick={handleBulkCreate} 
-          disabled={isProcessing}
-          className="w-full"
-        >
-          {isProcessing ? (
-            "Creating Folders..."
+        <div className="flex gap-2">
+          <Button 
+            onClick={handleBulkCreate} 
+            disabled={isProcessing || isLoadingFolders}
+            className="flex-1"
+          >
+            {isProcessing ? (
+              "Creating Folders..."
+            ) : (
+              <>
+                <Users className="h-4 w-4 mr-2" />
+                Create All Speaker Folders
+              </>
+            )}
+          </Button>
+          <Button 
+            onClick={loadCurrentFolders} 
+            disabled={isLoadingFolders}
+            variant="outline"
+            size="icon"
+          >
+            <RefreshCw className={`h-4 w-4 ${isLoadingFolders ? 'animate-spin' : ''}`} />
+          </Button>
+        </div>
+
+        {/* Current Folders Section */}
+        <div className="space-y-4">
+          <h3 className="font-medium text-foreground">Current Folders in Storage ({currentFolders.length})</h3>
+          {isLoadingFolders ? (
+            <div className="space-y-2">
+              {[...Array(3)].map((_, i) => (
+                <div key={i} className="h-12 bg-muted rounded animate-pulse"></div>
+              ))}
+            </div>
+          ) : currentFolders.length > 0 ? (
+            <div className="max-h-60 overflow-y-auto space-y-2">
+              {currentFolders.map((folderName) => {
+                const speaker = speakers.find(s => s.folder_name === folderName);
+                return (
+                  <div key={folderName} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <Folder className="h-4 w-4 text-muted-foreground" />
+                      <div>
+                        <div className="font-medium text-sm">{folderName}</div>
+                        {speaker && (
+                          <div className="text-xs text-muted-foreground">
+                            {speaker.name} • {speaker.specialty}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <Button
+                      onClick={() => deleteSpeakerFolder(folderName, speaker?.id)}
+                      size="sm"
+                      variant="ghost"
+                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                );
+              })}
+            </div>
           ) : (
-            <>
-              <Users className="h-4 w-4 mr-2" />
-              Create All Speaker Folders
-            </>
+            <Alert>
+              <AlertCircle className="h-4 w-4" />
+              <AlertDescription>
+                No folders found in the audios bucket.
+              </AlertDescription>
+            </Alert>
           )}
-        </Button>
+        </div>
 
         {results && (
           <div className="space-y-4 mt-6">
