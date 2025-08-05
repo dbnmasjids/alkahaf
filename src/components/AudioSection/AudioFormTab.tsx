@@ -1,14 +1,14 @@
-
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Upload, Plus } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { uploadFile, getFileSize, validateAudioFile } from "@/lib/supabaseStorage";
-import { toast } from "sonner";
+import React, { useState, useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { Upload, X, Plus } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
+import { uploadFile, getFileSize, validateAudioFile, sanitizeFolderName } from '@/lib/supabaseStorage';
+import { AddSpeakerModal } from './AddSpeakerModal';
 
 interface AudioFormData {
   title: string;
@@ -20,187 +20,299 @@ interface AudioFormData {
 }
 
 interface AudioFormTabProps {
-  onAddAudio: (audioData: AudioFormData) => void;
+  onAddAudio: (audioData: any) => void;
   onClose: () => void;
 }
 
-const AudioFormTab = ({ onAddAudio, onClose }: AudioFormTabProps) => {
+interface Speaker {
+  id: string;
+  name: string;
+  specialty: string;
+  initials: string;
+  color: string;
+  folder_name: string;
+  is_active: boolean;
+}
+
+const AudioFormTab: React.FC<AudioFormTabProps> = ({ onAddAudio, onClose }) => {
   const [formData, setFormData] = useState<AudioFormData>({
-    title: "",
-    speaker: "",
-    duration: "",
-    topic: "",
-    description: "",
-    audioFile: null
+    title: '',
+    speaker: '',
+    duration: '',
+    topic: '',
+    description: '',
+    audioFile: null,
   });
   const [isUploading, setIsUploading] = useState(false);
-
-  const speakers = [
-    "Moulana Imraan Kajee", "Moulana Moosa Kajee", "Moulana Bilal Valli",
-    "Moulana Ahmed Mohamedy", "Moulana Abdurrahman Lambat", "Moulana Dawood Seedat",
-    "Moulana Ismail Bhayat", "Moulana Abdullah Khan", "Moulana Burhaan Mia",
-    "Moulana Abdullah Molvi", "Mufti Muhammad Desai", "Mufti Radha ul Haq",
-    "Moulana Ridhwan Kajee", "Moulana Shabbir Saloojee", "Mufti Yusuf Desai",
-    "Mufti Yaqub Vally", "Qari Ismail Desai", "Mufti Ebrahim Salejee"
-  ];
+  const [speakers, setSpeakers] = useState<Speaker[]>([]);
+  const [isAddSpeakerModalOpen, setIsAddSpeakerModalOpen] = useState(false);
+  const [isLoadingSpeakers, setIsLoadingSpeakers] = useState(true);
 
   const topics = [
-    "Hadith", "Tafsir", "Youth Guidance", "Islamic Ethics", "Quran Recitation",
-    "Islamic Finance", "Spirituality", "Fiqh", "Islamic History", "Prayer & Worship",
-    "Family & Society", "Contemporary Issues", "Spiritual Development"
+    'Quran',
+    'Hadith',
+    'Fiqh',
+    'Islamic History',
+    'Spirituality',
+    'Contemporary Issues',
+    'Prayer & Worship',
+    'Ramadan & Hajj',
   ];
+
+  // Load speakers from database
+  useEffect(() => {
+    loadSpeakers();
+  }, []);
+
+  const loadSpeakers = async () => {
+    try {
+      setIsLoadingSpeakers(true);
+      const { data, error } = await supabase
+        .from('speakers')
+        .select('*')
+        .eq('is_active', true)
+        .order('name');
+
+      if (error) {
+        console.error('Error loading speakers:', error);
+        toast.error('Failed to load speakers');
+        return;
+      }
+
+      setSpeakers(data || []);
+    } catch (error) {
+      console.error('Error loading speakers:', error);
+      toast.error('Failed to load speakers');
+    } finally {
+      setIsLoadingSpeakers(false);
+    }
+  };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file && validateAudioFile(file)) {
-      setFormData({ ...formData, audioFile: file });
+      setFormData(prev => ({ ...prev, audioFile: file }));
     } else if (file) {
-      toast.error("Please select a valid audio file (max 100MB)");
+      toast.error('Please select a valid audio file (max 100MB)');
     }
   };
 
-  const handleSubmit = async () => {
-    if (!formData.title || !formData.speaker || !formData.topic || !formData.audioFile) {
-      toast.error("Please fill in all required fields and upload an audio file");
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.audioFile) {
+      toast.error('Please select an audio file');
+      return;
+    }
+
+    if (!formData.title || !formData.speaker || !formData.duration || !formData.topic) {
+      toast.error('Please fill in all required fields');
       return;
     }
 
     setIsUploading(true);
+
     try {
-      // Upload file to Supabase storage
-      const { url, fileName } = await uploadFile(formData.audioFile, 'audios');
-      
-      // Save to database
-      const tableData = {
-        title: formData.title,
-        speaker: formData.speaker,
-        duration: formData.duration || "Unknown",
-        topic: formData.topic,
-        description: formData.description,
-        audio_file_url: url,
-        audio_file_name: fileName,
-        file_size_mb: getFileSize(formData.audioFile)
-      };
+      // Find speaker data for folder name
+      const selectedSpeaker = speakers.find(s => s.name === formData.speaker);
+      const folderName = selectedSpeaker?.folder_name || sanitizeFolderName(formData.speaker);
 
-      const { error } = await (supabase as any)
+      // Upload file to speaker-specific folder in Supabase storage
+      const { url, fileName } = await uploadFile(formData.audioFile, 'audios', folderName);
+      const fileSize = getFileSize(formData.audioFile);
+
+      // Insert into database
+      const { data, error } = await supabase
         .from('audio_tracks')
-        .insert(tableData);
+        .insert([
+          {
+            title: formData.title,
+            speaker: formData.speaker,
+            duration: formData.duration,
+            topic: formData.topic,
+            description: formData.description,
+            audio_file_url: url,
+            audio_file_name: fileName,
+            file_size_mb: fileSize,
+          },
+        ])
+        .select()
+        .single();
 
-      if (error) throw error;
+      if (error) {
+        throw new Error(error.message);
+      }
 
-      toast.success("Audio uploaded successfully!");
+      toast.success('Audio uploaded successfully!');
+      onAddAudio(data);
       
       // Reset form
       setFormData({
-        title: "", speaker: "", duration: "", topic: "", description: "", audioFile: null
+        title: '',
+        speaker: '',
+        duration: '',
+        topic: '',
+        description: '',
+        audioFile: null,
       });
-      onClose();
-      
     } catch (error) {
       console.error('Upload error:', error);
-      toast.error("Upload failed. Please try again.");
+      toast.error(`Upload failed: ${error.message}`);
     } finally {
       setIsUploading(false);
     }
   };
 
+  const handleAddNewSpeaker = () => {
+    setIsAddSpeakerModalOpen(true);
+  };
+
+  const handleSpeakerAdded = () => {
+    loadSpeakers(); // Refresh speakers list
+  };
+
+  const handleSpeakerChange = (value: string) => {
+    if (value === "__add_new__") {
+      handleAddNewSpeaker();
+      return;
+    }
+    setFormData(prev => ({ ...prev, speaker: value }));
+  };
+
   return (
     <div className="space-y-4">
-      <div>
-        <Label htmlFor="title">Audio Title</Label>
-        <Input
-          id="title"
-          value={formData.title}
-          onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-          placeholder="Enter audio title"
-        />
-      </div>
-
-      <div className="grid grid-cols-2 gap-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <Label htmlFor="speaker">Speaker</Label>
-          <Select value={formData.speaker} onValueChange={(value) => setFormData({ ...formData, speaker: value })}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select speaker" />
-            </SelectTrigger>
-            <SelectContent>
-              {speakers.map((speaker) => (
-                <SelectItem key={speaker} value={speaker}>{speaker}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div>
-          <Label htmlFor="topic">Topic</Label>
-          <Select value={formData.topic} onValueChange={(value) => setFormData({ ...formData, topic: value })}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select topic" />
-            </SelectTrigger>
-            <SelectContent>
-              {topics.map((topic) => (
-                <SelectItem key={topic} value={topic}>{topic}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
-      <div>
-        <Label htmlFor="duration">Duration (e.g., 28:15)</Label>
-        <Input
-          id="duration"
-          value={formData.duration}
-          onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-          placeholder="mm:ss"
-        />
-      </div>
-
-      <div>
-        <Label htmlFor="description">Description</Label>
-        <Textarea
-          id="description"
-          value={formData.description}
-          onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-          placeholder="Brief description of the audio content"
-        />
-      </div>
-
-      <div>
-        <Label htmlFor="audioFile">Upload Audio File</Label>
-        <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-gray-400 transition-colors">
-          <Upload className="h-8 w-8 mx-auto mb-2 text-gray-400" />
-          <p className="text-sm text-gray-600 mb-2">Choose an audio file or drag and drop</p>
+          <Label htmlFor="title">Audio Title</Label>
           <Input
-            id="audioFile"
-            type="file"
-            accept="audio/*"
-            onChange={handleFileUpload}
-            className="hidden"
+            id="title"
+            value={formData.title}
+            onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
+            placeholder="Enter audio title"
+            required
+            disabled={isUploading}
           />
-          <Button 
-            variant="outline" 
-            onClick={() => document.getElementById('audioFile')?.click()}
-          >
-            Browse Files
-          </Button>
-          {formData.audioFile && (
-            <p className="text-sm text-green-600 mt-2">
-              Selected: {formData.audioFile.name}
-            </p>
-          )}
         </div>
-      </div>
 
-      <div className="flex justify-end gap-2 pt-4 border-t">
-        <Button variant="outline" onClick={onClose}>
-          Cancel
-        </Button>
-        <Button onClick={handleSubmit} disabled={isUploading}>
-          <Plus className="h-4 w-4 mr-2" />
-          {isUploading ? "Uploading..." : "Add Audio"}
-        </Button>
-      </div>
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <Label htmlFor="speaker">Speaker</Label>
+            <Select value={formData.speaker} onValueChange={handleSpeakerChange} disabled={isLoadingSpeakers || isUploading}>
+              <SelectTrigger>
+                <SelectValue placeholder={isLoadingSpeakers ? "Loading speakers..." : "Select a speaker"} />
+              </SelectTrigger>
+              <SelectContent>
+                {speakers.map((speaker) => (
+                  <SelectItem key={speaker.id} value={speaker.name}>
+                    {speaker.name}
+                    {speaker.specialty && (
+                      <span className="text-muted-foreground ml-2">({speaker.specialty})</span>
+                    )}
+                  </SelectItem>
+                ))}
+                <SelectItem value="__add_new__" className="border-t">
+                  <div className="flex items-center gap-2 text-primary">
+                    <Plus size={16} />
+                    Add New Speaker
+                  </div>
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div>
+            <Label htmlFor="topic">Topic</Label>
+            <Select value={formData.topic} onValueChange={(value) => setFormData(prev => ({ ...prev, topic: value }))} disabled={isUploading}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select topic" />
+              </SelectTrigger>
+              <SelectContent>
+                {topics.map((topic) => (
+                  <SelectItem key={topic} value={topic}>{topic}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <div>
+          <Label htmlFor="duration">Duration (e.g., 28:15)</Label>
+          <Input
+            id="duration"
+            value={formData.duration}
+            onChange={(e) => setFormData(prev => ({ ...prev, duration: e.target.value }))}
+            placeholder="mm:ss"
+            required
+            disabled={isUploading}
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="description">Description</Label>
+          <Textarea
+            id="description"
+            value={formData.description}
+            onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
+            placeholder="Brief description of the audio content"
+            disabled={isUploading}
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="audioFile">Upload Audio File</Label>
+          <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-gray-400 transition-colors">
+            <Upload className="h-8 w-8 mx-auto mb-2 text-gray-400" />
+            <p className="text-sm text-gray-600 mb-2">Choose an audio file or drag and drop</p>
+            <Input
+              id="audioFile"
+              type="file"
+              accept="audio/*"
+              onChange={handleFileUpload}
+              className="hidden"
+              disabled={isUploading}
+            />
+            <Button 
+              type="button"
+              variant="outline" 
+              onClick={() => document.getElementById('audioFile')?.click()}
+              disabled={isUploading}
+            >
+              Browse Files
+            </Button>
+            {formData.audioFile && (
+              <div className="flex items-center justify-center gap-2 mt-2">
+                <p className="text-sm text-green-600">
+                  Selected: {formData.audioFile.name}
+                </p>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setFormData(prev => ({ ...prev, audioFile: null }))}
+                  disabled={isUploading}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="flex justify-end gap-2 pt-4 border-t">
+          <Button type="button" variant="outline" onClick={onClose} disabled={isUploading}>
+            Cancel
+          </Button>
+          <Button type="submit" disabled={isUploading}>
+            <Plus className="h-4 w-4 mr-2" />
+            {isUploading ? "Uploading..." : "Add Audio"}
+          </Button>
+        </div>
+      </form>
+
+      <AddSpeakerModal
+        isOpen={isAddSpeakerModalOpen}
+        onClose={() => setIsAddSpeakerModalOpen(false)}
+        onSpeakerAdded={handleSpeakerAdded}
+      />
     </div>
   );
 };

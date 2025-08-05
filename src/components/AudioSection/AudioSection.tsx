@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import SpeakersTab from "./SpeakersTab";
 import TracksTab from "./TracksTab";
 import AudioControlPanel from "./AudioControlPanel";
-import { speakers as initialSpeakers } from "./audioData";
 import { useDisplayMode } from "@/hooks/useDisplayMode";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -55,10 +54,6 @@ const AudioSection = () => {
   });
   const { displayModes, updateDisplayMode } = useDisplayMode();
 
-  const speakers = initialSpeakers.map(speaker => ({
-    ...speaker,
-    image: speakerImage
-  }));
 
   const handleSpeakerClick = (speaker) => {
     setSelectedSpeaker(speaker);
@@ -81,7 +76,7 @@ const AudioSection = () => {
 
   const getFilteredTracks = () => {
     if (selectedSpeaker) {
-      return audioTracks.filter(track => track.speakerId === selectedSpeaker.id);
+      return audioTracks.filter(track => track.speaker === selectedSpeaker.name);
     }
     return audioTracks;
   };
@@ -136,8 +131,8 @@ const AudioSection = () => {
           
           <TabsContent value="speakers" className="space-y-6">
             <SpeakersTab 
-              speakers={speakers}
               onSpeakerClick={handleSpeakerClick}
+              speakerImage={speakerImage}
             />
           </TabsContent>
           

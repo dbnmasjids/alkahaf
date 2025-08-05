@@ -30,6 +30,28 @@ export const uploadFile = async (
   };
 };
 
+export const createSpeakerFolder = async (folderName: string): Promise<boolean> => {
+  try {
+    const { error } = await supabase.functions.invoke('create-speaker-folder', {
+      body: { folderName }
+    });
+    
+    return !error;
+  } catch (error) {
+    console.error('Failed to create speaker folder:', error);
+    return false;
+  }
+};
+
+export const sanitizeFolderName = (name: string): string => {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, '') // Remove special characters
+    .replace(/\s+/g, '-') // Replace spaces with hyphens
+    .replace(/-+/g, '-') // Replace multiple hyphens with single
+    .trim();
+};
+
 export const getFileSize = (file: File): number => {
   return Number((file.size / (1024 * 1024)).toFixed(2));
 };

@@ -188,6 +188,42 @@ export type Database = {
         }
         Relationships: []
       }
+      speakers: {
+        Row: {
+          color: string
+          created_at: string
+          folder_name: string
+          id: string
+          initials: string
+          is_active: boolean
+          name: string
+          specialty: string | null
+          updated_at: string
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          folder_name: string
+          id?: string
+          initials: string
+          is_active?: boolean
+          name: string
+          specialty?: string | null
+          updated_at?: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          folder_name?: string
+          id?: string
+          initials?: string
+          is_active?: boolean
+          name?: string
+          specialty?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       welfare_projects: {
         Row: {
           beneficiaries: number | null
