@@ -100,7 +100,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
   };
 
   return (
-    <div className={`group hover:shadow-hover transition-all duration-300 border-[3px] ${themeColors.border} ${themeColors.bg} shadow-lg rounded-lg p-6`}>
+    <div className={`group hover:shadow-hover transition-all duration-300 border-2 ${themeColors.border} ${themeColors.bg} shadow-lg rounded-lg p-4 md:p-6`}>
       <audio 
         ref={audioRef} 
         src={track.audio_file_url ? encodeURI(track.audio_file_url) : `https://www.soundjay.com/misc/sounds/bell-ringing-05.wav`}
@@ -108,62 +108,72 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
         crossOrigin="anonymous"
       />
       
-      <div className="flex items-center gap-4">
-        <Button 
-          size="icon" 
-          variant="ghost" 
-          className="flex-shrink-0 rounded-full border-2 border-muted-foreground/20 hover:border-muted-foreground/40"
-          onClick={onTogglePlay}
-        >
-          {isPlaying ? (
-            <Pause className="h-4 w-4 text-dark-red" />
-          ) : (
-            <Play className="h-4 w-4 text-dark-red" />
-          )}
-        </Button>
+      <div className="space-y-3">
+        {/* Header with title and duration */}
+        <div className="flex items-start justify-between gap-3">
+          <h4 className="font-medium text-foreground leading-tight font-poppins flex-1">
+            {track.title}
+          </h4>
+          <span className="text-sm text-muted-foreground font-poppins flex-shrink-0">
+            {track.duration}
+          </span>
+        </div>
         
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center justify-between mb-2">
-            <h4 className="font-medium text-foreground truncate font-poppins">{track.title}</h4>
-            <span className="text-sm text-muted-foreground font-poppins">
-              {track.duration}
-            </span>
-          </div>
+        {/* Description */}
+        <p className="text-sm text-muted-foreground font-poppins leading-relaxed">
+          {track.description}
+        </p>
+        
+        {/* Speaker and Topic badges - stacked on mobile */}
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+          <Badge 
+            variant="outline" 
+            className={`border-2 ${themeColors.border} ${themeColors.badge.replace('bg-', 'text-')} bg-transparent hover:${themeColors.bg} w-fit`}
+          >
+            {track.speaker}
+          </Badge>
+          <Badge className={`${themeColors.badge} text-white border-2 ${themeColors.border} hover:${themeColors.badge}/90 w-fit`}>
+            {track.topic}
+          </Badge>
+        </div>
+        
+        {/* Player controls */}
+        <div className="flex items-center gap-3">
+          <Button 
+            size="icon" 
+            variant="ghost" 
+            className="flex-shrink-0 rounded-full border-2 border-muted-foreground/20 hover:border-muted-foreground/40 w-10 h-10"
+            onClick={onTogglePlay}
+          >
+            {isPlaying ? (
+              <Pause className="h-4 w-4 text-dark-red" />
+            ) : (
+              <Play className="h-4 w-4 text-dark-red" />
+            )}
+          </Button>
           
-          <p className="text-sm text-muted-foreground mb-3 font-poppins">{track.description}</p>
-          
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-4 text-xs font-poppins">
-              <Badge 
-                variant="outline" 
-                className={`border-2 ${themeColors.border.replace('border-', 'border-')} ${themeColors.badge.replace('bg-', 'text-')} bg-transparent hover:${themeColors.bg}`}
-              >
-                {track.speaker}
-              </Badge>
-              <Badge className={`${themeColors.badge} text-white border-2 ${themeColors.border} hover:${themeColors.badge}/90`}>
-                {track.topic}
-              </Badge>
-            </div>
-            
-            <AudioWave isPlaying={isPlaying} />
-          </div>
-          
-          {/* Progress Bar */}
-          <div className="space-y-2">
-            <div 
-              className="w-full bg-muted rounded-full h-2 cursor-pointer"
-              onClick={handleProgressClick}
-            >
+          <div className="flex-1 min-w-0">
+            {/* Progress Bar */}
+            <div className="space-y-1">
               <div 
-                className="bg-green-700 h-2 rounded-full transition-all duration-300"
-                style={{ width: `${progress}%` }}
-              />
+                className="w-full bg-muted rounded-full h-2 cursor-pointer"
+                onClick={handleProgressClick}
+              >
+                <div 
+                  className="bg-green-700 h-2 rounded-full transition-all duration-300"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              
+              <div className="flex justify-between text-xs text-muted-foreground font-poppins">
+                <span>{formatTime(currentTime)}</span>
+                <span>{formatTime(duration)}</span>
+              </div>
             </div>
-            
-            <div className="flex justify-between text-xs text-muted-foreground font-poppins">
-              <span>{formatTime(currentTime)}</span>
-              <span>{formatTime(duration)}</span>
-            </div>
+          </div>
+          
+          <div className="flex-shrink-0">
+            <AudioWave isPlaying={isPlaying} />
           </div>
         </div>
       </div>
