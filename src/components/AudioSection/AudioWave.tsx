@@ -8,7 +8,7 @@ const AudioWave = ({ isPlaying }: AudioWaveProps) => (
     {[...Array(5)].map((_, i) => (
       <div
         key={i}
-        className={`w-1 bg-islamic-green rounded-full transition-all duration-200 ${
+        className={`w-1 bg-green-900 rounded-full transition-all duration-200 shadow-[0_0_4px_#14532D] ${
           isPlaying 
             ? `animate-pulse h-${3 + (i % 3)}`
             : 'h-2'

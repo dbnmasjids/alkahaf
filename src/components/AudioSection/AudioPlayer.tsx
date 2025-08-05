@@ -160,7 +160,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
                 onClick={handleProgressClick}
               >
                 <div 
-                  className="bg-islamic-green h-2 rounded-full transition-all duration-300"
+                  className="bg-green-900 h-2 rounded-full transition-all duration-300 shadow-[0_0_4px_#14532D]"
                   style={{ width: `${progress}%` }}
                 />
               </div>
