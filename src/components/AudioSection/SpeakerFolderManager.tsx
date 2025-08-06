@@ -38,6 +38,8 @@ export const SpeakerFolderManager: React.FC = () => {
   const [currentFolders, setCurrentFolders] = useState<string[]>([]);
   const [speakers, setSpeakers] = useState<any[]>([]);
   const [isLoadingFolders, setIsLoadingFolders] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [cleanupResults, setCleanupResults] = useState<any>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -165,6 +167,34 @@ export const SpeakerFolderManager: React.FC = () => {
     }
   };
 
+  const handleCleanupAnalysis = async () => {
+    setIsAnalyzing(true);
+    setCleanupResults(null);
+    
+    try {
+      const { data, error } = await supabase.functions.invoke('cleanup-speaker-folders');
+      
+      if (error) {
+        throw error;
+      }
+      
+      setCleanupResults(data);
+      toast({
+        title: "Analysis Complete",
+        description: "Folder analysis completed. Review the results below.",
+      });
+    } catch (error) {
+      console.error('Error in cleanup analysis:', error);
+      toast({
+        title: "Error",
+        description: "Failed to analyze folders",
+        variant: "destructive",
+      });
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
   return (
     <Card className="w-full max-w-2xl mx-auto">
       <CardHeader>
@@ -196,6 +226,21 @@ export const SpeakerFolderManager: React.FC = () => {
               <>
                 <Users className="h-4 w-4 mr-2" />
                 Create All Speaker Folders
+              </>
+            )}
+          </Button>
+          <Button 
+            onClick={handleCleanupAnalysis} 
+            disabled={isAnalyzing || isLoadingFolders}
+            variant="secondary"
+            className="flex-1"
+          >
+            {isAnalyzing ? (
+              "Analyzing..."
+            ) : (
+              <>
+                <AlertCircle className="h-4 w-4 mr-2" />
+                Fix Duplicate Folders
               </>
             )}
           </Button>
@@ -323,6 +368,75 @@ export const SpeakerFolderManager: React.FC = () => {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {cleanupResults && (
+          <div className="space-y-4 mt-6 p-4 border rounded-lg bg-muted/30">
+            <h3 className="font-medium text-foreground">Cleanup Analysis Results</h3>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="text-center p-3 bg-green-50 rounded-lg">
+                <div className="text-2xl font-bold text-green-600">{cleanupResults.results?.kept?.length || 0}</div>
+                <div className="text-sm text-muted-foreground">Proper Folders</div>
+              </div>
+              <div className="text-center p-3 bg-blue-50 rounded-lg">
+                <div className="text-2xl font-bold text-blue-600">{cleanupResults.results?.mappings?.length || 0}</div>
+                <div className="text-sm text-muted-foreground">Need Mapping</div>
+              </div>
+              <div className="text-center p-3 bg-orange-50 rounded-lg">
+                <div className="text-2xl font-bold text-orange-600">{cleanupResults.results?.duplicates?.length || 0}</div>
+                <div className="text-sm text-muted-foreground">Duplicates</div>
+              </div>
+            </div>
+
+            {cleanupResults.results?.kept?.length > 0 && (
+              <div>
+                <h4 className="font-medium text-green-600 mb-2">✅ Properly Named Folders</h4>
+                <div className="max-h-32 overflow-y-auto bg-green-50 rounded p-2">
+                  {cleanupResults.results.kept.map((folder: string, index: number) => (
+                    <div key={index} className="text-sm text-green-800">{folder}</div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {cleanupResults.results?.mappings?.length > 0 && (
+              <div>
+                <h4 className="font-medium text-blue-600 mb-2">🔄 Folders That Can Be Mapped</h4>
+                <div className="max-h-32 overflow-y-auto bg-blue-50 rounded p-2">
+                  {cleanupResults.results.mappings.map((mapping: any, index: number) => (
+                    <div key={index} className="text-sm text-blue-800">
+                      "{mapping.oldName}" → "{mapping.newName}" ({mapping.speakerName})
+                    </div>
+                  ))}
+                </div>
+                <Alert className="mt-2 border-blue-200 bg-blue-50">
+                  <AlertCircle className="h-4 w-4 text-blue-600" />
+                  <AlertDescription className="text-blue-800">
+                    These folders contain audio files and should be renamed to match speaker names. 
+                    Contact your developer to implement the folder renaming functionality.
+                  </AlertDescription>
+                </Alert>
+              </div>
+            )}
+
+            {cleanupResults.results?.duplicates?.length > 0 && (
+              <div>
+                <h4 className="font-medium text-orange-600 mb-2">⚠️ Duplicate/Unknown Folders</h4>
+                <div className="max-h-32 overflow-y-auto bg-orange-50 rounded p-2">
+                  {cleanupResults.results.duplicates.map((folder: string, index: number) => (
+                    <div key={index} className="text-sm text-orange-800">{folder}</div>
+                  ))}
+                </div>
+                <Alert className="mt-2 border-orange-200 bg-orange-50">
+                  <AlertCircle className="h-4 w-4 text-orange-600" />
+                  <AlertDescription className="text-orange-800">
+                    These folders don't match any current speakers. You can safely delete them using the delete button next to each folder.
+                  </AlertDescription>
+                </Alert>
               </div>
             )}
           </div>
