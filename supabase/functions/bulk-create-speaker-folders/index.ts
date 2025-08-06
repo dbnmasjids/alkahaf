@@ -13,10 +13,14 @@ serve(async (req) => {
   }
 
   try {
+    console.log('=== BULK CREATE SPEAKER FOLDERS FUNCTION STARTED ===')
+    
     const supabaseClient = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     )
+
+    console.log('Supabase client created successfully')
 
     console.log('Starting bulk speaker folder creation...')
 
@@ -173,9 +177,15 @@ serve(async (req) => {
     )
 
   } catch (error) {
-    console.error('Error in bulk-create-speaker-folders function:', error)
+    console.error('=== ERROR IN BULK CREATE FUNCTION ===')
+    console.error('Error details:', error)
+    console.error('Error message:', error.message)
+    console.error('Error stack:', error.stack)
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ 
+        error: error.message,
+        details: 'Check function logs for more information'
+      }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     )
   }

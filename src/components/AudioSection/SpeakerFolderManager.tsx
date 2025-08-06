@@ -124,13 +124,18 @@ export const SpeakerFolderManager: React.FC = () => {
   };
 
   const handleBulkCreate = async () => {
+    console.log('=== STARTING BULK CREATE FROM FRONTEND ===');
     setIsProcessing(true);
     setResults(null);
     
     try {
+      console.log('Calling supabase.functions.invoke with bulk-create-speaker-folders');
       const { data, error } = await supabase.functions.invoke('bulk-create-speaker-folders');
       
+      console.log('Function call response:', { data, error });
+      
       if (error) {
+        console.error('Function call error:', error);
         throw new Error(error.message);
       }
       
@@ -146,6 +151,8 @@ export const SpeakerFolderManager: React.FC = () => {
         await loadSpeakers();
       }
     } catch (error) {
+      console.error('=== BULK CREATE ERROR ===');
+      console.error('Error details:', error);
       console.error('Failed to create speaker folders:', error);
       toast({
         title: "Error",
@@ -153,6 +160,7 @@ export const SpeakerFolderManager: React.FC = () => {
         variant: "destructive",
       });
     } finally {
+      console.log('=== BULK CREATE FINISHED ===');
       setIsProcessing(false);
     }
   };
