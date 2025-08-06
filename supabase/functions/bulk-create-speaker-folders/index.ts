@@ -25,6 +25,7 @@ serve(async (req) => {
       .from('speakers')
       .select('*')
       .eq('is_active', true)
+      .order('name')
 
     if (speakersError) {
       throw new Error(`Failed to fetch speakers: ${speakersError.message}`)
@@ -112,11 +113,12 @@ serve(async (req) => {
       try {
         console.log(`Creating folder for: ${speaker.name} (${speaker.folder_name})`)
         
+        // Create folder by uploading a placeholder file
         const { data, error } = await supabaseClient.storage
           .from('audios')
           .upload(`${speaker.folder_name}/.placeholder`, placeholderContent, {
             contentType: 'text/plain',
-            upsert: true
+            upsert: false // Don't overwrite existing files
           })
 
         if (error) {
