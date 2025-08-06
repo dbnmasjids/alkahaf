@@ -203,32 +203,18 @@ export const SpeakerFolderManager: React.FC = () => {
           Speaker Folder Manager
         </CardTitle>
         <CardDescription>
-          Automatically create storage folders for all speakers and sync missing speakers from audio tracks
+          Manage speaker folders and maintain organization of audio storage
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <Alert>
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            This will create folders for all active speakers and add any missing speakers found in audio tracks to the speakers table.
+            Manage speaker folders, fix duplicates, and sync new speakers from audio tracks when needed.
           </AlertDescription>
         </Alert>
 
         <div className="flex gap-2">
-          <Button 
-            onClick={handleBulkCreate} 
-            disabled={isProcessing || isLoadingFolders}
-            className="flex-1"
-          >
-            {isProcessing ? (
-              "Creating Folders..."
-            ) : (
-              <>
-                <Users className="h-4 w-4 mr-2" />
-                Create All Speaker Folders
-              </>
-            )}
-          </Button>
           <Button 
             onClick={handleCleanupAnalysis} 
             disabled={isAnalyzing || isLoadingFolders}
@@ -241,6 +227,21 @@ export const SpeakerFolderManager: React.FC = () => {
               <>
                 <AlertCircle className="h-4 w-4 mr-2" />
                 Fix Duplicate Folders
+              </>
+            )}
+          </Button>
+          <Button 
+            onClick={handleBulkCreate} 
+            disabled={isProcessing || isLoadingFolders}
+            variant="outline"
+            className="flex-1"
+          >
+            {isProcessing ? (
+              "Syncing..."
+            ) : (
+              <>
+                <Users className="h-4 w-4 mr-2" />
+                Sync New Speakers
               </>
             )}
           </Button>
