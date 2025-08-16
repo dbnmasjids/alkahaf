@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import { AdminIndicator } from "./admin/AdminIndicator";
 import FooterModals from "./FooterModals";
 
 const Footer = () => {
@@ -156,9 +157,12 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-primary-foreground/20 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-primary-foreground/80 text-sm mb-4 md:mb-0">
-              © 2026 Simtech W for Al Kaḥaf Publications. All Rights Reserved.
-            </p>
+            <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4 mb-4 md:mb-0">
+              <p className="text-primary-foreground/80 text-sm">
+                © 2026 Simtech W for Al Kaḥaf Publications. All Rights Reserved.
+              </p>
+              <AdminIndicator />
+            </div>
             <div className="flex space-x-6 text-sm">
               <button 
                 onClick={() => handleModalOpen("privacy")}

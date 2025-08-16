@@ -3,10 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Target, Users, Grid3X3, List, Info, TrendingUp } from "lucide-react";
 import { useState } from "react";
+import { useAdmin } from "@/components/admin/AdminProvider";
 import WelfareControlPanel from "./WelfareControlPanel";
 import { useDisplayMode } from "@/hooks/useDisplayMode";
 
 const WelfareSection = () => {
+  const { triggerAdminAction } = useAdmin();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
   const { displayModes, updateDisplayMode } = useDisplayMode();
@@ -56,7 +58,7 @@ const WelfareSection = () => {
     <section 
       id="welfare" 
       className="py-20 bg-accent/20 border-b-[3px] border-border cursor-pointer"
-      onDoubleClick={() => setIsControlPanelOpen(true)}
+      onDoubleClick={() => triggerAdminAction('welfare')}
     >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">

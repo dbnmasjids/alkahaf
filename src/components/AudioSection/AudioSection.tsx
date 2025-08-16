@@ -1,6 +1,7 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Users, Music } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useAdmin } from "@/components/admin/AdminProvider";
 import SpeakersTab from "./SpeakersTab";
 import TracksTab from "./TracksTab";
 import AudioControlPanel from "./AudioControlPanel";
@@ -8,6 +9,7 @@ import { useDisplayMode } from "@/hooks/useDisplayMode";
 import { supabase } from "@/integrations/supabase/client";
 
 const AudioSection = () => {
+  const { triggerAdminAction } = useAdmin();
   const [activeTab, setActiveTab] = useState("speakers");
   const [selectedSpeaker, setSelectedSpeaker] = useState(null);
   const [playingTrack, setPlayingTrack] = useState(null);
@@ -104,7 +106,7 @@ const AudioSection = () => {
       id="audio" 
       className="py-20 bg-background border-b-[3px] border-border cursor-pointer"
       style={sectionStyle}
-      onDoubleClick={() => setIsControlPanelOpen(true)}
+      onDoubleClick={() => triggerAdminAction('audio')}
     >
       {backgroundSettings.enabled && <div style={overlayStyle} />}
       <div className="container mx-auto px-4 relative z-10">

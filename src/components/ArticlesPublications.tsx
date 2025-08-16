@@ -3,12 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { BookOpen, Download, Eye, Clock, User } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useAdmin } from "@/components/admin/AdminProvider";
 import InsightsControlPanel from "./InsightsControlPanel";
 import PDFViewer from "./ArticlesPublications/PDFViewer";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 const ArticlesPublications = () => {
+  const { triggerAdminAction } = useAdmin();
   const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
   const [pdfViewerOpen, setPdfViewerOpen] = useState(false);
   const [selectedPdfPath, setSelectedPdfPath] = useState<string | null>(null);
@@ -118,7 +120,7 @@ const ArticlesPublications = () => {
     <section 
       id="articles" 
       className="py-20 bg-muted/30 border-b-[3px] border-border cursor-pointer"
-      onDoubleClick={() => setIsControlPanelOpen(true)}
+      onDoubleClick={() => triggerAdminAction('insights')}
     >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
