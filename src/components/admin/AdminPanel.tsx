@@ -77,7 +77,7 @@ export const AdminPanel = ({ isOpen, onClose, sectionType }: AdminPanelProps) =>
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-lg bg-background border-border shadow-2xl">
+      <DialogContent className="sm:max-w-lg bg-background border-2 border-blue-500 shadow-2xl">
         <DialogHeader className="relative pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">

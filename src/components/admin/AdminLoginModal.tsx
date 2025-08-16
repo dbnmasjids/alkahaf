@@ -53,7 +53,7 @@ export const AdminLoginModal = ({ isOpen, onClose, onLoginSuccess }: AdminLoginM
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md bg-background border-border shadow-2xl">
+      <DialogContent className="sm:max-w-md bg-background border-2 border-blue-500 shadow-2xl">
         <DialogHeader className="relative">
           <Button
             variant="ghost"
@@ -105,7 +105,7 @@ export const AdminLoginModal = ({ isOpen, onClose, onLoginSuccess }: AdminLoginM
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="alkahaf or capital"
+                  placeholder="alkahaf"
                   className="w-full"
                   required
                 />
@@ -148,7 +148,7 @@ export const AdminLoginModal = ({ isOpen, onClose, onLoginSuccess }: AdminLoginM
                   onCheckedChange={(checked) => setRememberMe(checked as boolean)}
                 />
                 <Label htmlFor="remember" className="text-sm text-muted-foreground">
-                  Don't forget me
+                  Remember me
                 </Label>
               </div>
 
@@ -182,7 +182,7 @@ export const AdminLoginModal = ({ isOpen, onClose, onLoginSuccess }: AdminLoginM
           {/* Footer */}
           <div className="text-center pt-4 border-t border-border w-full">
             <p className="text-xs text-muted-foreground">
-              "W-here Ideas X-Ceed Expectations"
+              "Wisdom for the Mind, Light for the Soul"
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               Powered by Al Kaḥaf Publications
