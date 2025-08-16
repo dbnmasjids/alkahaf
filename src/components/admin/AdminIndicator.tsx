@@ -1,12 +1,12 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Shield, LogOut } from 'lucide-react';
-import { useAdminAuth } from '@/hooks/useAdminAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 export const AdminIndicator = () => {
-  const { isAuthenticated, logout } = useAdminAuth();
+  const { isAdmin, signOut } = useAuth();
 
-  if (!isAuthenticated) return null;
+  if (!isAdmin) return null;
 
   return (
     <div className="flex items-center space-x-3">
@@ -16,7 +16,7 @@ export const AdminIndicator = () => {
       </Badge>
       
       <Button
-        onClick={logout}
+        onClick={signOut}
         variant="ghost"
         size="sm"
         className="h-6 px-2 text-xs text-muted-foreground hover:text-foreground"

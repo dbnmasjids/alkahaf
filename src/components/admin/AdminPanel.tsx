@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { X, Settings, Plus, Trash2, Shield, LogOut, FileText, Volume2, Heart } from 'lucide-react';
-import { useAdminAuth } from '@/hooks/useAdminAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 interface AdminPanelProps {
   isOpen: boolean;
@@ -13,11 +13,11 @@ interface AdminPanelProps {
 }
 
 export const AdminPanel = ({ isOpen, onClose, sectionType }: AdminPanelProps) => {
-  const { logout } = useAdminAuth();
+  const { signOut } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await signOut();
     onClose();
   };
 

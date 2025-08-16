@@ -1,14 +1,15 @@
 import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import { AdminLoginModal } from './AdminLoginModal';
+import { Navigate } from 'react-router-dom';
 import { AdminPanel } from './AdminPanel';
-import { useAdminAuth } from '@/hooks/useAdminAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 type SectionType = 'insights' | 'audio' | 'welfare';
 
 interface AdminContextType {
   triggerAdminAction: (sectionType: SectionType) => void;
-  isAuthenticated: boolean;
-  logout: () => void;
+  isAdmin: boolean;
+  user: any;
+  signOut: () => void;
 }
 
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
@@ -18,47 +19,37 @@ interface AdminProviderProps {
 }
 
 export const AdminProvider = ({ children }: AdminProviderProps) => {
-  const [showLoginModal, setShowLoginModal] = useState(false);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [currentSection, setCurrentSection] = useState<SectionType | null>(null);
-  const { isAuthenticated, logout } = useAdminAuth();
+  const { user, isAdmin, signOut } = useAuth();
 
   const triggerAdminAction = useCallback((sectionType: SectionType) => {
     setCurrentSection(sectionType);
     
-    if (isAuthenticated) {
+    if (isAdmin) {
       setShowAdminPanel(true);
     } else {
-      setShowLoginModal(true);
+      // Redirect to auth page if not admin
+      window.location.href = '/auth';
     }
-  }, [isAuthenticated]);
+  }, [isAdmin]);
 
-  const handleLoginSuccess = () => {
-    setShowLoginModal(false);
-    setShowAdminPanel(true);
-  };
-
-  const handleLogout = () => {
-    logout();
+  const handleSignOut = async () => {
+    await signOut();
     setShowAdminPanel(false);
     setCurrentSection(null);
   };
 
   const value: AdminContextType = {
     triggerAdminAction,
-    isAuthenticated,
-    logout: handleLogout
+    isAdmin,
+    user,
+    signOut: handleSignOut
   };
 
   return (
     <AdminContext.Provider value={value}>
       {children}
-      
-      <AdminLoginModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-        onLoginSuccess={handleLoginSuccess}
-      />
       
       <AdminPanel
         isOpen={showAdminPanel}

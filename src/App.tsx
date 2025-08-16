@@ -10,6 +10,7 @@ import IslamicInsights from "./pages/IslamicInsights";
 import AudioLibrary from "./pages/AudioLibrary";
 import WelfareProjects from "./pages/WelfareProjects";
 import Notices from "./pages/Notices";
+import Auth from "./pages/Auth";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +23,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/auth" element={<Auth />} />
             <Route path="/islamic-insights" element={<IslamicInsights />} />
             <Route path="/audio-library" element={<AudioLibrary />} />
             <Route path="/notices" element={<Notices />} />
