@@ -1,42 +1,42 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { notices as noticeData } from "@/data/siteContent";
 
+const upcomingNotices = noticeData.filter(
+  (notice) => notice.is_active && notice.notice_type === "upcoming"
+);
+
+const informationalNotices = noticeData.filter(
+  (notice) => notice.is_active && notice.notice_type === "info"
+);
+
 const NoticesSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const notices = useMemo(
-    () => noticeData.filter((notice) => notice.is_active && notice.notice_type === "upcoming"),
-    []
-  );
-  const infoNotices = useMemo(
-    () => noticeData.filter((notice) => notice.is_active && notice.notice_type === "info"),
-    []
-  );
 
-  const nextSlide = () => {
-    if (!notices.length) {
+  const nextSlide = useCallback(() => {
+    if (!upcomingNotices.length) {
       return;
     }
-    setCurrentSlide((prev) => (prev + 1) % notices.length);
-  };
+    setCurrentSlide((prev) => (prev + 1) % upcomingNotices.length);
+  }, []);
 
-  const prevSlide = () => {
-    if (!notices.length) {
+  const prevSlide = useCallback(() => {
+    if (!upcomingNotices.length) {
       return;
     }
-    setCurrentSlide((prev) => (prev - 1 + notices.length) % notices.length);
-  };
+    setCurrentSlide((prev) => (prev - 1 + upcomingNotices.length) % upcomingNotices.length);
+  }, []);
 
   useEffect(() => {
-    if (!notices.length) {
+    if (!upcomingNotices.length) {
       return;
     }
 
     const interval = window.setInterval(nextSlide, 5000);
     return () => window.clearInterval(interval);
-  }, [notices.length]);
+  }, [nextSlide]);
 
   return (
     <section id="notices" className="py-20 bg-accent/30 border-b-[3px] border-border relative">
@@ -69,7 +69,7 @@ const NoticesSection = () => {
           </div>
 
           <TabsContent value="upcoming">
-            {notices.length === 0 ? (
+            {upcomingNotices.length === 0 ? (
               <div className="text-center py-20">
                 <p className="text-muted-foreground">No upcoming notices at this time.</p>
               </div>
@@ -78,8 +78,8 @@ const NoticesSection = () => {
                 <div className="relative h-[500px] md:h-[600px] flex items-center justify-center">
                   <div className="rounded-xl shadow-elegant overflow-hidden w-80 h-[450px] md:h-[500px] bg-background border border-border">
                     <img
-                      src={notices[currentSlide].poster_url}
-                      alt={notices[currentSlide].title}
+                      src={upcomingNotices[currentSlide].poster_url}
+                      alt={upcomingNotices[currentSlide].title}
                       className="w-full h-full object-contain rounded-xl"
                     />
                   </div>
@@ -104,21 +104,21 @@ const NoticesSection = () => {
                 </Button>
 
                 <div className="text-center mt-6">
-                  <h3 className="text-xl font-semibold text-foreground">{notices[currentSlide].title}</h3>
-                  {notices[currentSlide].event_date && (
+                  <h3 className="text-xl font-semibold text-foreground">{upcomingNotices[currentSlide].title}</h3>
+                  {upcomingNotices[currentSlide].event_date && (
                     <p className="text-sm text-muted-foreground mt-1">
-                      {new Date(notices[currentSlide].event_date as string).toLocaleDateString()}
+                      {new Date(upcomingNotices[currentSlide].event_date as string).toLocaleDateString()}
                     </p>
                   )}
-                  {notices[currentSlide].description && (
+                  {upcomingNotices[currentSlide].description && (
                     <p className="text-muted-foreground mt-3 max-w-2xl mx-auto">
-                      {notices[currentSlide].description}
+                      {upcomingNotices[currentSlide].description}
                     </p>
                   )}
                 </div>
 
                 <div className="flex justify-center mt-8 md:mt-10 space-x-2">
-                  {notices.map((notice, index) => (
+                  {upcomingNotices.map((notice, index) => (
                     <button
                       key={notice.id}
                       className={`w-2 h-2 md:w-3 md:h-3 rounded-full transition-colors duration-300 ${
@@ -133,13 +133,13 @@ const NoticesSection = () => {
           </TabsContent>
 
           <TabsContent value="info">
-            {infoNotices.length === 0 ? (
+            {informationalNotices.length === 0 ? (
               <div className="text-center py-20">
                 <p className="text-muted-foreground">No information notices at this time.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {infoNotices.map((notice) => (
+                {informationalNotices.map((notice) => (
                   <div key={notice.id} className="bg-background rounded-xl shadow-elegant overflow-hidden border border-border">
                     <img
                       src={notice.poster_url}

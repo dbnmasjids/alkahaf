@@ -26,7 +26,7 @@ export interface Speaker {
   name: string;
   specialty: string;
   initials: string;
-  color: string;
+  color: SpeakerColor;
 }
 
 export interface AudioTrack {
@@ -37,7 +37,7 @@ export interface AudioTrack {
   duration: string;
   topic: string;
   description: string;
-  audio_file_url?: string;
+  audioFileUrl?: string;
 }
 
 export interface Notice {
@@ -62,6 +62,8 @@ export interface WelfareProject {
   progress: number;
   imageUrl?: string;
 }
+
+export type SpeakerColor = "slate" | "stone" | "neutral" | "gray" | "zinc";
 
 export const articles: Article[] = [
   {

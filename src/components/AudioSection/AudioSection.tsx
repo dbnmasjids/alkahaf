@@ -26,8 +26,17 @@ const AudioSection = () => {
       return audioTracks;
     }
 
-    return audioTracks.filter((track) => track.speaker === selectedSpeaker.name);
+    return audioTracks.filter((track) => track.speakerId === selectedSpeaker.id);
   }, [selectedSpeaker]);
+
+  const trackCountsBySpeaker = useMemo(
+    () =>
+      audioTracks.reduce<Record<number, number>>((counts, track) => {
+        counts[track.speakerId] = (counts[track.speakerId] || 0) + 1;
+        return counts;
+      }, {}),
+    []
+  );
 
   return (
     <section
@@ -65,6 +74,7 @@ const AudioSection = () => {
             <TabsContent value="speakers" className="space-y-6">
               <SpeakersTab
                 speakers={speakers}
+                trackCountsBySpeaker={trackCountsBySpeaker}
                 onSpeakerClick={handleSpeakerClick}
                 speakerImage="/lovable-uploads/808fdc30-37e7-46eb-8dfe-6761b68a681c.png"
               />

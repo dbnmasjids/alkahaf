@@ -1,15 +1,13 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { BookOpen, Download } from "lucide-react";
 import ArticlesTab from "./ArticlesTab";
 import PublicationsTab from "./PublicationsTab";
 import PDFViewer from "./PDFViewer";
-import { articles as articleData, publications as publicationData } from "@/data/siteContent";
+import { articles, publications } from "@/data/siteContent";
 
 const ArticlesPublications = () => {
   const [selectedPDF, setSelectedPDF] = useState<string | null>(null);
-  const articles = useMemo(() => articleData, []);
-  const publications = useMemo(() => publicationData, []);
 
   const handleViewPDF = (pdfPath: string) => {
     setSelectedPDF(pdfPath);

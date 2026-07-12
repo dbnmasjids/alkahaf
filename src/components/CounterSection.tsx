@@ -1,6 +1,44 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Globe, Users, Heart, Download, TrendingUp } from "lucide-react";
 import CounterSettingsDialog from "./CounterSettingsDialog";
+
+const finalCounts = {
+  readers: 25000,
+  traffic: 95,
+  projects: 100,
+  downloads: 10000,
+};
+
+const counterThemes = {
+  insights: {
+    iconBg: "bg-insights-primary",
+    textColor: "text-insights-primary",
+    pillClass: "bg-insights-primary/10 border-insights-primary/20 text-insights-primary",
+    glowClass: "from-insights-primary/20 to-transparent",
+    lineClass: "from-insights-primary to-insights-primary/50",
+  },
+  audio: {
+    iconBg: "bg-audio-primary",
+    textColor: "text-audio-primary",
+    pillClass: "bg-audio-primary/10 border-audio-primary/20 text-audio-primary",
+    glowClass: "from-audio-primary/20 to-transparent",
+    lineClass: "from-audio-primary to-audio-primary/50",
+  },
+  welfare: {
+    iconBg: "bg-welfare-primary",
+    textColor: "text-welfare-primary",
+    pillClass: "bg-welfare-primary/10 border-welfare-primary/20 text-welfare-primary",
+    glowClass: "from-welfare-primary/20 to-transparent",
+    lineClass: "from-welfare-primary to-welfare-primary/50",
+  },
+  neutral: {
+    iconBg: "bg-foreground",
+    textColor: "text-foreground",
+    pillClass: "bg-foreground/10 border-foreground/20 text-foreground",
+    glowClass: "from-foreground/20 to-transparent",
+    lineClass: "from-foreground to-foreground/50",
+  },
+} as const;
 
 const CounterSection = () => {
   const [counts, setCounts] = useState({
@@ -14,19 +52,39 @@ const CounterSection = () => {
   const [backgroundImage, setBackgroundImage] = useState("/lovable-uploads/746a838f-3a9c-4d5c-8ae3-d0974bb2d6c6.png");
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  const finalCounts = {
-    readers: 25000,
-    traffic: 95,
-    projects: 100,
-    downloads: 10000
-  };
+  const animateCounters = useCallback(() => {
+    const duration = 2500;
+    const steps = 100;
+    const stepDuration = duration / steps;
+
+    let currentStep = 0;
+    const timer = window.setInterval(() => {
+      currentStep++;
+      const progress = 1 - Math.pow(1 - currentStep / steps, 3);
+
+      setCounts({
+        readers: Math.floor(finalCounts.readers * progress),
+        traffic: Math.floor(finalCounts.traffic * progress),
+        projects: Math.floor(finalCounts.projects * progress),
+        downloads: Math.floor(finalCounts.downloads * progress),
+      });
+
+      if (currentStep >= steps) {
+        window.clearInterval(timer);
+        setCounts(finalCounts);
+      }
+    }, stepDuration);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
+    let cleanupAnimation: (() => void) | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !isVisible) {
           setIsVisible(true);
-          animateCounters();
+          cleanupAnimation = animateCounters();
         }
       },
       { threshold: 0.3 }
@@ -36,35 +94,11 @@ const CounterSection = () => {
       observer.observe(sectionRef.current);
     }
 
-    return () => observer.disconnect();
-  }, [isVisible]);
-
-  const animateCounters = () => {
-    const duration = 2500; // 2.5 seconds for smoother animation
-    const steps = 100;
-    const stepDuration = duration / steps;
-
-    let currentStep = 0;
-    const timer = setInterval(() => {
-      currentStep++;
-      const progress = easeOutCubic(currentStep / steps);
-
-      setCounts({
-        readers: Math.floor(finalCounts.readers * progress),
-        traffic: Math.floor(finalCounts.traffic * progress),
-        projects: Math.floor(finalCounts.projects * progress),
-        downloads: Math.floor(finalCounts.downloads * progress)
-      });
-
-      if (currentStep >= steps) {
-        clearInterval(timer);
-        setCounts(finalCounts);
-      }
-    }, stepDuration);
-  };
-
-  // Smooth easing function for better animation feel
-  const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+    return () => {
+      observer.disconnect();
+      cleanupAnimation?.();
+    };
+  }, [animateCounters, isVisible]);
 
   const counterItems = [
     {
@@ -72,44 +106,28 @@ const CounterSection = () => {
       label: "Monthly Readers",
       count: counts.readers,
       suffix: "+",
-      theme: "insights",
-      bgClass: "bg-insights-light border-insights-accent",
-      iconBg: "bg-insights-primary",
-      textColor: "text-insights-primary",
-      glowColor: "insights-primary"
+      theme: counterThemes.insights,
     },
     {
       icon: Users,
       label: "Global Traffic", 
       count: counts.traffic,
       suffix: "+",
-      theme: "audio",
-      bgClass: "bg-audio-light border-audio-accent",
-      iconBg: "bg-audio-primary",
-      textColor: "text-audio-primary",
-      glowColor: "audio-primary"
+      theme: counterThemes.audio,
     },
     {
       icon: Heart,
       label: "Projects Completed",
       count: counts.projects,
       suffix: "+",
-      theme: "welfare",
-      bgClass: "bg-welfare-light border-welfare-accent",
-      iconBg: "bg-welfare-primary",
-      textColor: "text-welfare-primary",
-      glowColor: "welfare-primary"
+      theme: counterThemes.welfare,
     },
     {
       icon: Download,
       label: "Total Downloads",
       count: counts.downloads,
       suffix: "+",
-      theme: "dark",
-      bgClass: "bg-muted/50 border-border",
-      iconBg: "bg-foreground",
-      textColor: "text-foreground",
-      glowColor: "foreground"
+      theme: counterThemes.neutral,
     }
   ];
 
@@ -148,7 +166,7 @@ const CounterSection = () => {
           </h2>
           
           <p className="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-            Discover the reach and influence of Al Kaḥaf Publications across our 
+            Discover the reach and influence of Al Kahaf Publications across our
             comprehensive collection of Islamic knowledge and community engagement
           </p>
           
@@ -178,27 +196,27 @@ const CounterSection = () => {
                 <div className="relative z-10 p-8 text-center">
                   {/* Icon with themed background */}
                   <div className="flex justify-center mb-6">
-                    <div className={`p-4 rounded-2xl ${item.iconBg} shadow-hover`}>
+                    <div className={`p-4 rounded-2xl ${item.theme.iconBg} shadow-hover`}>
                       <Icon className="h-10 w-10 text-white" />
                     </div>
                   </div>
                   
                    {/* Counter with enhanced styling */}
-                  <div className={`text-5xl md:text-6xl font-bold ${item.textColor} mb-3 font-sf-pro`}>
+                  <div className={`text-5xl md:text-6xl font-bold ${item.theme.textColor} mb-3 font-sf-pro`}>
                     <span className="block">
                       {item.count.toLocaleString()}{item.suffix || ""}
                     </span>
                   </div>
                   
                   {/* Label with better typography */}
-                  <div className={`text-lg font-semibold ${item.textColor}/80 uppercase tracking-wide`}>
+                  <div className={`text-lg font-semibold ${item.theme.textColor}/80 uppercase tracking-wide`}>
                     {item.label}
                   </div>
                   
                   {/* Growth indicator */}
                   <div className="mt-4 flex justify-center">
-                    <div className={`px-3 py-1 bg-${item.glowColor}/10 rounded-full border border-${item.glowColor}/20`}>
-                      <span className={`text-sm text-${item.glowColor} font-medium`}>
+                    <div className={`px-3 py-1 rounded-full border ${item.theme.pillClass}`}>
+                      <span className="text-sm font-medium">
                         Growing
                       </span>
                     </div>
@@ -207,11 +225,11 @@ const CounterSection = () => {
 
                 {/* Hover glow effect */}
                 <div 
-                  className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gradient-to-br from-${item.glowColor}/20 to-transparent pointer-events-none`}
+                  className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gradient-to-br ${item.theme.glowClass} pointer-events-none`}
                 ></div>
                 
                 {/* Bottom accent line */}
-                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-${item.glowColor} to-${item.glowColor}/50 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500`}></div>
+                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${item.theme.lineClass} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500`}></div>
               </div>
             );
           })}

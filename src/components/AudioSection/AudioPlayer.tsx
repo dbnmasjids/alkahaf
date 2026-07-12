@@ -21,7 +21,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [progress, setProgress] = useState(0);
-  const hasAudioSource = Boolean(track.audio_file_url);
+  const hasAudioSource = Boolean(track.audioFileUrl);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -47,7 +47,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
       audio.removeEventListener("timeupdate", updateTime);
       audio.removeEventListener("loadedmetadata", updateDuration);
     };
-  }, [hasAudioSource, track.audio_file_url]);
+  }, [hasAudioSource, track.audioFileUrl]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -93,7 +93,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
       {hasAudioSource && (
         <audio
           ref={audioRef}
-          src={encodeURI(track.audio_file_url as string)}
+          src={encodeURI(track.audioFileUrl ?? "")}
           preload="metadata"
           crossOrigin="anonymous"
         />
