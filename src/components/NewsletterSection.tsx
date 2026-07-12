@@ -13,7 +13,7 @@ const NewsletterSection = () => {
               Stay Connected
             </h2>
             <p className="text-xl text-white/90 mb-8">
-              Join our newsletter to receive the latest articles, audio content, and updates from Al Kaḥaf Publications
+              Join our newsletter to receive the latest articles, audio content, and updates from Al Kahaf Publications.
             </p>
           </div>
           

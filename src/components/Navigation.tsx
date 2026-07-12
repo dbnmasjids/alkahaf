@@ -2,54 +2,40 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { useDisplayMode } from "@/hooks/useDisplayMode";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { displayModes } = useDisplayMode();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleNavigation = (itemName: string, href: string) => {
-    // If we're not on homepage, first go to homepage
-    if (location.pathname !== '/') {
-      navigate('/');
-      // Wait a bit for navigation to complete, then scroll
+  const navigateHomeAndScroll = (href: string) => {
+    if (location.pathname !== "/") {
+      navigate("/");
       setTimeout(() => scrollToSection(href), 100);
-      setIsOpen(false);
       return;
     }
 
-    // Handle navigation based on display mode and item type
+    scrollToSection(href);
+  };
+
+  const handleNavigation = (itemName: string, href: string) => {
     switch (itemName.toLowerCase()) {
       case 'articles':
       case 'publications':
-        if (displayModes.insights === 'dedicated') {
-          navigate('/islamic-insights');
-        } else {
-          scrollToSection('#articles');
-        }
+        navigate('/islamic-insights');
         break;
       case 'audio':
-        if (displayModes.audio === 'dedicated') {
-          navigate('/audio-library');
-        } else {
-          scrollToSection('#audio');
-        }
+        navigate('/audio-library');
         break;
       case 'notices':
         navigate('/notices');
         break;
       case 'welfare':
-        if (displayModes.welfare === 'dedicated') {
-          navigate('/welfare-projects');
-        } else {
-          scrollToSection('#welfare');
-        }
+        navigate('/welfare-projects');
         break;
       default:
-        scrollToSection(href);
+        navigateHomeAndScroll(href);
     }
     setIsOpen(false);
   };

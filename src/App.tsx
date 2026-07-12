@@ -1,34 +1,25 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import IslamicInsights from "./pages/IslamicInsights";
-import AudioLibrary from "./pages/AudioLibrary";
-import WelfareProjects from "./pages/WelfareProjects";
-import Notices from "./pages/Notices";
-
-const queryClient = new QueryClient();
+const Index = lazy(() => import("./pages/Index"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const IslamicInsights = lazy(() => import("./pages/IslamicInsights"));
+const AudioLibrary = lazy(() => import("./pages/AudioLibrary"));
+const WelfareProjects = lazy(() => import("./pages/WelfareProjects"));
+const Notices = lazy(() => import("./pages/Notices"));
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/islamic-insights" element={<IslamicInsights />} />
-          <Route path="/audio-library" element={<AudioLibrary />} />
-          <Route path="/notices" element={<Notices />} />
-          <Route path="/welfare-projects" element={<WelfareProjects />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <BrowserRouter>
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/islamic-insights" element={<IslamicInsights />} />
+        <Route path="/audio-library" element={<AudioLibrary />} />
+        <Route path="/notices" element={<Notices />} />
+        <Route path="/welfare-projects" element={<WelfareProjects />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+  </BrowserRouter>
 );
 
 export default App;

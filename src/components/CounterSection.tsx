@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Globe, Users, Heart, Download, TrendingUp } from "lucide-react";
-import CounterSettingsDialog from "./CounterSettingsDialog";
 
 const finalCounts = {
   readers: 25000,
@@ -40,6 +39,8 @@ const counterThemes = {
   },
 } as const;
 
+const COUNTER_BACKGROUND_IMAGE = "/lovable-uploads/746a838f-3a9c-4d5c-8ae3-d0974bb2d6c6.png";
+
 const CounterSection = () => {
   const [counts, setCounts] = useState({
     readers: 0,
@@ -48,8 +49,6 @@ const CounterSection = () => {
     downloads: 0
   });
   const [isVisible, setIsVisible] = useState(false);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [backgroundImage, setBackgroundImage] = useState("/lovable-uploads/746a838f-3a9c-4d5c-8ae3-d0974bb2d6c6.png");
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const animateCounters = useCallback(() => {
@@ -134,14 +133,13 @@ const CounterSection = () => {
   return (
     <section 
       ref={sectionRef}
-      className="relative py-24 overflow-hidden border-b-[3px] border-border cursor-pointer"
+      className="relative py-24 overflow-hidden border-b-[3px] border-border"
       style={{
-        backgroundImage: `linear-gradient(135deg, rgba(30, 58, 138, 0.15), rgba(30, 58, 138, 0.05)), url('${backgroundImage}')`,
+        backgroundImage: `linear-gradient(135deg, rgba(30, 58, 138, 0.15), rgba(30, 58, 138, 0.05)), url('${COUNTER_BACKGROUND_IMAGE}')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed'
       }}
-      onDoubleClick={() => setIsSettingsOpen(true)}
     >
       {/* Elegant background elements */}
       <div className="absolute inset-0">
@@ -245,12 +243,6 @@ const CounterSection = () => {
         </div>
       </div>
       
-      <CounterSettingsDialog
-        isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-        currentImage={backgroundImage}
-        onImageChange={setBackgroundImage}
-      />
     </section>
   );
 };

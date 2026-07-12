@@ -1,35 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { BookOpen, Headphones, Heart } from "lucide-react";
-import { useDisplayMode } from "@/hooks/useDisplayMode";
 import { useNavigate } from "react-router-dom";
 
 const HeroSection = () => {
-  const { displayModes } = useDisplayMode();
   const navigate = useNavigate();
-
-  const handleReadClick = () => {
-    if (displayModes.insights === 'dedicated') {
-      navigate('/islamic-insights');
-    } else {
-      document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleListenClick = () => {
-    if (displayModes.audio === 'dedicated') {
-      navigate('/audio-library');
-    } else {
-      document.getElementById('audio')?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleDonateClick = () => {
-    if (displayModes.welfare === 'dedicated') {
-      navigate('/welfare-projects');
-    } else {
-      document.getElementById('welfare')?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <section 
@@ -59,7 +33,7 @@ const HeroSection = () => {
           
           {/* Main Heading */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 font-sf-pro tracking-tight">
-            Al Kaḥaf
+            Al Kahaf
             <span className="block text-2xl md:text-3xl lg:text-4xl font-normal text-white/90 mt-2">
               Publications
             </span>
@@ -75,7 +49,7 @@ const HeroSection = () => {
             <Button 
               variant="insights"
               size="lg" 
-              onClick={handleReadClick}
+              onClick={() => navigate('/islamic-insights')}
               className="hover:scale-105 transition-all duration-300 min-w-[140px] backdrop-blur-sm"
             >
               <BookOpen className="mr-2 h-5 w-5" />
@@ -84,7 +58,7 @@ const HeroSection = () => {
             <Button 
               variant="audio"
               size="lg" 
-              onClick={handleListenClick}
+              onClick={() => navigate('/audio-library')}
               className="hover:scale-105 transition-all duration-300 min-w-[140px] backdrop-blur-sm"
             >
               <Headphones className="mr-2 h-5 w-5" />
@@ -93,7 +67,7 @@ const HeroSection = () => {
             <Button 
               variant="welfare"
               size="lg" 
-              onClick={handleDonateClick}
+              onClick={() => navigate('/welfare-projects')}
               className="hover:scale-105 transition-all duration-300 min-w-[140px] backdrop-blur-sm"
             >
               <Heart className="mr-2 h-5 w-5" />
