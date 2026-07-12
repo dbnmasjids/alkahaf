@@ -1,17 +1,15 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Shield } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useDisplayMode } from "@/hooks/useDisplayMode";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "@/hooks/useAuth";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { displayModes } = useDisplayMode();
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, isAdmin } = useAuth();
 
   const handleNavigation = (itemName: string, href: string) => {
     // If we're not on homepage, first go to homepage
@@ -112,19 +110,6 @@ const Navigation = () => {
                 {item.name}
               </button>
             ))}
-            
-            {/* Admin Button */}
-            {!user && (
-              <Button
-                onClick={() => navigate('/auth')}
-                variant="outline"
-                size="sm"
-                className="text-xs"
-              >
-                <Shield className="w-3 h-3 mr-1" />
-                Admin
-              </Button>
-            )}
           </div>
 
           {/* Mobile menu button */}
@@ -156,19 +141,6 @@ const Navigation = () => {
                   {item.name}
                 </button>
               ))}
-              
-              {/* Mobile Admin Button */}
-              {!user && (
-                <Button
-                  onClick={() => navigate('/auth')}
-                  variant="outline"
-                  size="sm"
-                  className="text-xs w-fit"
-                >
-                  <Shield className="w-3 h-3 mr-1" />
-                  Admin
-                </Button>
-              )}
             </div>
           </div>
         )}

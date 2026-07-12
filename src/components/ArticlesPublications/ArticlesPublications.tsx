@@ -1,71 +1,15 @@
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { BookOpen, Download } from "lucide-react";
 import ArticlesTab from "./ArticlesTab";
 import PublicationsTab from "./PublicationsTab";
 import PDFViewer from "./PDFViewer";
-import InsightsControlPanel from "../InsightsControlPanel";
-import { useDisplayMode } from "@/hooks/useDisplayMode";
-import { supabase } from "@/integrations/supabase/client";
+import { articles as articleData, publications as publicationData } from "@/data/siteContent";
 
 const ArticlesPublications = () => {
-  const [articles, setArticles] = useState([]);
-  const [publications, setPublications] = useState([]);
-  const [isControlPanelOpen, setIsControlPanelOpen] = useState(false);
   const [selectedPDF, setSelectedPDF] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const { displayModes } = useDisplayMode();
-
-  useEffect(() => {
-    loadContent();
-  }, []);
-
-  const loadContent = async () => {
-    try {
-      setLoading(true);
-      const [articlesResponse, publicationsResponse] = await Promise.all([
-        supabase.from('articles').select('*').order('created_at', { ascending: false }),
-        supabase.from('publications').select('*').order('created_at', { ascending: false })
-      ]);
-
-      if (articlesResponse.data) {
-        const formattedArticles = articlesResponse.data.map(article => ({
-          id: article.id,
-          title: article.title,
-          author: article.author,
-          excerpt: article.excerpt || '',
-          readTime: article.read_time || '5 min read',
-          category: article.category,
-          pdfFile: article.pdf_file_url
-        }));
-        setArticles(formattedArticles);
-      }
-
-      if (publicationsResponse.data) {
-        const formattedPublications = publicationsResponse.data.map(publication => ({
-          id: publication.id,
-          title: publication.title,
-          author: publication.author,
-          description: publication.description || '',
-          pages: publication.pages || 0,
-          format: publication.format || 'PDF',
-          size: publication.file_size_mb ? `${publication.file_size_mb} MB` : 'Unknown',
-          category: publication.category,
-          pdfFile: publication.pdf_file_url
-        }));
-        setPublications(formattedPublications);
-      }
-    } catch (error) {
-      console.error('Error loading content:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleAddContent = () => {
-    // Refresh content after adding new items
-    loadContent();
-  };
+  const articles = useMemo(() => articleData, []);
+  const publications = useMemo(() => publicationData, []);
 
   const handleViewPDF = (pdfPath: string) => {
     setSelectedPDF(pdfPath);
@@ -74,8 +18,7 @@ const ArticlesPublications = () => {
   return (
     <section 
       id="articles" 
-      className="py-20 bg-muted/30 border-b-[3px] border-border cursor-pointer"
-      onDoubleClick={() => setIsControlPanelOpen(true)}
+      className="py-20 bg-muted/30 border-b-[3px] border-border"
     >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
@@ -107,12 +50,6 @@ const ArticlesPublications = () => {
             <PublicationsTab publications={publications} onViewPDF={handleViewPDF} />
           </TabsContent>
         </Tabs>
-        
-        <InsightsControlPanel
-          isOpen={isControlPanelOpen}
-          onClose={() => setIsControlPanelOpen(false)}
-          onAddContent={handleAddContent}
-        />
 
         <PDFViewer 
           pdfPath={selectedPDF}

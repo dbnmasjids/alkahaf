@@ -11,12 +11,14 @@ interface PDFViewerProps {
 
 const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
   if (!pdfPath) return null;
+  const encodedPath = encodeURI(pdfPath);
+  const fileName = pdfPath.split('/').pop() || 'document.pdf';
 
   const handleDownload = () => {
     try {
       const link = document.createElement('a');
-      link.href = pdfPath;
-      link.download = pdfPath.split('/').pop() || 'document.pdf';
+      link.href = encodedPath;
+      link.download = fileName;
       link.target = '_blank';
       document.body.appendChild(link);
       link.click();
@@ -28,7 +30,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
 
   const handleOpenInNewTab = () => {
     try {
-      window.open(pdfPath, '_blank', 'noopener,noreferrer');
+      window.open(encodedPath, '_blank', 'noopener,noreferrer');
     } catch (error) {
       console.error('Failed to open PDF:', error);
     }
@@ -40,7 +42,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle className="font-poppins">
-              PDF Actions - {pdfPath.split('/').pop()}
+              PDF Actions - {fileName}
             </DialogTitle>
             <Button variant="ghost" size="sm" onClick={onClose}>
               <X className="h-4 w-4" />

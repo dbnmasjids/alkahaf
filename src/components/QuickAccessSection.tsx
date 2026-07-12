@@ -1,52 +1,25 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Grid3X3, List, LayoutGrid } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import articlesModern from "@/assets/articles-modern.jpg";
 import audioModern from "@/assets/audio-modern.jpg";
 import publicationsModern from "@/assets/publications-modern.jpg";
 import programsModern from "@/assets/programs-modern.jpg";
 import welfareModern from "@/assets/welfare-modern.jpg";
 import contactModern from "@/assets/contact-modern.jpg";
-import { supabase } from "@/integrations/supabase/client";
+import { siteStats } from "@/data/siteContent";
 
 type ViewMode = 'icons' | 'cards' | 'tiles';
 
 const QuickAccessSection = () => {
   const [viewMode, setViewMode] = useState<ViewMode>('cards');
-  const [counts, setCounts] = useState({
-    articles: 0,
-    publications: 0,
-    audioTracks: 0
-  });
-
-  useEffect(() => {
-    const fetchCounts = async () => {
-      try {
-        const [articlesRes, publicationsRes, audioRes] = await Promise.all([
-          supabase.from('articles').select('id', { count: 'exact', head: true }),
-          supabase.from('publications').select('id', { count: 'exact', head: true }),
-          supabase.from('audio_tracks').select('id', { count: 'exact', head: true })
-        ]);
-
-        setCounts({
-          articles: articlesRes.count || 0,
-          publications: publicationsRes.count || 0,
-          audioTracks: audioRes.count || 0
-        });
-      } catch (error) {
-        console.error('Error fetching counts:', error);
-      }
-    };
-
-    fetchCounts();
-  }, []);
   
   const quickAccessItems = [
     {
       image: articlesModern,
       title: "Articles",
-      description: `In-depth Islamic articles and scholarly insights (${counts.articles} items)`,
+      description: `In-depth Islamic articles and scholarly insights (${siteStats.articles} items)`,
       href: "#articles",
       id: "articles",
       bgColor: "from-emerald-400 to-emerald-600"
@@ -54,7 +27,7 @@ const QuickAccessSection = () => {
     {
       image: audioModern,
       title: "Audio",
-      description: `Khutbahs, lectures, and Qur'anic recitations (${counts.audioTracks} tracks)`,
+      description: `Khutbahs, lectures, and Qur'anic recitations (${siteStats.audioTracks} tracks)`,
       href: "#audio",
       id: "audio",
       bgColor: "from-orange-400 to-yellow-500"
@@ -62,7 +35,7 @@ const QuickAccessSection = () => {
     {
       image: publicationsModern,
       title: "Publications",
-      description: `Books, booklets, and Islamic literature (${counts.publications} ebooks)`,
+      description: `Books, booklets, and Islamic literature (${siteStats.ebooks} ebooks)`,
       href: "#publications",
       id: "publications",
       bgColor: "from-blue-400 to-blue-600"

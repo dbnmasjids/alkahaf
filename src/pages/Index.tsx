@@ -13,47 +13,10 @@ import { useDisplayMode } from "@/hooks/useDisplayMode";
 import IslamicInsightsSummaryCard from "@/components/SummaryCards/IslamicInsightsSummaryCard";
 import AudioLibrarySummaryCard from "@/components/SummaryCards/AudioLibrarySummaryCard";
 import WelfareProjectsSummaryCard from "@/components/SummaryCards/WelfareProjectsSummaryCard";
-import { useState, useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { siteStats } from "@/data/siteContent";
 
 const Index = () => {
   const { displayModes } = useDisplayMode();
-  const [stats, setStats] = useState({
-    articles: 0,
-    ebooks: 0,
-    audioTracks: 0,
-    speakers: 0,
-    activeProjects: 0,
-    totalRaised: 0
-  });
-
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const [articlesRes, publicationsRes, audioRes] = await Promise.all([
-          supabase.from('articles').select('id', { count: 'exact', head: true }),
-          supabase.from('publications').select('id', { count: 'exact', head: true }),
-          supabase.from('audio_tracks').select('speaker', { count: 'exact' })
-        ]);
-
-        const uniqueSpeakers = new Set(audioRes.data?.map((track: any) => track.speaker)).size;
-
-        setStats({
-          articles: articlesRes.count || 0,
-          ebooks: publicationsRes.count || 0,
-          audioTracks: audioRes.count || 0,
-          speakers: uniqueSpeakers,
-          activeProjects: 3, // Static for now
-          totalRaised: 9350 // Static for now
-        });
-      } catch (error) {
-        console.error('Error fetching stats:', error);
-      }
-    };
-
-    fetchStats();
-  }, []);
-
   const hasSummaryCards = displayModes.insights === 'dedicated' || 
                          displayModes.audio === 'dedicated' || 
                          displayModes.welfare === 'dedicated';
@@ -95,20 +58,20 @@ const Index = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {displayModes.insights === 'dedicated' && (
               <IslamicInsightsSummaryCard 
-                articlesCount={stats.articles}
-                ebooksCount={stats.ebooks}
+                articlesCount={siteStats.articles}
+                ebooksCount={siteStats.ebooks}
               />
               )}
               {displayModes.audio === 'dedicated' && (
                 <AudioLibrarySummaryCard 
-                  tracksCount={stats.audioTracks}
-                  speakersCount={stats.speakers}
+                  tracksCount={siteStats.audioTracks}
+                  speakersCount={siteStats.speakers}
                 />
               )}
               {displayModes.welfare === 'dedicated' && (
                 <WelfareProjectsSummaryCard 
-                  activeProjects={stats.activeProjects}
-                  totalRaised={stats.totalRaised}
+                  activeProjects={siteStats.activeProjects}
+                  totalRaised={siteStats.totalRaised}
                 />
               )}
             </div>

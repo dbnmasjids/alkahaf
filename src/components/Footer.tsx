@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
-import { AdminIndicator } from "./admin/AdminIndicator";
 import FooterModals from "./FooterModals";
 
 const Footer = () => {
@@ -18,8 +17,8 @@ const Footer = () => {
   ];
 
   const stayConnectedLinks = [
-    { name: "About", href: "#newsletter" },
-    { name: "Contact", href: "#newsletter" }
+    { name: "About", href: "#stay-connected" },
+    { name: "Contact", href: "#stay-connected" }
   ];
 
   const socialLinks = [
@@ -161,7 +160,6 @@ const Footer = () => {
               <p className="text-primary-foreground/80 text-sm">
                 © 2026 Simtech W for Al Kaḥaf Publications. All Rights Reserved.
               </p>
-              <AdminIndicator />
             </div>
             <div className="flex space-x-6 text-sm">
               <button 
