@@ -2,6 +2,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useEffect, useRef } from "react";
 
 interface FooterModalsProps {
   modalType: string | null;
@@ -9,6 +10,20 @@ interface FooterModalsProps {
 }
 
 const FooterModals = ({ modalType, onClose }: FooterModalsProps) => {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Focus management - focus close button when modal opens
+  useEffect(() => {
+    if (modalType && closeButtonRef.current) {
+      // Small delay to ensure modal is fully rendered
+      const timer = setTimeout(() => {
+        closeButtonRef.current?.focus();
+      }, 100);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [modalType]);
+
   const getModalContent = () => {
     switch (modalType) {
       case "privacy":
@@ -122,15 +137,26 @@ const FooterModals = ({ modalType, onClose }: FooterModalsProps) => {
 
   return (
     <Dialog open={!!modalType} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl max-h-[80vh]">
+      <DialogContent 
+        className="max-w-2xl max-h-[80vh]"
+        aria-describedby="modal-description"
+      >
         <DialogHeader>
           <DialogTitle className="font-poppins">{content.title}</DialogTitle>
+          <p id="modal-description" className="sr-only">
+            Press Escape to close this dialog
+          </p>
         </DialogHeader>
         <ScrollArea className="max-h-[60vh] pr-4">
           {content.content}
         </ScrollArea>
         <div className="flex justify-end mt-4">
-          <Button onClick={onClose} variant="outline">
+          <Button 
+            ref={closeButtonRef}
+            onClick={onClose} 
+            variant="outline"
+            aria-label="Close dialog"
+          >
             Close
           </Button>
         </div>

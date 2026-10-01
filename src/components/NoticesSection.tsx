@@ -41,14 +41,14 @@ const NoticesSection = () => {
   return (
     <section id="notices" className="py-20 bg-accent/30 border-b-[3px] border-border relative">
       <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-16">
+        <header className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
             Notices
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Stay informed about the latest events, programs, and announcements.
           </p>
-        </div>
+        </header>
 
         <Tabs defaultValue="upcoming" className="w-full">
           <div className="flex justify-center mb-10 md:mb-16">
@@ -70,17 +70,20 @@ const NoticesSection = () => {
 
           <TabsContent value="upcoming">
             {upcomingNotices.length === 0 ? (
-              <div className="text-center py-20">
+              <div className="text-center py-20" role="status">
                 <p className="text-muted-foreground">No upcoming notices at this time.</p>
               </div>
             ) : (
-              <div className="relative mb-8 md:mb-12">
+              <article className="relative mb-8 md:mb-12" aria-live="polite" aria-atomic="true">
                 <div className="relative h-[500px] md:h-[600px] flex items-center justify-center">
                   <div className="rounded-xl shadow-elegant overflow-hidden w-80 h-[450px] md:h-[500px] bg-background border border-border">
                     <img
                       src={upcomingNotices[currentSlide].poster_url}
-                      alt={upcomingNotices[currentSlide].title}
+                      alt={`${upcomingNotices[currentSlide].title} - Event poster`}
                       className="w-full h-full object-contain rounded-xl"
+                      loading="lazy"
+                      width="320"
+                      height="500"
                     />
                   </div>
                 </div>
@@ -90,8 +93,9 @@ const NoticesSection = () => {
                   size="icon"
                   className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 bg-background/90 hover:bg-background shadow-elegant rounded-full hidden md:flex"
                   onClick={prevSlide}
+                  aria-label="Previous notice"
                 >
-                  <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
+                  <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
                 </Button>
 
                 <Button
@@ -99,8 +103,9 @@ const NoticesSection = () => {
                   size="icon"
                   className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 bg-background/90 hover:bg-background shadow-elegant rounded-full hidden md:flex"
                   onClick={nextSlide}
+                  aria-label="Next notice"
                 >
-                  <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
+                  <ChevronRight className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
                 </Button>
 
                 <div className="text-center mt-6">
@@ -117,7 +122,7 @@ const NoticesSection = () => {
                   )}
                 </div>
 
-                <div className="flex justify-center mt-8 md:mt-10 space-x-2">
+                <div className="flex justify-center mt-8 md:mt-10 space-x-2" role="group" aria-label="Notice navigation dots">
                   {upcomingNotices.map((notice, index) => (
                     <button
                       key={notice.id}
@@ -125,26 +130,31 @@ const NoticesSection = () => {
                         index === currentSlide ? "bg-dark-yellow" : "bg-muted"
                       }`}
                       onClick={() => setCurrentSlide(index)}
+                      aria-label={`Go to notice ${index + 1}`}
+                      aria-current={index === currentSlide ? "true" : "false"}
                     />
                   ))}
                 </div>
-              </div>
+              </article>
             )}
           </TabsContent>
 
           <TabsContent value="info">
             {informationalNotices.length === 0 ? (
-              <div className="text-center py-20">
+              <div className="text-center py-20" role="status">
                 <p className="text-muted-foreground">No information notices at this time.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
                 {informationalNotices.map((notice) => (
-                  <div key={notice.id} className="bg-background rounded-xl shadow-elegant overflow-hidden border border-border">
+                  <article key={notice.id} className="bg-background rounded-xl shadow-elegant overflow-hidden border border-border" role="listitem">
                     <img
                       src={notice.poster_url}
-                      alt={notice.title}
+                      alt={`${notice.title} - Information poster`}
                       className="w-full h-48 object-cover"
+                      loading="lazy"
+                      width="400"
+                      height="192"
                     />
                     <div className="p-4">
                       <h3 className="font-semibold text-foreground mb-2">{notice.title}</h3>
@@ -157,7 +167,7 @@ const NoticesSection = () => {
                         </p>
                       )}
                     </div>
-                  </div>
+                  </article>
                 ))}
               </div>
             )}

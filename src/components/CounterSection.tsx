@@ -134,6 +134,7 @@ const CounterSection = () => {
     <section 
       ref={sectionRef}
       className="relative py-24 overflow-hidden border-b-[3px] border-border"
+      aria-labelledby="impact-heading"
       style={{
         backgroundImage: `linear-gradient(135deg, rgba(30, 58, 138, 0.15), rgba(30, 58, 138, 0.05)), url('${COUNTER_BACKGROUND_IMAGE}')`,
         backgroundSize: 'cover',
@@ -142,7 +143,7 @@ const CounterSection = () => {
       }}
     >
       {/* Elegant background elements */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0" aria-hidden="true">
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/10 via-transparent to-secondary/10"></div>
         <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
         <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl"></div>
@@ -150,13 +151,13 @@ const CounterSection = () => {
       
       <div className="container mx-auto px-4 relative z-10">
         {/* Enhanced Header */}
-        <div className="text-center mb-16">
+        <header className="text-center mb-16">
           <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-white/10 rounded-full border border-white/20 backdrop-blur-lg">
-            <TrendingUp className="h-5 w-5 text-white" />
+            <TrendingUp className="h-5 w-5 text-white" aria-hidden="true" />
             <span className="text-white/90 font-medium">Impact Metrics</span>
           </div>
           
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-sf-pro">
+          <h2 id="impact-heading" className="text-4xl md:text-6xl font-bold text-white mb-6 font-sf-pro">
             Our Impact in 
             <span className="block bg-gradient-to-r from-white via-white/90 to-white bg-clip-text text-transparent">
               Numbers
@@ -169,18 +170,23 @@ const CounterSection = () => {
           </p>
           
           {/* Decorative line */}
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex justify-center" aria-hidden="true">
             <div className="w-24 h-1 bg-gradient-to-r from-transparent via-white/50 to-transparent rounded-full"></div>
           </div>
-        </div>
+        </header>
 
         {/* Enhanced Counter Grid */}
-        <div className="flex flex-col lg:grid lg:grid-cols-4 gap-4 md:gap-8 max-w-7xl mx-auto">
+        <div 
+          className="flex flex-col lg:grid lg:grid-cols-4 gap-4 md:gap-8 max-w-7xl mx-auto"
+          role="list"
+          aria-label="Impact statistics"
+        >
           {counterItems.map((item, index) => {
             const Icon = item.icon;
             return (
-              <div
+              <article
                 key={item.label}
+                role="listitem"
                 className="group relative overflow-hidden rounded-3xl bg-white/20 backdrop-blur-lg border-2 border-white/30 hover:shadow-elegant transition-all duration-500 hover:scale-105 hover:-translate-y-2"
                 style={{
                   animationDelay: `${index * 0.15}s`,
@@ -227,20 +233,20 @@ const CounterSection = () => {
                 ></div>
                 
                 {/* Bottom accent line */}
-                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${item.theme.lineClass} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500`}></div>
-              </div>
+                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${item.theme.lineClass} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500`} aria-hidden="true"></div>
+              </article>
             );
           })}
         </div>
 
         {/* Additional decorative elements */}
-        <div className="mt-16 text-center">
+        <footer className="mt-16 text-center">
           <div className="inline-flex items-center gap-4 text-white/60">
-            <div className="w-8 h-px bg-gradient-to-r from-transparent to-white/30"></div>
+            <div className="w-8 h-px bg-gradient-to-r from-transparent to-white/30" aria-hidden="true"></div>
             <span className="text-sm font-medium">Since our founding</span>
-            <div className="w-8 h-px bg-gradient-to-l from-transparent to-white/30"></div>
+            <div className="w-8 h-px bg-gradient-to-l from-transparent to-white/30" aria-hidden="true"></div>
           </div>
-        </div>
+        </footer>
       </div>
       
     </section>

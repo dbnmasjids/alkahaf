@@ -10,24 +10,26 @@ const WelfareSection = () => {
   return (
     <section id="welfare" className="py-20 bg-accent/20 border-b-[3px] border-border">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <header className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
             Giving Hope
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Empowering lives through acts of compassion and care.
           </p>
-        </div>
+        </header>
 
         <div className="flex justify-between items-center mb-8">
-          <div className="flex items-center gap-2">
+          <nav className="flex items-center gap-2" aria-label="View mode selection">
             <Button
               variant={viewMode === "grid" ? "default" : "outline"}
               size="sm"
               onClick={() => setViewMode("grid")}
               className="flex items-center gap-2"
+              aria-label="Switch to grid view"
+              aria-pressed={viewMode === "grid"}
             >
-              <Grid3X3 className="h-4 w-4" />
+              <Grid3X3 className="h-4 w-4" aria-hidden="true" />
               Grid View
             </Button>
             <Button
@@ -35,17 +37,19 @@ const WelfareSection = () => {
               size="sm"
               onClick={() => setViewMode("list")}
               className="flex items-center gap-2"
+              aria-label="Switch to list view"
+              aria-pressed={viewMode === "list"}
             >
-              <List className="h-4 w-4" />
+              <List className="h-4 w-4" aria-hidden="true" />
               List View
             </Button>
-          </div>
+          </nav>
         </div>
 
         {viewMode === "grid" ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
             {welfareProjects.map((project) => (
-              <Card key={project.id} className="group hover:shadow-hover transition-all duration-300">
+              <Card key={project.id} className="group hover:shadow-hover transition-all duration-300" role="listitem">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-dark-yellow/20 to-dark-yellow/30 rounded-2xl mb-4 shadow-lg">
                     <TrendingUp className="h-8 w-8 text-dark-yellow" />
@@ -80,9 +84,9 @@ const WelfareSection = () => {
             ))}
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-4" role="list">
             {welfareProjects.map((project) => (
-              <Card key={project.id} className="group hover:shadow-hover transition-all duration-300">
+              <Card key={project.id} className="group hover:shadow-hover transition-all duration-300" role="listitem">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-6">
                     <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-dark-yellow/20 to-dark-yellow/30 rounded-2xl flex-shrink-0 shadow-lg">

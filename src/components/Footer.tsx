@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
@@ -7,6 +7,45 @@ import FooterModals from "./FooterModals";
 
 const Footer = () => {
   const [modalType, setModalType] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email)) {
+      setStatus("error");
+      setMessage("Please enter a valid email");
+      return;
+    }
+
+    setStatus("loading");
+    setMessage("");
+
+    try {
+      // TODO: Replace with actual API endpoint
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      
+      setStatus("success");
+      setMessage("Subscribed successfully!");
+      setEmail("");
+      
+      setTimeout(() => {
+        setStatus("idle");
+        setMessage("");
+      }, 5000);
+    } catch (error) {
+      setStatus("error");
+      setMessage("Failed. Please try again.");
+      
+      setTimeout(() => {
+        setStatus("idle");
+        setMessage("");
+      }, 5000);
+    }
+  };
 
   const quickLinks = [
     { name: "Articles", href: "#articles" },
@@ -41,8 +80,11 @@ const Footer = () => {
             <div className="flex items-center space-x-3 mb-6">
               <img 
                 src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png" 
-                alt="Al Kahaf Publications" 
+                alt="Al Kahaf Publications logo" 
                 className="h-12 w-auto"
+                width="48"
+                height="48"
+                loading="lazy"
               />
               <div>
                 <h3 className="text-xl font-bold">Al Kaḥaf</h3>
@@ -138,18 +180,39 @@ const Footer = () => {
             <p className="text-primary-foreground/80 text-sm mb-4">
               Subscribe to receive our latest content and updates.
             </p>
-            <div className="space-y-3">
+            <form onSubmit={handleSubscribe} className="space-y-3">
               <Input
                 type="email"
                 placeholder="Your email address"
-                className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder-primary-foreground/60 focus:bg-primary-foreground/20"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={status === "loading"}
+                required
+                aria-label="Email address for footer newsletter"
+                aria-describedby={message ? "footer-newsletter-message" : undefined}
+                className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder-primary-foreground/60 focus:bg-primary-foreground/20 disabled:opacity-50"
               />
               <Button 
-                className="w-full bg-gradient-accent hover:scale-105 transition-transform duration-200"
+                type="submit"
+                disabled={status === "loading"}
+                className="w-full bg-gradient-accent hover:scale-105 transition-transform duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                aria-label={status === "loading" ? "Subscribing..." : "Subscribe to newsletter"}
               >
-                Subscribe
+                {status === "loading" ? "Subscribing..." : "Subscribe"}
               </Button>
-            </div>
+              {message && (
+                <p 
+                  id="footer-newsletter-message"
+                  className={`text-xs ${
+                    status === "success" ? "text-green-300" : "text-red-300"
+                  }`}
+                  role={status === "error" ? "alert" : "status"}
+                  aria-live="polite"
+                >
+                  {message}
+                </p>
+              )}
+            </form>
           </div>
         </div>
 
