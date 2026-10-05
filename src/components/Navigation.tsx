@@ -12,7 +12,12 @@ const navItems = [
   { name: "Contact", to: "/#contact" },
 ];
 
-const Navigation = () => {
+interface NavigationProps {
+  /** Drops the bar in; held back while the intro is covering the page. */
+  revealed?: boolean;
+}
+
+const Navigation = ({ revealed = true }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [overHero, setOverHero] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -69,7 +74,8 @@ const Navigation = () => {
         overHero
           ? "bg-[hsl(214_50%_10%/0.3)] border-white/10"
           : "bg-background/70 border-border/60 shadow-[0_8px_30px_-20px_hsl(215_32%_14%/0.35)]"
-      }`}
+      } ${revealed ? "motion-safe:animate-drop-in" : ""}`}
+      style={{ animationDelay: "900ms" }}
       aria-label="Main navigation"
     >
       <div className="container mx-auto px-4">
