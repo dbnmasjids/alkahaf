@@ -27,7 +27,7 @@ interface SummaryCardProps {
   icon: LucideIcon;
   title: string;
   description: string;
-  stats: { value: string; label: string }[];
+  stats: readonly { value: string; label: string }[];
   cta: string;
   to: string;
 }

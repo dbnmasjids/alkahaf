@@ -1,96 +1,69 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { LOGO_IMAGE } from "@/data/assets";
+
+const navItems = [
+  { name: "Library", to: "/islamic-insights" },
+  { name: "Audio", to: "/audio-library" },
+  { name: "Welfare", to: "/welfare-projects" },
+  { name: "Notices", to: "/notices" },
+  { name: "Contact", to: "/#contact" },
+];
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [overHero, setOverHero] = useState(false);
   const navRef = useRef<HTMLElement>(null);
-  const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const beneath = document
         .elementsFromPoint(window.innerWidth / 2, 32)
         .find((el) => !navRef.current?.contains(el));
       setOverHero(Boolean(beneath?.closest('[data-nav-theme="dark"]')));
     };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, []);
-
-  // Close mobile menu on Escape key
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        setIsOpen(false);
+    const handleScroll = () => {
+      if (!frame) {
+        frame = window.requestAnimationFrame(update);
       }
     };
 
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
-  }, [isOpen]);
+    update();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
 
-  // Close mobile menu when route changes
   useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
-  const navigateHomeAndScroll = (href: string) => {
-    if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(() => scrollToSection(href), 100);
+    if (!isOpen) {
       return;
     }
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [isOpen]);
 
-    scrollToSection(href);
-  };
-
-  const handleNavigation = (itemName: string, href: string) => {
-    switch (itemName.toLowerCase()) {
-      case 'library':
-        navigate('/islamic-insights');
-        break;
-      case 'audio':
-        navigate('/audio-library');
-        break;
-      case 'notices':
-        navigate('/notices');
-        break;
-      case 'welfare':
-        navigate('/welfare-projects');
-        break;
-      default:
-        navigateHomeAndScroll(href);
-    }
+  useEffect(() => {
     setIsOpen(false);
-  };
+  }, [location.key]);
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const navItems = [
-    { name: "Library", href: "#articles" },
-    { name: "Audio", href: "#audio" },
-    { name: "Welfare", href: "#welfare" },
-    { name: "Notices", href: "#notices" },
-    { name: "Contact", href: "#contact" }
-  ];
+  const linkTone = overHero ? "text-white/80 hover:text-white" : "text-foreground/70 hover:text-foreground";
 
   return (
-    <nav 
+    <nav
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
         overHero
@@ -101,19 +74,13 @@ const Navigation = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <button 
-            onClick={() => location.pathname !== '/' ? navigate('/') : scrollToSection('#home')}
+          <Link
+            to="/"
+            onClick={() => location.pathname === "/" && window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-            aria-label="Go to home page"
+            aria-label="Al Kahaf Publications home"
           >
-            <img 
-              src={LOGO_IMAGE}
-              alt="Al Kahaf Publications logo" 
-              className="w-10 h-10"
-              width="40"
-              height="40"
-            />
+            <img src={LOGO_IMAGE} alt="" className="h-10 w-10 object-contain" width="40" height="40" />
             <div className="flex flex-col items-start">
               <span className={`font-display text-xl font-semibold leading-none transition-colors ${overHero ? "text-white" : "text-primary"}`}>
                 Al Kahaf
@@ -122,69 +89,44 @@ const Navigation = () => {
                 Publications
               </span>
             </div>
-          </button>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-9" role="menubar">
+          <ul className="hidden md:flex items-center gap-9">
             {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => handleNavigation(item.name, item.href)}
-                className={`text-sm font-medium transition-colors ${
-                  overHero ? "text-white/80 hover:text-white" : "text-foreground/70 hover:text-foreground"
-                }`}
-                aria-label={`Navigate to ${item.name}`}
-                role="menuitem"
-              >
-                {item.name}
-              </button>
+              <li key={item.name}>
+                <Link to={item.to} className={`text-sm font-medium transition-colors ${linkTone}`}>
+                  {item.name}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              className={overHero ? "text-white hover:bg-white/10 hover:text-white" : undefined}
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={isOpen}
-              aria-controls="mobile-menu"
-            >
-              {isOpen ? (
-                <X className="h-6 w-6" aria-hidden="true" />
-              ) : (
-                <Menu className="h-6 w-6" aria-hidden="true" />
-              )}
-            </Button>
-          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            className={`md:hidden ${overHero ? "text-white hover:bg-white/10 hover:text-white" : ""}`}
+            onClick={() => setIsOpen((open) => !open)}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+          >
+            {isOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+          </Button>
         </div>
 
-        {/* Mobile Navigation */}
         {isOpen && (
-          <div 
+          <ul
             id="mobile-menu"
-            className={`md:hidden py-4 border-t ${overHero ? "border-white/10" : "border-border/60"}`}
-            role="menu"
-            aria-label="Mobile navigation menu"
+            className={`md:hidden flex flex-col gap-4 py-4 border-t ${overHero ? "border-white/10" : "border-border/60"}`}
           >
-            <div className="flex flex-col space-y-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.name}
-                  onClick={() => handleNavigation(item.name, item.href)}
-                  className={`text-left text-sm font-medium transition-colors ${
-                    overHero ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                  aria-label={`Navigate to ${item.name}`}
-                  role="menuitem"
-                >
+            {navItems.map((item) => (
+              <li key={item.name}>
+                <Link to={item.to} className={`block text-sm font-medium transition-colors ${linkTone}`}>
                   {item.name}
-                </button>
-              ))}
-            </div>
-          </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </nav>

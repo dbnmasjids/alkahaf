@@ -1,30 +1,57 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary";
 import LoadingSpinner from "./components/LoadingSpinner";
+import ScrollManager from "./components/ScrollManager";
+import Index from "./pages/Index";
 
-const Index = lazy(() => import("./pages/Index"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const IslamicInsights = lazy(() => import("./pages/IslamicInsights"));
-const AudioLibrary = lazy(() => import("./pages/AudioLibrary"));
-const WelfareProjects = lazy(() => import("./pages/WelfareProjects"));
-const Notices = lazy(() => import("./pages/Notices"));
+const pageImports = {
+  insights: () => import("./pages/IslamicInsights"),
+  audio: () => import("./pages/AudioLibrary"),
+  welfare: () => import("./pages/WelfareProjects"),
+  notices: () => import("./pages/Notices"),
+  notFound: () => import("./pages/NotFound"),
+};
 
-const App = () => (
-  <ErrorBoundary>
-    <BrowserRouter>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/islamic-insights" element={<IslamicInsights />} />
-          <Route path="/audio-library" element={<AudioLibrary />} />
-          <Route path="/notices" element={<Notices />} />
-          <Route path="/welfare-projects" element={<WelfareProjects />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
-  </ErrorBoundary>
-);
+const IslamicInsights = lazy(pageImports.insights);
+const AudioLibrary = lazy(pageImports.audio);
+const WelfareProjects = lazy(pageImports.welfare);
+const Notices = lazy(pageImports.notices);
+const NotFound = lazy(pageImports.notFound);
+
+/** Fetches the other pages once the browser is idle so moving between them is instant. */
+const usePrefetchPages = () => {
+  useEffect(() => {
+    const prefetch = () => Object.values(pageImports).forEach((load) => void load());
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(prefetch, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(prefetch, 2000);
+    return () => window.clearTimeout(id);
+  }, []);
+};
+
+const App = () => {
+  usePrefetchPages();
+
+  return (
+    <ErrorBoundary>
+      <BrowserRouter>
+        <ScrollManager />
+        <Suspense fallback={<LoadingSpinner />}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/islamic-insights" element={<IslamicInsights />} />
+            <Route path="/audio-library" element={<AudioLibrary />} />
+            <Route path="/notices" element={<Notices />} />
+            <Route path="/welfare-projects" element={<WelfareProjects />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </ErrorBoundary>
+  );
+};
 
 export default App;

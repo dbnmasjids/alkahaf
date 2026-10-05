@@ -1,30 +1,24 @@
 import { Link } from "react-router-dom";
-import { Home } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import PageBackdrop from "@/components/layout/PageBackdrop";
+import { goldGlowButton } from "@/lib/styles";
 
-const NotFound = () => {
-  return (
-    <main className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
-      <article className="text-center max-w-md">
-        <div className="mb-6">
-          <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mx-auto mb-4" aria-hidden="true">
-            <span className="text-4xl font-bold text-muted-foreground">404</span>
-          </div>
-        </div>
-        <h1 className="text-4xl font-bold mb-4 text-foreground">Page Not Found</h1>
-        <p className="text-xl text-muted-foreground mb-8">
-          Sorry, we couldn't find the page you're looking for.
-        </p>
-        <Link 
-          to="/" 
-          className="inline-flex items-center gap-2 text-primary hover:underline font-medium"
-          aria-label="Return to home page"
-        >
-          <Home className="h-5 w-5" aria-hidden="true" />
-          Return to Home
-        </Link>
-      </article>
-    </main>
-  );
-};
+const NotFound = () => (
+  <main className="relative isolate flex min-h-screen items-center justify-center px-4">
+    <PageBackdrop tinted />
+    <article className="max-w-md rounded-2xl border border-white/15 bg-white/[0.06] p-8 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_16px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl md:p-10">
+      <p className="font-display text-6xl font-medium text-gold">404</p>
+      <h1 className="mt-4 text-3xl font-medium text-white">Page Not Found</h1>
+      <p className="mt-3 text-white/75">Sorry, we couldn't find the page you're looking for.</p>
+      <Link
+        to="/"
+        className={`mt-8 inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${goldGlowButton}`}
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        Back to home
+      </Link>
+    </article>
+  </main>
+);
 
 export default NotFound;

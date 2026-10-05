@@ -1,14 +1,8 @@
-const LoadingSpinner = () => {
-  return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
-      <div className="text-center">
-        <div className="inline-block">
-          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-        </div>
-        <p className="mt-4 text-muted-foreground">Loading Al Kahaf Publications...</p>
-      </div>
-    </div>
-  );
-};
+const LoadingSpinner = () => (
+  <div className="flex min-h-screen items-center justify-center bg-[hsl(214_50%_10%)]" role="status">
+    <div className="h-12 w-12 animate-spin rounded-full border-4 border-gold border-t-transparent" aria-hidden="true" />
+    <span className="sr-only">Loading Al Kahaf Publications…</span>
+  </div>
+);
 
 export default LoadingSpinner;

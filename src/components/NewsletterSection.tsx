@@ -1,49 +1,33 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState, FormEvent } from "react";
+import { CONTACT_EMAIL } from "@/data/contact";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const NewsletterSection = () => {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  /** No mailing-list backend yet, so the request is sent to us from the visitor's own email app. */
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email)) {
+
+    const address = email.trim();
+    if (!EMAIL_PATTERN.test(address)) {
       setStatus("error");
       setMessage("Please enter a valid email address");
       return;
     }
 
-    setStatus("loading");
-    setMessage("");
+    const subject = encodeURIComponent("Newsletter subscription");
+    const body = encodeURIComponent(`Please add ${address} to the Al Kahaf Publications newsletter.`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 
-    // Simulate API call - replace with actual implementation
-    try {
-      // TODO: Replace with actual newsletter API endpoint
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      
-      setStatus("success");
-      setMessage("Thank you for subscribing! Please check your email to confirm.");
-      setEmail("");
-      
-      // Reset status after 5 seconds
-      setTimeout(() => {
-        setStatus("idle");
-        setMessage("");
-      }, 5000);
-    } catch (error) {
-      setStatus("error");
-      setMessage("Something went wrong. Please try again later.");
-      
-      setTimeout(() => {
-        setStatus("idle");
-        setMessage("");
-      }, 5000);
-    }
+    setStatus("success");
+    setMessage("Your email app should now be open. Just press send to finish subscribing.");
+    setEmail("");
   };
 
   return (
@@ -67,29 +51,20 @@ const NewsletterSection = () => {
                 placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                disabled={status === "loading"}
                 required
                 aria-label="Email address for newsletter"
                 aria-describedby={message ? "newsletter-message" : undefined}
-                className="flex-1 bg-white/10 border-white/20 text-white placeholder-white/60 focus:bg-white/20 transition-colors duration-200 disabled:opacity-50"
+                className="flex-1 bg-white/10 border-white/20 text-white placeholder:text-white/60 focus:bg-white/20 transition-colors duration-200"
               />
-              <Button 
-                type="submit"
-                disabled={status === "loading"}
-                variant="gold"
-                className="whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
-                aria-label={status === "loading" ? "Subscribing..." : "Subscribe to newsletter"}
-              >
-                {status === "loading" ? "Subscribing..." : "Subscribe"}
+              <Button type="submit" variant="gold" className="whitespace-nowrap">
+                Subscribe
               </Button>
             </form>
             
             {message && (
               <p 
                 id="newsletter-message"
-                className={`text-sm mt-4 ${
-                  status === "success" ? "text-green-300" : status === "error" ? "text-red-300" : "text-white/70"
-                }`}
+                className={`text-sm mt-4 ${status === "error" ? "text-red-300" : "text-green-300"}`}
                 role={status === "error" ? "alert" : "status"}
                 aria-live="polite"
               >

@@ -36,10 +36,6 @@ All colors MUST be HSL.
     --accent: 40 24% 93%;
     --accent-foreground: 215 32% 14%;
 
-    /* Islamic green option */
-    --islamic-green: 158 64% 25%;
-    --islamic-green-light: 158 40% 85%;
-
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
@@ -47,78 +43,13 @@ All colors MUST be HSL.
     --input: 38 18% 85%;
     --ring: 212 50% 21%;
 
-    /* Themed Section Colors */
+    /* Themed section colors */
     --insights-primary: 212 50% 21%;      /* Navy for Islamic Insights */
-    --insights-light: 212 30% 97%;
-    --insights-accent: 212 28% 90%;
-    
     --audio-primary: 352 46% 30%;         /* Deep maroon for Audio Library */
-    --audio-light: 352 30% 97%;
-    --audio-accent: 352 28% 91%;
-    
     --welfare-primary: 34 60% 33%;        /* Antique gold for Welfare */
-    --welfare-light: 40 45% 96%;
-    --welfare-accent: 40 40% 89%;
-
-    /* Utility colors */
-    --dark-red: 352 46% 30%;
     --dark-yellow: 34 60% 33%;
 
     --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 
@@ -128,7 +59,7 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-[hsl(214_50%_10%)] text-foreground font-sans antialiased;
   }
 
   h1, h2, h3 {
@@ -138,12 +69,7 @@ All colors MUST be HSL.
   }
 }
 
-/* Custom utility classes for gradients and effects */
 @layer utilities {
-  .bg-gradient-hero {
-    background: linear-gradient(160deg, hsl(212 50% 21%), hsl(214 48% 13%));
-  }
-
   .bg-gradient-accent {
     background: linear-gradient(135deg, hsl(36 60% 38%), hsl(33 60% 31%));
   }

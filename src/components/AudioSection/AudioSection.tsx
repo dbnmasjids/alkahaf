@@ -1,7 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { audioTracks, speakers, type Speaker } from "@/data/siteContent";
 import { Music, Users } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import SpeakersTab from "./SpeakersTab";
 import TracksTab from "./TracksTab";
 
@@ -18,16 +18,26 @@ const AudioSection = () => {
   const [activeTab, setActiveTab] = useState("speakers");
   const [selectedSpeaker, setSelectedSpeaker] = useState<Speaker | null>(null);
   const [playingTrack, setPlayingTrack] = useState<number | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const changeTab = (tab: string) => {
+    if (tab !== "tracks") {
+      setPlayingTrack(null);
+    }
+    setActiveTab(tab);
+    if (sectionRef.current && sectionRef.current.getBoundingClientRect().top < 0) {
+      sectionRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   const handleSpeakerClick = (speaker: Speaker) => {
     setSelectedSpeaker(speaker);
-    setActiveTab("tracks");
+    changeTab("tracks");
   };
 
   const handleBackToSpeakers = () => {
     setSelectedSpeaker(null);
-    setPlayingTrack(null);
-    setActiveTab("speakers");
+    changeTab("speakers");
   };
 
   const filteredTracks = useMemo(() => {
@@ -39,8 +49,8 @@ const AudioSection = () => {
   }, [selectedSpeaker]);
 
   return (
-    <section id="audio">
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+    <section id="audio" ref={sectionRef} className="scroll-mt-6">
+      <Tabs value={activeTab} onValueChange={changeTab} className="w-full">
         <TabsList className="grid w-full grid-cols-2 mb-8">
           <TabsTrigger value="speakers" className="flex items-center gap-2">
             <Users className="h-4 w-4" />

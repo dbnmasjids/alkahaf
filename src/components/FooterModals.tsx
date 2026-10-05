@@ -3,6 +3,11 @@ import { Link } from "react-router-dom";
 import { BookOpen, Headphones, Heart, Bell, Home, Mail, Phone, Menu } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  CONTACT_EMAIL as EMAIL,
+  CONTACT_PHONE_DISPLAY as PHONE_DISPLAY,
+  CONTACT_PHONE_HREF as PHONE_HREF,
+} from "@/data/contact";
 
 export type FooterModalType = "about" | "guide" | "sitemap";
 
@@ -10,10 +15,6 @@ interface FooterModalsProps {
   modalType: FooterModalType | null;
   onClose: () => void;
 }
-
-const EMAIL = "alkahafpublications@gmail.com";
-const PHONE_DISPLAY = "+260 777 542 408";
-const PHONE_HREF = "tel:+260777542408";
 
 const contactLinkClass =
   "inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/50 px-3 py-1.5 text-sm text-foreground transition-colors hover:border-gold/50 hover:text-gold-deep";

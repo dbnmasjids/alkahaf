@@ -141,7 +141,7 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
                           }`}
                           onClick={() => setCurrentSlide(index)}
                           aria-label={`Go to notice ${index + 1}: ${item.title}`}
-                          aria-current={index === currentSlide ? "true" : "false"}
+                          aria-current={index === currentSlide ? "true" : undefined}
                         />
                       ))}
                     </div>

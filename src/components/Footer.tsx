@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { Link } from "react-router-dom";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
-import FooterModals, { type FooterModalType } from "./FooterModals";
+import type { FooterModalType } from "./FooterModals";
+
+const FooterModals = lazy(() => import("./FooterModals"));
 import { LOGO_IMAGE } from "@/data/assets";
+import { CONTACT_EMAIL, CONTACT_LOCATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/data/contact";
 
 const bottomLinks: { type: FooterModalType; label: string }[] = [
   { type: "about", label: "About" },
@@ -18,9 +21,9 @@ const quickLinks = [
 ];
 
 const contactItems = [
-  { icon: Mail, label: "Email", value: "alkahafpublications@gmail.com", href: "mailto:alkahafpublications@gmail.com" },
-  { icon: Phone, label: "Phone", value: "+260 777 542 408", href: "tel:+260777542408" },
-  { icon: MapPin, label: "Location", value: "Lusaka, Zambia" },
+  { icon: Mail, label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+  { icon: Phone, label: "Phone", value: CONTACT_PHONE_DISPLAY, href: CONTACT_PHONE_HREF },
+  { icon: MapPin, label: "Location", value: CONTACT_LOCATION },
 ];
 
 const socialLinks = [
@@ -36,6 +39,12 @@ const contactCardClass =
 
 const Footer = () => {
   const [modalType, setModalType] = useState<FooterModalType | null>(null);
+  const [modalsLoaded, setModalsLoaded] = useState(false);
+
+  const openModal = (type: FooterModalType) => {
+    setModalsLoaded(true);
+    setModalType(type);
+  };
 
   return (
     <footer data-nav-theme="dark" className="relative bg-primary text-primary-foreground">
@@ -50,7 +59,7 @@ const Footer = () => {
                 src={LOGO_IMAGE}
                 alt="Al Kahaf Publications logo"
                 className="h-12 w-auto"
-                width="48"
+                width="37"
                 height="48"
                 loading="lazy"
               />
@@ -142,7 +151,7 @@ const Footer = () => {
                   {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold/50" />}
                   <button
                     type="button"
-                    onClick={() => setModalType(link.type)}
+                    onClick={() => openModal(link.type)}
                     className="text-primary-foreground/75 transition-colors duration-200 hover:text-gold"
                   >
                     {link.label}
@@ -155,7 +164,7 @@ const Footer = () => {
                 src={LOGO_IMAGE}
                 alt=""
                 className="h-9 w-auto sm:h-7"
-                width="36"
+                width="28"
                 height="36"
                 loading="lazy"
               />
@@ -168,7 +177,11 @@ const Footer = () => {
         </div>
       </div>
 
-      <FooterModals modalType={modalType} onClose={() => setModalType(null)} />
+      {modalsLoaded && (
+        <Suspense fallback={null}>
+          <FooterModals modalType={modalType} onClose={() => setModalType(null)} />
+        </Suspense>
+      )}
     </footer>
   );
 };

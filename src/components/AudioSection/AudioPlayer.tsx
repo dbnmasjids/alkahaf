@@ -27,63 +27,51 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
   const audioRef = useRef<HTMLAudioElement>(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [progress, setProgress] = useState(0);
   const hasAudioSource = Boolean(track.audioFileUrl);
+  const progress = duration ? (currentTime / duration) * 100 : 0;
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio || !hasAudioSource) {
-      return;
-    }
-
-    const updateTime = () => {
-      setCurrentTime(audio.currentTime);
-      if (audio.duration) {
-        setProgress((audio.currentTime / audio.duration) * 100);
-      }
-    };
-
-    const updateDuration = () => {
-      setDuration(audio.duration || 0);
-    };
-
-    audio.addEventListener("timeupdate", updateTime);
-    audio.addEventListener("loadedmetadata", updateDuration);
-
-    return () => {
-      audio.removeEventListener("timeupdate", updateTime);
-      audio.removeEventListener("loadedmetadata", updateDuration);
-    };
-  }, [hasAudioSource, track.audioFileUrl]);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !hasAudioSource) {
+    if (!audio) {
       return;
     }
 
     if (isPlaying) {
-      void audio.play();
+      audio.play().catch((error: DOMException) => {
+        if (error.name !== "AbortError") {
+          onTogglePlay();
+        }
+      });
     } else {
       audio.pause();
     }
-  }, [hasAudioSource, isPlaying]);
+    // onTogglePlay is recreated by the parent on every render; only react to play state changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPlaying]);
 
-  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const seekTo = (time: number) => {
     const audio = audioRef.current;
-    if (!audio || !audio.duration || !isFinite(audio.duration)) {
+    if (!audio || !duration) {
       return;
     }
+    const clamped = Math.min(Math.max(time, 0), duration);
+    audio.currentTime = clamped;
+    setCurrentTime(clamped);
+  };
 
+  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const percentage = clickX / rect.width;
-    const newTime = percentage * audio.duration;
+    seekTo(((e.clientX - rect.left) / rect.width) * duration);
+  };
 
-    if (isFinite(newTime)) {
-      audio.currentTime = newTime;
-      setCurrentTime(newTime);
-      setProgress(percentage * 100);
+  const handleProgressKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const steps: Record<string, number> = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 };
+    if (e.key in steps) {
+      e.preventDefault();
+      seekTo(currentTime + steps[e.key]);
+    } else if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      seekTo(e.key === "Home" ? 0 : duration);
     }
   };
 
@@ -98,7 +86,12 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
           ref={audioRef}
           src={encodeURI(track.audioFileUrl ?? "")}
           preload="metadata"
-          crossOrigin="anonymous"
+          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+          onEnded={() => {
+            setCurrentTime(0);
+            onTogglePlay();
+          }}
         />
       )}
 
@@ -151,8 +144,17 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
           <div className="flex-1 min-w-0">
             <div className="space-y-1.5">
               <div
-                className={`relative h-2 w-full rounded-full bg-[hsl(215_32%_14%/0.18)] shadow-inner ${hasAudioSource ? "cursor-pointer" : "cursor-not-allowed"}`}
+                className={`relative h-2 w-full rounded-full bg-[hsl(215_32%_14%/0.18)] shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${hasAudioSource ? "cursor-pointer" : "cursor-not-allowed"}`}
                 onClick={hasAudioSource ? handleProgressClick : undefined}
+                onKeyDown={hasAudioSource ? handleProgressKeyDown : undefined}
+                role="slider"
+                tabIndex={hasAudioSource ? 0 : -1}
+                aria-label={`Seek ${track.title}`}
+                aria-valuemin={0}
+                aria-valuemax={Math.round(duration)}
+                aria-valuenow={Math.round(currentTime)}
+                aria-valuetext={`${formatTime(currentTime)} of ${duration ? formatTime(duration) : track.duration}`}
+                aria-disabled={!hasAudioSource}
               >
                 <div
                   className="h-2 rounded-full bg-gradient-to-r from-gold-deep to-gold transition-all duration-300"
