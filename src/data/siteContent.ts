@@ -61,7 +61,6 @@ export interface WelfareProject {
   target: number;
   supporters: number;
   progress: number;
-  imageUrl?: string;
 }
 
 export type SpeakerColor = "slate" | "stone" | "neutral" | "gray" | "zinc";
@@ -375,7 +374,6 @@ export const welfareProjects: WelfareProject[] = [
     target: 25000,
     supporters: 142,
     progress: 72,
-    imageUrl: "/lovable-uploads/69b858b2-3663-4314-8fa3-eae5479148b3.png",
   },
   {
     id: 2,
@@ -387,7 +385,6 @@ export const welfareProjects: WelfareProject[] = [
     target: 6000,
     supporters: 38,
     progress: 75,
-    imageUrl: "/lovable-uploads/fbcfdc66-e534-419b-ab4e-6c6f85db49cc.png",
   },
   {
     id: 3,
@@ -399,7 +396,6 @@ export const welfareProjects: WelfareProject[] = [
     target: 4000,
     supporters: 28,
     progress: 71,
-    imageUrl: "/lovable-uploads/ea40fef9-8fb6-441f-af02-fcd42846058b.png",
   },
 ];
 

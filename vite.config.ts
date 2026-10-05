@@ -53,9 +53,7 @@ export default defineConfig(({ mode }) => ({
             },
           },
           {
-            urlPattern: ({ url }) =>
-              url.pathname.startsWith("/library/posters/") ||
-              url.pathname.startsWith("/lovable-uploads/"),
+            urlPattern: ({ url }) => url.pathname.startsWith("/library/posters/"),
             handler: "StaleWhileRevalidate",
             options: {
               cacheName: "images",
