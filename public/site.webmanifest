@@ -1,0 +1,19 @@
+{
+  "name": "Al Kaḥaf Publications",
+  "short_name": "Al Kaḥaf",
+  "description": "Wisdom for the Mind, Light for the Soul. Islamic articles, ebooks, audio lectures and welfare projects from Lusaka, Zambia.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "background_color": "#0d1826",
+  "theme_color": "#0d1826",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

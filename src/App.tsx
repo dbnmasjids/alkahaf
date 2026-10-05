@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary";
 import LoadingSpinner from "./components/LoadingSpinner";
+import PwaInstallFab from "./components/PwaInstallFab";
+import PwaUpdateToast from "./components/PwaUpdateToast";
 import ScrollManager from "./components/ScrollManager";
 import Index from "./pages/Index";
 
@@ -49,6 +51,8 @@ const App = () => {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        <PwaInstallFab />
+        <PwaUpdateToast />
       </BrowserRouter>
     </ErrorBoundary>
   );

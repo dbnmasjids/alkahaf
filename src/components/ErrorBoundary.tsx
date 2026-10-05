@@ -1,5 +1,6 @@
 import { Component, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { isChunkLoadError, recoverFromChunkError } from "@/pwaRegister";
 
 interface Props {
   children: ReactNode;
@@ -21,6 +22,7 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    if (isChunkLoadError(error) && recoverFromChunkError()) return;
     console.error("Error caught by boundary:", error, errorInfo);
   }
 

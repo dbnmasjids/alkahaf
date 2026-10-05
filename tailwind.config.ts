@@ -98,6 +98,10 @@ export default {
 				'fade-in': {
 					from: { opacity: '0' },
 					to: { opacity: '1' }
+				},
+				sheen: {
+					from: { transform: 'translateX(-100%) skewX(-20deg)' },
+					to: { transform: 'translateX(400%) skewX(-20deg)' }
 				}
 			},
 			animation: {
@@ -108,7 +112,8 @@ export default {
 				'draw-line': 'draw-line 1s cubic-bezier(0.65, 0, 0.35, 1) both',
 				'drop-in': 'drop-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both',
 				'intro-logo': 'intro-logo 1s cubic-bezier(0.22, 1, 0.36, 1) both',
-				'fade-in': 'fade-in 1s ease-out both'
+				'fade-in': 'fade-in 1s ease-out both',
+				sheen: 'sheen 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both'
 			}
 		}
 	},
