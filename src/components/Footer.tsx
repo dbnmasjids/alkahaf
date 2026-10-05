@@ -27,7 +27,9 @@ const contactItems = [
 ];
 
 const instagramButtonClass =
-  "flex h-8 w-8 items-center justify-center rounded-[10px] bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)] text-white ring-1 ring-white/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_4px_12px_-4px_rgba(0,0,0,0.5)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_6px_16px_-4px_rgba(214,36,159,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+  "group relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white/[0.04] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2),0_4px_10px_-4px_rgba(0,0,0,0.45)] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+const instagramTintClass =
+  "absolute inset-0 bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)] opacity-60 transition-opacity duration-300 group-hover:opacity-100";
 
 const headingClass = "eyebrow mb-5 text-gold";
 const contactCardClass =
@@ -77,7 +79,8 @@ const Footer = () => {
               aria-label="Al Kahaf Publications on Instagram"
               className={instagramButtonClass}
             >
-              <Instagram className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+              <span aria-hidden="true" className={instagramTintClass} />
+              <Instagram className="relative h-[17px] w-[17px]" aria-hidden="true" />
             </a>
           </div>
 
