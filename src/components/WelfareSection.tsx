@@ -8,9 +8,8 @@ const WelfareSection = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
   return (
-    <section id="welfare" className="py-20 bg-accent/20">
-      <div className="container mx-auto px-4">
-        <header className="text-center mb-16">
+    <section id="welfare">
+        <header className="text-center mb-10 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-medium text-foreground mb-4">
             Giving Hope
           </h2>
@@ -129,7 +128,6 @@ const WelfareSection = () => {
             ))}
           </div>
         )}
-      </div>
     </section>
   );
 };

@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import SpeakersTab from "./SpeakersTab";
 import TracksTab from "./TracksTab";
 
+const AUDIO_ART = "/lovable-uploads/808fdc30-37e7-46eb-8dfe-6761b68a681c.png";
+
 const AudioSection = () => {
   const [activeTab, setActiveTab] = useState("speakers");
   const [selectedSpeaker, setSelectedSpeaker] = useState<Speaker | null>(null);
@@ -39,59 +41,39 @@ const AudioSection = () => {
   );
 
   return (
-    <section
-      id="audio"
-      className="py-20 bg-background"
-      style={{
-        backgroundImage: "url(/lovable-uploads/a2dae7b6-ded1-4c3e-9a37-11417c057e90.png)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      <div className="bg-white/70">
-        <div className="container mx-auto px-4 py-20">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-medium text-foreground mb-4">
-              Audio Library
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Browse our audio collection now. Streaming and external download links can be added later.
-            </p>
-          </div>
+    <section id="audio">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <TabsList className="grid w-full grid-cols-2 mb-8">
+          <TabsTrigger value="speakers" className="flex items-center gap-2">
+            <Users className="h-4 w-4" />
+            Speakers
+          </TabsTrigger>
+          <TabsTrigger value="tracks" className="flex items-center gap-2">
+            <Music className="h-4 w-4" />
+            Tracks
+          </TabsTrigger>
+        </TabsList>
 
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-8">
-              <TabsTrigger value="speakers" className="flex items-center gap-2">
-                <Users className="h-4 w-4" />
-                Speakers
-              </TabsTrigger>
-              <TabsTrigger value="tracks" className="flex items-center gap-2">
-                <Music className="h-4 w-4" />
-                Tracks
-              </TabsTrigger>
-            </TabsList>
+        <TabsContent value="speakers" className="space-y-6">
+          <SpeakersTab
+            speakers={speakers}
+            trackCountsBySpeaker={trackCountsBySpeaker}
+            onSpeakerClick={handleSpeakerClick}
+            speakerImage={AUDIO_ART}
+          />
+        </TabsContent>
 
-            <TabsContent value="speakers" className="space-y-6">
-              <SpeakersTab
-                speakers={speakers}
-                trackCountsBySpeaker={trackCountsBySpeaker}
-                onSpeakerClick={handleSpeakerClick}
-                speakerImage="/lovable-uploads/808fdc30-37e7-46eb-8dfe-6761b68a681c.png"
-              />
-            </TabsContent>
-
-            <TabsContent value="tracks" className="space-y-6">
-              <TracksTab
-                selectedSpeaker={selectedSpeaker}
-                tracks={filteredTracks}
-                playingTrack={playingTrack}
-                onBackToSpeakers={handleBackToSpeakers}
-                onTrackPlay={setPlayingTrack}
-              />
-            </TabsContent>
-          </Tabs>
-        </div>
-      </div>
+        <TabsContent value="tracks" className="space-y-6">
+          <TracksTab
+            selectedSpeaker={selectedSpeaker}
+            tracks={filteredTracks}
+            playingTrack={playingTrack}
+            onBackToSpeakers={handleBackToSpeakers}
+            onTrackPlay={setPlayingTrack}
+            trackImage={AUDIO_ART}
+          />
+        </TabsContent>
+      </Tabs>
     </section>
   );
 };

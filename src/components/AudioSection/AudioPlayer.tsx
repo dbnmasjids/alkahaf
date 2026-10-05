@@ -14,9 +14,10 @@ interface AudioPlayerProps {
     border: string;
     badge: string;
   };
+  watermarkImage?: string;
 }
 
-const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlayerProps) => {
+const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors, watermarkImage }: AudioPlayerProps) => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -88,8 +89,18 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
 
   return (
     <div
-      className={`group hover:shadow-hover transition-all duration-300 border-2 ${themeColors.border} ${themeColors.bg} shadow-lg rounded-lg p-4 md:p-6`}
+      className={`group relative overflow-hidden hover:shadow-hover transition-all duration-300 border-2 ${themeColors.border} ${themeColors.bg} shadow-lg rounded-lg p-4 md:p-6`}
     >
+      {watermarkImage && (
+        <img
+          src={watermarkImage}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-right opacity-25 mix-blend-multiply transition-opacity duration-300 [mask-image:linear-gradient(to_left,black_35%,transparent)] group-hover:opacity-35 sm:w-1/2"
+        />
+      )}
+
       {hasAudioSource && (
         <audio
           ref={audioRef}
@@ -99,7 +110,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
         />
       )}
 
-      <div className="space-y-3">
+      <div className="relative space-y-3">
         <div className="flex items-start justify-between gap-3">
           <h4 className="font-medium text-foreground leading-tight flex-1">
             {track.title}

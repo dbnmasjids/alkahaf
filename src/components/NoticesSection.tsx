@@ -44,10 +44,12 @@ const photoTone = {
 
 interface NoticesSectionProps {
   onPhoto?: boolean;
+  /** Rendered inside a page that already provides the backdrop and heading. */
+  embedded?: boolean;
 }
 
-const NoticesSection = ({ onPhoto = false }: NoticesSectionProps) => {
-  const tone = onPhoto ? photoTone : lightTone;
+const NoticesSection = ({ onPhoto = false, embedded = false }: NoticesSectionProps) => {
+  const tone = onPhoto || embedded ? photoTone : lightTone;
   const [currentSlide, setCurrentSlide] = useState(0);
   const [openNotice, setOpenNotice] = useState<Notice | null>(null);
 
@@ -80,10 +82,15 @@ const NoticesSection = ({ onPhoto = false }: NoticesSectionProps) => {
     <section
       id="notices"
       data-nav-theme={onPhoto ? "dark" : undefined}
-      className={`relative overflow-hidden py-24 md:py-32 ${onPhoto ? "bg-[hsl(214_50%_8%/0.35)]" : "bg-background"}`}
+      className={
+        embedded
+          ? "relative"
+          : `relative overflow-hidden py-24 md:py-32 ${onPhoto ? "bg-[hsl(214_50%_8%/0.35)]" : "bg-background"}`
+      }
     >
-      {!onPhoto && <div className="absolute inset-0 bg-geometric" aria-hidden="true" />}
-      <div className="container relative mx-auto px-4 max-w-6xl">
+      {!onPhoto && !embedded && <div className="absolute inset-0 bg-geometric" aria-hidden="true" />}
+      <div className={`relative mx-auto max-w-6xl ${embedded ? "" : "container px-4"}`}>
+        {!embedded && (
         <header className={`text-center mb-14 md:mb-20 ${onPhoto ? "[text-shadow:0_2px_12px_rgba(0,0,0,0.6)]" : ""}`}>
           <p className={`eyebrow mb-5 ${onPhoto ? "text-gold" : "text-gold-deep"}`}>Reminders &amp; Announcements</p>
           <h2 className={`text-4xl md:text-5xl font-medium mb-5 ${onPhoto ? "text-white" : "text-foreground"}`}>
@@ -93,6 +100,7 @@ const NoticesSection = ({ onPhoto = false }: NoticesSectionProps) => {
             Reflections, reminders and news from Al Kahaf Publications.
           </p>
         </header>
+        )}
 
         {!notice ? (
           <div className="text-center py-20" role="status">

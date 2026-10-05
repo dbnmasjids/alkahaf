@@ -14,47 +14,33 @@ const ArticlesPublications = () => {
   };
 
   return (
-    <section 
-      id="articles" 
-      className="py-20 bg-muted/30"
-    >
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-medium text-foreground mb-4">
-            Islamic Insights
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Enlightening minds with timeless wisdom
-          </p>
-        </div>
-        
-        <Tabs defaultValue="articles" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-8">
-            <TabsTrigger value="articles" className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4" />
-              Articles
-            </TabsTrigger>
-            <TabsTrigger value="publications" className="flex items-center gap-2">
-              <Download className="h-4 w-4" />
-              Publications
-            </TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="articles" className="space-y-6">
-            <ArticlesTab articles={articles} onViewPDF={handleViewPDF} />
-          </TabsContent>
-          
-          <TabsContent value="publications" className="space-y-6">
-            <PublicationsTab publications={publications} onViewPDF={handleViewPDF} />
-          </TabsContent>
-        </Tabs>
+    <section id="articles">
+      <Tabs defaultValue="articles" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 mb-8">
+          <TabsTrigger value="articles" className="flex items-center gap-2">
+            <BookOpen className="h-4 w-4" />
+            Articles
+          </TabsTrigger>
+          <TabsTrigger value="publications" className="flex items-center gap-2">
+            <Download className="h-4 w-4" />
+            Publications
+          </TabsTrigger>
+        </TabsList>
 
-        <PDFViewer 
-          pdfPath={selectedPDF}
-          isOpen={!!selectedPDF}
-          onClose={() => setSelectedPDF(null)}
-        />
-      </div>
+        <TabsContent value="articles" className="space-y-6">
+          <ArticlesTab articles={articles} onViewPDF={handleViewPDF} />
+        </TabsContent>
+
+        <TabsContent value="publications" className="space-y-6">
+          <PublicationsTab publications={publications} onViewPDF={handleViewPDF} />
+        </TabsContent>
+      </Tabs>
+
+      <PDFViewer
+        pdfPath={selectedPDF}
+        isOpen={!!selectedPDF}
+        onClose={() => setSelectedPDF(null)}
+      />
     </section>
   );
 };

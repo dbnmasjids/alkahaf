@@ -8,6 +8,7 @@ interface TracksTabProps {
   playingTrack: number | null;
   onBackToSpeakers: () => void;
   onTrackPlay: (trackId: number | null) => void;
+  trackImage?: string;
 }
 
 const getSpeakerThemeColors = (speakerColor?: string) => {
@@ -28,6 +29,7 @@ const TracksTab = ({
   playingTrack,
   onBackToSpeakers,
   onTrackPlay,
+  trackImage,
 }: TracksTabProps) => {
   const themeColors = getSpeakerThemeColors(selectedSpeaker?.color);
 
@@ -58,6 +60,7 @@ const TracksTab = ({
             isPlaying={playingTrack === track.id}
             onTogglePlay={() => onTrackPlay(playingTrack === track.id ? null : track.id)}
             themeColors={themeColors}
+            watermarkImage={trackImage}
           />
         ))}
       </div>
