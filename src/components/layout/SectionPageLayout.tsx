@@ -1,17 +1,11 @@
-import { ArrowLeft, Bell, BookOpen, Headphones, Heart, type LucideIcon } from "lucide-react";
+import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { MouseEvent, ReactNode } from "react";
 import PageBackdrop from "./PageBackdrop";
+import { sections } from "@/data/sections";
 import { goldGlowButton } from "@/lib/styles";
 import { getOrigin } from "@/lib/navMemory";
 import { cn } from "@/lib/utils";
-
-const sections = [
-  { name: "Library", to: "/islamic-insights", icon: BookOpen },
-  { name: "Audio", to: "/audio-library", icon: Headphones },
-  { name: "Welfare", to: "/welfare-projects", icon: Heart },
-  { name: "Notices", to: "/notices", icon: Bell },
-] as const;
 
 interface SectionPageLayoutProps {
   icon: LucideIcon;

@@ -1,0 +1,2 @@
+# Netlify / Cloudflare Pages: unknown paths load the app, which shows its own 404 page.
+/*    /index.html   200
