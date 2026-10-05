@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from "./motion";
+
 const SEEN_KEY = "alkahaf-intro-seen";
 
 const landedOnHome = window.location.pathname === "/";
@@ -9,7 +11,7 @@ export const shouldPlayIntro = () => {
     return false;
   }
   try {
-    return !sessionStorage.getItem(SEEN_KEY) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return !sessionStorage.getItem(SEEN_KEY) && !prefersReducedMotion();
   } catch {
     return false;
   }

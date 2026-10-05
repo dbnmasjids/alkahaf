@@ -52,7 +52,7 @@ export interface Notice {
   is_active: boolean;
 }
 
-export interface WelfareProject {
+interface WelfareProject {
   id: number;
   title: string;
   description: string;
@@ -325,7 +325,7 @@ export const notices: Notice[] = [
     id: 1,
     title: "The Status of Luqmaan (‘Alayhis Salaam)",
     description: "Asked how he attained such lofty piety, knowledge and wisdom, Hadhrat Luqmaan (‘alayhis salaam) answered with nine simple principles.",
-    poster_url: "/library/posters/status-of-luqmaan.jpg",
+    poster_url: "/library/posters/status-of-luqmaan.webp",
     source: "Adapted from Subulus Salaam by Mujlisul Ulama",
     notice_type: "reminder",
     priority: 10,
@@ -335,7 +335,7 @@ export const notices: Notice[] = [
     id: 2,
     title: "The Blessings of Sadaqah",
     description: "In the time of Nabi Saalih (‘alaihis salaam), a single loaf of bread given in charity saved a man from harm. A reminder to give something every day.",
-    poster_url: "/library/posters/blessings-of-sadaqah.jpg",
+    poster_url: "/library/posters/blessings-of-sadaqah.webp",
     source: "Adapted from Path to Paradise, Vol. 2",
     notice_type: "reminder",
     priority: 9,
@@ -345,7 +345,7 @@ export const notices: Notice[] = [
     id: 3,
     title: "Your Mother's Right",
     description: "Never can you fulfil it. Even a lifetime of service cannot repay a single night a mother spent caring for her child.",
-    poster_url: "/library/posters/your-mothers-right.jpg",
+    poster_url: "/library/posters/your-mothers-right.webp",
     source: "Adapted from Subulus Salaam by Mujlisul Ulama",
     notice_type: "reminder",
     priority: 8,
@@ -355,7 +355,7 @@ export const notices: Notice[] = [
     id: 4,
     title: "The Sadaqah of Pious Children",
     description: "For their deceased parents. The duas and charity of children reach their parents in the grave as gifts of noor.",
-    poster_url: "/library/posters/sadaqah-of-pious-children.jpg",
+    poster_url: "/library/posters/sadaqah-of-pious-children.webp",
     source: "Adapted from Subulus Salaam by Mujlisul Ulama",
     notice_type: "reminder",
     priority: 7,
@@ -409,7 +409,7 @@ export const siteStats = {
 };
 
 // Not tracked in code; update from site analytics.
-export const totalVisits = 25000;
+const totalVisits = 25000;
 
 export const impactStats = [
   { key: "articles", label: "Articles", value: articles.length, suffix: "" },

@@ -4,7 +4,7 @@ import PageBackdrop from "@/components/layout/PageBackdrop";
 import { goldGlowButton } from "@/lib/styles";
 
 const NotFound = () => (
-  <main className="relative isolate flex min-h-screen items-center justify-center px-4">
+  <main className="relative isolate flex min-h-screen items-center supports-[min-height:100svh]:min-h-svh justify-center px-4">
     <PageBackdrop tinted />
     <article className="max-w-md rounded-2xl border border-white/15 bg-white/[0.06] p-8 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_16px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl md:p-10">
       <p className="font-display text-6xl font-medium text-gold">404</p>

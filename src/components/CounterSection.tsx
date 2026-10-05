@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { impactStats } from "@/data/siteContent";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const tones: Record<(typeof impactStats)[number]["key"], string> = {
   articles: "bg-gradient-to-b from-[hsl(212_55%_30%/0.9)] to-[hsl(212_55%_20%/0.8)]",
@@ -11,7 +12,8 @@ const tones: Record<(typeof impactStats)[number]["key"], string> = {
 const compactFormat = new Intl.NumberFormat("en", { notation: "compact" });
 
 const CounterSection = () => {
-  const [counts, setCounts] = useState<number[]>(() => impactStats.map(() => 0));
+  const [reduceMotion] = useState(prefersReducedMotion);
+  const [counts, setCounts] = useState<number[]>(() => impactStats.map((stat) => (reduceMotion ? stat.value : 0)));
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const animateCounters = useCallback(() => {
@@ -37,7 +39,7 @@ const CounterSection = () => {
 
   useEffect(() => {
     const node = sectionRef.current;
-    if (!node) {
+    if (!node || reduceMotion) {
       return;
     }
 
@@ -58,7 +60,7 @@ const CounterSection = () => {
       observer.disconnect();
       stopAnimation?.();
     };
-  }, [animateCounters]);
+  }, [animateCounters, reduceMotion]);
 
   return (
     <section 
@@ -88,7 +90,7 @@ const CounterSection = () => {
             <article
               key={stat.key}
               role="listitem"
-              className={`flex flex-col items-center justify-center rounded-lg sm:rounded-xl border border-white/15 ${tones[stat.key]} px-1.5 py-5 sm:px-4 sm:py-8 md:py-10 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_16px_32px_-16px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150`}
+              className={`flex flex-col items-center justify-center rounded-lg sm:rounded-xl border border-white/15 ${tones[stat.key]} px-1.5 py-5 sm:px-4 sm:py-8 md:py-10 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_16px_32px_-16px_rgba(0,0,0,0.6)] backdrop-blur-md md:backdrop-blur-xl md:backdrop-saturate-150`}
             >
               <div className="font-sans text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white tabular-nums leading-none mb-2 sm:mb-4">
                 {compactFormat.format(counts[index])}{stat.suffix}

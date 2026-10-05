@@ -67,6 +67,11 @@ All colors MUST be HSL.
     font-optical-sizing: auto;
     letter-spacing: -0.015em;
   }
+
+  /* Focused programmatically by the skip link; the jump itself is the cue. */
+  main:focus {
+    outline: none;
+  }
 }
 
 @layer utilities {

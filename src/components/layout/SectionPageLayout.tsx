@@ -43,7 +43,7 @@ const SectionPageLayout = ({ icon: Icon, title, subtitle, iconClassName, framed 
     <div className="relative isolate min-h-screen">
       <PageBackdrop tinted />
 
-      <div className="container mx-auto px-4 pt-6 pb-28 md:pt-10">
+      <main className="container mx-auto px-4 pt-6 pb-28 md:pt-10">
         <header className="mb-6 flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/[0.06] p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_16px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl md:mb-8 md:p-6 lg:flex-row lg:items-center">
           <div className="flex items-center gap-4">
             <div className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl shadow-md md:h-12 md:w-12 ${iconClassName}`}>
@@ -83,13 +83,13 @@ const SectionPageLayout = ({ icon: Icon, title, subtitle, iconClassName, framed 
         </header>
 
         {framed ? (
-          <div className="rounded-2xl border border-white/40 bg-white/45 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6),0_16px_40px_-16px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-brightness-125 backdrop-saturate-150 sm:p-6 md:rounded-3xl md:p-10">
+          <div className="rounded-2xl border border-white/40 bg-white/45 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6),0_16px_40px_-16px_rgba(0,0,0,0.5)] backdrop-blur-md backdrop-brightness-125 sm:p-6 md:rounded-3xl md:p-10 md:backdrop-blur-xl md:backdrop-saturate-150">
             {children}
           </div>
         ) : (
           children
         )}
-      </div>
+      </main>
 
       <Link
         to="/"

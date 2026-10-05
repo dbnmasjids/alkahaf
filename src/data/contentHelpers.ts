@@ -1,6 +1,6 @@
 export const getFileNameFromPath = (path: string) => path.split("/").pop() || "document";
 
-export const toEncodedAssetUrl = (path: string) => encodeURI(path);
+const toEncodedAssetUrl = (path: string) => encodeURI(path);
 
 export const openFileInNewTab = (path: string) => {
   window.open(toEncodedAssetUrl(path), "_blank", "noopener,noreferrer");

@@ -21,7 +21,7 @@ const HeroSection = ({ revealed = true }: HeroSectionProps) => {
     <section
       id="home"
       data-nav-theme="dark"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 sm:px-6"
+      className="relative flex min-h-screen items-center supports-[min-height:100svh]:min-h-svh justify-center overflow-hidden px-4 sm:px-6"
       style={{
         backgroundImage: "linear-gradient(180deg, hsl(214 50% 10% / 0.55) 0%, hsl(214 50% 10% / 0.65) 55%, hsl(214 50% 8% / 0.8) 100%)",
       }}

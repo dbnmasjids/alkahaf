@@ -5,6 +5,7 @@ import LoadingSpinner from "./components/LoadingSpinner";
 import PwaInstallFab from "./components/PwaInstallFab";
 import PwaUpdateToast from "./components/PwaUpdateToast";
 import ScrollManager from "./components/ScrollManager";
+import SkipLink from "./components/SkipLink";
 import Index from "./pages/Index";
 
 const pageImports = {
@@ -21,10 +22,12 @@ const WelfareProjects = lazy(pageImports.welfare);
 const Notices = lazy(pageImports.notices);
 const NotFound = lazy(pageImports.notFound);
 
-/** Fetches the other pages once the browser is idle so moving between them is instant. */
+const popupImports = [() => import("./components/NoticePosterDialog"), () => import("./components/PwaInstallCard")];
+
+/** Fetches the other pages and homepage popups once the browser is idle so opening them is instant. */
 const usePrefetchPages = () => {
   useEffect(() => {
-    const prefetch = () => Object.values(pageImports).forEach((load) => void load());
+    const prefetch = () => [...Object.values(pageImports), ...popupImports].forEach((load) => void load());
     if (typeof window.requestIdleCallback === "function") {
       const id = window.requestIdleCallback(prefetch, { timeout: 4000 });
       return () => window.cancelIdleCallback(id);
@@ -40,6 +43,7 @@ const App = () => {
   return (
     <ErrorBoundary>
       <BrowserRouter>
+        <SkipLink />
         <ScrollManager />
         <Suspense fallback={<LoadingSpinner />}>
           <Routes>

@@ -71,7 +71,7 @@ const Index = () => {
       <Navigation revealed={animateEntrance} />
       <main>
         <HeroSection revealed={animateEntrance} />
-        <section data-nav-theme="dark" className="relative overflow-hidden py-24 md:py-32 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-2xl backdrop-saturate-150">
+        <section data-nav-theme="dark" className="relative overflow-hidden py-24 md:py-32 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-md md:backdrop-blur-2xl md:backdrop-saturate-150">
           <div className="container relative mx-auto px-4">
             <header className="text-center mb-16 md:mb-20 [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
               <p className="eyebrow mb-5 text-gold">The Library</p>

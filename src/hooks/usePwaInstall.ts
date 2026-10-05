@@ -52,7 +52,7 @@ const writeFlag = (key: string, on: boolean) => {
   }
 };
 
-export type CardChoice = "keep" | "snooze" | "optOut";
+type CardChoice = "keep" | "snooze" | "optOut";
 
 const isStandaloneDisplay = () =>
   window.matchMedia("(display-mode: standalone)").matches ||

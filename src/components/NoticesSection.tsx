@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { notices as noticeData, type Notice } from "@/data/siteContent";
+import { prefersReducedMotion } from "@/lib/motion";
+
+const NoticePosterDialog = lazy(() => import("./NoticePosterDialog"));
+
+const AUTO_ADVANCE_MS = 8000;
 
 const activeNotices = noticeData
   .filter((notice) => notice.is_active)
@@ -28,6 +32,21 @@ interface NoticesSectionProps {
 const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [openNotice, setOpenNotice] = useState<Notice | null>(null);
+  const [posterLoaded, setPosterLoaded] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reduceMotion] = useState(prefersReducedMotion);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const openPoster = (item: Notice) => {
+    setPosterLoaded(true);
+    setOpenNotice(item);
+  };
+
+  const handleBlur = (event: FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+  };
 
   const nextSlide = useCallback(() => {
     if (!activeNotices.length) {
@@ -44,18 +63,29 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
   }, []);
 
   useEffect(() => {
-    if (activeNotices.length < 2 || openNotice) {
+    const node = sectionRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  /** Auto-advance only while the carousel is on screen and nobody is reading or interacting with it. */
+  useEffect(() => {
+    if (activeNotices.length < 2 || openNotice || !inView || hovered || focused || reduceMotion) {
       return;
     }
-
-    const interval = window.setInterval(nextSlide, 8000);
+    const interval = window.setInterval(() => {
+      if (!document.hidden) nextSlide();
+    }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(interval);
-  }, [nextSlide, openNotice]);
+  }, [nextSlide, openNotice, inView, hovered, focused, reduceMotion]);
 
   const notice = activeNotices[currentSlide];
 
   return (
     <section
+      ref={sectionRef}
       id="notices"
       data-nav-theme="dark"
       className={embedded ? "relative" : "relative overflow-hidden bg-[hsl(214_50%_8%/0.35)] py-24 md:py-32"}
@@ -77,14 +107,18 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
           </div>
         ) : (
           <article
-            className="mx-auto max-w-5xl rounded-3xl border border-white/20 bg-[hsl(214_50%_10%/0.4)] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_24px_48px_-20px_rgba(0,0,0,0.6)] backdrop-blur-lg backdrop-saturate-150 sm:p-8 md:p-12"
+            className="mx-auto max-w-5xl rounded-3xl border border-white/20 bg-[hsl(214_50%_10%/0.4)] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_24px_48px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md sm:p-8 md:p-12 md:backdrop-blur-lg md:backdrop-saturate-150"
             aria-live="polite"
             aria-atomic="true"
+            onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+            onPointerLeave={() => setHovered(false)}
+            onFocus={() => setFocused(true)}
+            onBlur={handleBlur}
           >
             <div className="grid items-center gap-10 md:grid-cols-[380px_1fr] md:gap-16">
               <button
                 type="button"
-                onClick={() => setOpenNotice(notice)}
+                onClick={() => openPoster(notice)}
                 className="group relative mx-auto block aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-xl border border-white/80 bg-white/80 p-3 shadow-elegant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 aria-label={`View full poster: ${notice.title}`}
               >
@@ -114,7 +148,7 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
                 <Button
                   variant="link"
                   className="mt-6 h-auto gap-2 p-0 text-gold"
-                  onClick={() => setOpenNotice(notice)}
+                  onClick={() => openPoster(notice)}
                 >
                   Read the full poster
                   <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -163,23 +197,11 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
         )}
       </div>
 
-      <Dialog open={openNotice !== null} onOpenChange={(open) => !open && setOpenNotice(null)}>
-        <DialogContent className="max-w-3xl border-none bg-transparent p-0 shadow-none">
-          {openNotice && (
-            <>
-              <DialogTitle className="sr-only">{openNotice.title}</DialogTitle>
-              <DialogDescription className="sr-only">
-                {openNotice.description ?? `${openNotice.title} poster`}
-              </DialogDescription>
-              <img
-                src={openNotice.poster_url}
-                alt={`${openNotice.title} poster`}
-                className="max-h-[90vh] w-full rounded-lg object-contain"
-              />
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      {posterLoaded && (
+        <Suspense fallback={null}>
+          <NoticePosterDialog notice={openNotice} onClose={() => setOpenNotice(null)} />
+        </Suspense>
+      )}
     </section>
   );
 };

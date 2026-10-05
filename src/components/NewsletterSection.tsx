@@ -31,7 +31,7 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section data-nav-theme="dark" className="py-24 md:py-28 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-2xl backdrop-saturate-150">
+    <section data-nav-theme="dark" className="py-24 md:py-28 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-md md:backdrop-blur-2xl md:backdrop-saturate-150">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-10">
