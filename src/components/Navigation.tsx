@@ -1,8 +1,8 @@
-
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { LOGO_IMAGE } from "@/data/assets";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -108,7 +108,7 @@ const Navigation = () => {
             aria-label="Go to home page"
           >
             <img 
-              src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png" 
+              src={LOGO_IMAGE}
               alt="Al Kahaf Publications logo" 
               className="w-10 h-10"
               width="40"

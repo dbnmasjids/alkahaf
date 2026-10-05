@@ -5,7 +5,10 @@ import { useMemo, useState } from "react";
 import SpeakersTab from "./SpeakersTab";
 import TracksTab from "./TracksTab";
 
-const AUDIO_ART = "/lovable-uploads/808fdc30-37e7-46eb-8dfe-6761b68a681c.png";
+const trackCountsBySpeaker = audioTracks.reduce<Record<number, number>>((counts, track) => {
+  counts[track.speakerId] = (counts[track.speakerId] || 0) + 1;
+  return counts;
+}, {});
 
 const speakersWithAudio = new Set(
   audioTracks.filter((track) => track.audioFileUrl).map((track) => track.speakerId)
@@ -35,15 +38,6 @@ const AudioSection = () => {
     return audioTracks.filter((track) => track.speakerId === selectedSpeaker.id);
   }, [selectedSpeaker]);
 
-  const trackCountsBySpeaker = useMemo(
-    () =>
-      audioTracks.reduce<Record<number, number>>((counts, track) => {
-        counts[track.speakerId] = (counts[track.speakerId] || 0) + 1;
-        return counts;
-      }, {}),
-    []
-  );
-
   return (
     <section id="audio">
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -64,7 +58,6 @@ const AudioSection = () => {
             trackCountsBySpeaker={trackCountsBySpeaker}
             speakersWithAudio={speakersWithAudio}
             onSpeakerClick={handleSpeakerClick}
-            speakerImage={AUDIO_ART}
           />
         </TabsContent>
 
@@ -75,7 +68,6 @@ const AudioSection = () => {
             playingTrack={playingTrack}
             onBackToSpeakers={handleBackToSpeakers}
             onTrackPlay={setPlayingTrack}
-            trackImage={AUDIO_ART}
           />
         </TabsContent>
       </Tabs>

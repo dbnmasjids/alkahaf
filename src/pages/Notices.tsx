@@ -11,7 +11,7 @@ const Notices = () => {
       iconClassName="bg-orange-500"
       framed={false}
     >
-        <NoticesSection embedded />
+      <NoticesSection embedded />
     </SectionPageLayout>
   );
 };

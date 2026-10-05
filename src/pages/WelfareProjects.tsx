@@ -10,7 +10,7 @@ const WelfareProjects = () => {
       subtitle="Supporting meaningful community initiatives"
       iconClassName="bg-welfare-primary"
     >
-        <WelfareSection />
+      <WelfareSection />
     </SectionPageLayout>
   );
 };

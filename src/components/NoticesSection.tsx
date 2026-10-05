@@ -3,7 +3,6 @@ import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { notices as noticeData, type Notice } from "@/data/siteContent";
-import { glassPanel } from "@/lib/glass";
 
 const activeNotices = noticeData
   .filter((notice) => notice.is_active)
@@ -19,37 +18,14 @@ const noticeLabel = (notice: Notice) => {
   return notice.notice_type === "reminder" ? "Reminder" : "Announcement";
 };
 
-const lightTone = {
-  panel: glassPanel,
-  label: "text-gold-deep",
-  title: "text-foreground",
-  body: "text-muted-foreground",
-  link: "text-primary",
-  dotActive: "bg-gold-deep",
-  dotIdle: "bg-foreground/20",
-  control: "border-white/80 bg-white/60 backdrop-blur-md hover:bg-white/90",
-};
-
-const photoTone = {
-  panel:
-    "border border-white/20 bg-[hsl(214_50%_10%/0.4)] backdrop-blur-lg backdrop-saturate-150 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_24px_48px_-20px_rgba(0,0,0,0.6)]",
-  label: "text-gold",
-  title: "text-white",
-  body: "text-white/75",
-  link: "text-gold",
-  dotActive: "bg-gold",
-  dotIdle: "bg-white/30",
-  control: "border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white",
-};
+const controlClass = "rounded-full border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white";
 
 interface NoticesSectionProps {
-  onPhoto?: boolean;
   /** Rendered inside a page that already provides the backdrop and heading. */
   embedded?: boolean;
 }
 
-const NoticesSection = ({ onPhoto = false, embedded = false }: NoticesSectionProps) => {
-  const tone = onPhoto || embedded ? photoTone : lightTone;
+const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [openNotice, setOpenNotice] = useState<Notice | null>(null);
 
@@ -81,34 +57,27 @@ const NoticesSection = ({ onPhoto = false, embedded = false }: NoticesSectionPro
   return (
     <section
       id="notices"
-      data-nav-theme={onPhoto ? "dark" : undefined}
-      className={
-        embedded
-          ? "relative"
-          : `relative overflow-hidden py-24 md:py-32 ${onPhoto ? "bg-[hsl(214_50%_8%/0.35)]" : "bg-background"}`
-      }
+      data-nav-theme="dark"
+      className={embedded ? "relative" : "relative overflow-hidden bg-[hsl(214_50%_8%/0.35)] py-24 md:py-32"}
     >
-      {!onPhoto && !embedded && <div className="absolute inset-0 bg-geometric" aria-hidden="true" />}
       <div className={`relative mx-auto max-w-6xl ${embedded ? "" : "container px-4"}`}>
         {!embedded && (
-        <header className={`text-center mb-14 md:mb-20 ${onPhoto ? "[text-shadow:0_2px_12px_rgba(0,0,0,0.6)]" : ""}`}>
-          <p className={`eyebrow mb-5 ${onPhoto ? "text-gold" : "text-gold-deep"}`}>Reminders &amp; Announcements</p>
-          <h2 className={`text-4xl md:text-5xl font-medium mb-5 ${onPhoto ? "text-white" : "text-foreground"}`}>
-            Notices
-          </h2>
-          <p className={`text-lg max-w-2xl mx-auto ${onPhoto ? "text-white/85" : "text-muted-foreground"}`}>
-            Reflections, reminders and news from Al Kahaf Publications.
-          </p>
-        </header>
+          <header className="mb-14 text-center [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] md:mb-20">
+            <p className="eyebrow mb-5 text-gold">Reminders &amp; Announcements</p>
+            <h2 className="mb-5 text-4xl font-medium text-white md:text-5xl">Notices</h2>
+            <p className="mx-auto max-w-2xl text-lg text-white/85">
+              Reflections, reminders and news from Al Kahaf Publications.
+            </p>
+          </header>
         )}
 
         {!notice ? (
-          <div className="text-center py-20" role="status">
-            <p className="text-muted-foreground">No notices at this time.</p>
+          <div className="py-20 text-center" role="status">
+            <p className="text-white/70">No notices at this time.</p>
           </div>
         ) : (
           <article
-            className={`mx-auto max-w-5xl rounded-3xl p-6 sm:p-8 md:p-12 ${tone.panel}`}
+            className="mx-auto max-w-5xl rounded-3xl border border-white/20 bg-[hsl(214_50%_10%/0.4)] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_24px_48px_-20px_rgba(0,0,0,0.6)] backdrop-blur-lg backdrop-saturate-150 sm:p-8 md:p-12"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -133,24 +102,18 @@ const NoticesSection = ({ onPhoto = false, embedded = false }: NoticesSectionPro
               </button>
 
               <div className="text-center md:text-left">
-                <p className={`eyebrow mb-4 ${tone.label}`}>{noticeLabel(notice)}</p>
-                <h3 className={`text-3xl md:text-4xl font-medium leading-tight ${tone.title}`}>
-                  {notice.title}
-                </h3>
+                <p className="eyebrow mb-4 text-gold">{noticeLabel(notice)}</p>
+                <h3 className="text-3xl font-medium leading-tight text-white md:text-4xl">{notice.title}</h3>
                 {notice.description && (
-                  <p className={`mt-5 text-lg leading-relaxed ${tone.body}`}>
-                    {notice.description}
-                  </p>
+                  <p className="mt-5 text-lg leading-relaxed text-white/75">{notice.description}</p>
                 )}
                 {notice.source && (
-                  <p className={`mt-4 font-display text-sm italic ${tone.body}`}>
-                    {notice.source}
-                  </p>
+                  <p className="mt-4 font-display text-sm italic text-white/75">{notice.source}</p>
                 )}
 
                 <Button
                   variant="link"
-                  className={`mt-6 h-auto gap-2 p-0 ${tone.link}`}
+                  className="mt-6 h-auto gap-2 p-0 text-gold"
                   onClick={() => setOpenNotice(notice)}
                 >
                   Read the full poster
@@ -162,7 +125,7 @@ const NoticesSection = ({ onPhoto = false, embedded = false }: NoticesSectionPro
                     <Button
                       variant="outline"
                       size="icon"
-                      className={`rounded-full ${tone.control}`}
+                      className={controlClass}
                       onClick={prevSlide}
                       aria-label="Previous notice"
                     >
@@ -174,7 +137,7 @@ const NoticesSection = ({ onPhoto = false, embedded = false }: NoticesSectionPro
                         <button
                           key={item.id}
                           className={`h-1.5 rounded-full transition-all duration-300 ${
-                            index === currentSlide ? `w-6 ${tone.dotActive}` : `w-1.5 ${tone.dotIdle}`
+                            index === currentSlide ? "w-6 bg-gold" : "w-1.5 bg-white/30"
                           }`}
                           onClick={() => setCurrentSlide(index)}
                           aria-label={`Go to notice ${index + 1}: ${item.title}`}
@@ -186,7 +149,7 @@ const NoticesSection = ({ onPhoto = false, embedded = false }: NoticesSectionPro
                     <Button
                       variant="outline"
                       size="icon"
-                      className={`rounded-full ${tone.control}`}
+                      className={controlClass}
                       onClick={nextSlide}
                       aria-label="Next notice"
                     >

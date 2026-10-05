@@ -10,7 +10,7 @@ const AudioLibrary = () => {
       subtitle="Trusted Islamic audio advice, wherever you are"
       iconClassName="bg-audio-primary"
     >
-        <AudioSection />
+      <AudioSection />
     </SectionPageLayout>
   );
 };

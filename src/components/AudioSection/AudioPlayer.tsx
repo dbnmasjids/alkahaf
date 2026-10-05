@@ -3,7 +3,14 @@ import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import AudioWave from "./AudioWave";
+import CardWatermark from "./CardWatermark";
 import type { AudioTrack } from "@/data/siteContent";
+
+const formatTime = (time: number) => {
+  const minutes = Math.floor(time / 60);
+  const seconds = Math.floor(time % 60);
+  return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+};
 
 interface AudioPlayerProps {
   track: AudioTrack;
@@ -14,10 +21,9 @@ interface AudioPlayerProps {
     border: string;
     badge: string;
   };
-  watermarkImage?: string;
 }
 
-const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors, watermarkImage }: AudioPlayerProps) => {
+const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlayerProps) => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -81,25 +87,11 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors, watermarkIma
     }
   };
 
-  const formatTime = (time: number) => {
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
-    return `${minutes}:${seconds.toString().padStart(2, "0")}`;
-  };
-
   return (
     <div
       className={`group relative overflow-hidden hover:shadow-hover transition-all duration-300 border-2 ${themeColors.border} ${themeColors.bg} shadow-lg rounded-lg p-4 md:p-6`}
     >
-      {watermarkImage && (
-        <img
-          src={watermarkImage}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-right opacity-25 mix-blend-multiply transition-opacity duration-300 [mask-image:linear-gradient(to_left,black_35%,transparent)] group-hover:opacity-35 sm:w-1/2"
-        />
-      )}
+      <CardWatermark className="w-3/4 opacity-25 mix-blend-multiply [mask-image:linear-gradient(to_left,black_35%,transparent)] group-hover:opacity-35 sm:w-1/2" />
 
       {hasAudioSource && (
         <audio

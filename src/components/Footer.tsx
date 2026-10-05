@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import FooterModals, { type FooterModalType } from "./FooterModals";
+import { LOGO_IMAGE } from "@/data/assets";
 
 const bottomLinks: { type: FooterModalType; label: string }[] = [
   { type: "about", label: "About" },
@@ -46,7 +47,7 @@ const Footer = () => {
           <div className="flex flex-col items-center text-center md:col-span-5 md:items-start md:text-left">
             <Link to="/" className="mb-5 flex items-center gap-3">
               <img
-                src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png"
+                src={LOGO_IMAGE}
                 alt="Al Kahaf Publications logo"
                 className="h-12 w-auto"
                 width="48"
@@ -151,7 +152,7 @@ const Footer = () => {
             </div>
             <div className="flex items-center gap-3">
               <img
-                src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png"
+                src={LOGO_IMAGE}
                 alt=""
                 className="h-9 w-auto sm:h-7"
                 width="36"

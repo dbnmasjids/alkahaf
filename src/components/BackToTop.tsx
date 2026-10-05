@@ -1,7 +1,7 @@
-
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowUp } from "lucide-react";
+import { goldGlowButton } from "@/lib/styles";
 
 const BOTTOM_THRESHOLD = 80;
 
@@ -27,26 +27,23 @@ const BackToTop = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  if (!isVisible) {
+    return null;
+  }
+
   return (
-    <>
-      {isVisible && (
-        <Button
-          onClick={scrollToTop}
-          onAnimationEnd={() => setIsNudging(false)}
-          className={`fixed bottom-8 right-8 z-50 rounded-full border border-white/30 bg-gold p-3 text-[hsl(215_32%_14%)] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_10px_24px_-8px_rgba(0,0,0,0.5),0_0_20px_2px_hsl(38_70%_55%/0.45)] transition-[background-color,box-shadow] duration-300 hover:bg-[hsl(38_62%_60%)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_10px_24px_-8px_rgba(0,0,0,0.5),0_0_28px_6px_hsl(38_70%_55%/0.6)] ${isNudging ? "motion-safe:animate-nudge" : ""}`}
-          size="icon"
-        >
-          <ArrowUp className="h-5 w-5" />
-          <span className="sr-only">Back to top</span>
-        </Button>
-      )}
-    </>
+    <Button
+      onClick={scrollToTop}
+      onAnimationEnd={() => setIsNudging(false)}
+      className={`fixed bottom-8 right-8 z-50 p-3 ${goldGlowButton} ${isNudging ? "motion-safe:animate-nudge" : ""}`}
+      size="icon"
+    >
+      <ArrowUp className="h-5 w-5" />
+      <span className="sr-only">Back to top</span>
+    </Button>
   );
 };
 

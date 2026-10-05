@@ -10,7 +10,7 @@ const IslamicInsights = () => {
       subtitle="Enlightening minds with timeless wisdom"
       iconClassName="bg-insights-primary"
     >
-        <ArticlesPublications />
+      <ArticlesPublications />
     </SectionPageLayout>
   );
 };

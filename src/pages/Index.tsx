@@ -1,4 +1,3 @@
-
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import NoticesSection from "@/components/NoticesSection";
@@ -9,18 +8,13 @@ import BackToTop from "@/components/BackToTop";
 import IslamicInsightsSummaryCard from "@/components/SummaryCards/IslamicInsightsSummaryCard";
 import AudioLibrarySummaryCard from "@/components/SummaryCards/AudioLibrarySummaryCard";
 import WelfareProjectsSummaryCard from "@/components/SummaryCards/WelfareProjectsSummaryCard";
+import PageBackdrop from "@/components/layout/PageBackdrop";
 import { siteStats } from "@/data/siteContent";
-
-const BACKDROP_IMAGE = "/lovable-uploads/15231b90-b8ec-43d0-8ad5-a2b1481a4110.png";
 
 const Index = () => {
   return (
     <div className="relative isolate min-h-screen">
-      <div
-        className="fixed inset-0 -z-10 bg-cover bg-center"
-        style={{ backgroundImage: `url('${BACKDROP_IMAGE}')` }}
-        aria-hidden="true"
-      />
+      <PageBackdrop />
       <Navigation />
       <main>
         <HeroSection />
@@ -52,7 +46,7 @@ const Index = () => {
             </div>
           </div>
         </section>
-        <NoticesSection onPhoto />
+        <NoticesSection />
         <NewsletterSection />
         <CounterSection />
       </main>

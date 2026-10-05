@@ -1,4 +1,3 @@
-
 interface AudioWaveProps {
   isPlaying: boolean;
 }

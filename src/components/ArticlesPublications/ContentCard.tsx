@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cardAccentLine, premiumCard } from "@/lib/styles";
 
 interface ContentCardProps {
   index: number;
@@ -10,11 +11,8 @@ interface ContentCardProps {
 }
 
 const ContentCard = ({ index, category, title, description, meta, actions }: ContentCardProps) => (
-  <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.35)] transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-20px_rgba(15,23,42,0.45)] md:p-7">
-    <span
-      aria-hidden="true"
-      className="absolute left-0 top-0 h-[3px] w-16 bg-gradient-to-r from-gold-deep to-gold transition-all duration-500 group-hover:w-full"
-    />
+  <article className={`${premiumCard} p-6 md:p-7`}>
+    <span aria-hidden="true" className={cardAccentLine} />
 
     <div className="flex items-start justify-between gap-4">
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-deep">{category}</p>
