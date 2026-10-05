@@ -244,9 +244,21 @@ export const speakers: Speaker[] = [
   { id: 6, name: "Qari Ismail Desai", specialty: "Quran Recitation", initials: "QID", color: "slate" },
   { id: 7, name: "Mufti Yaqub Vally", specialty: "Islamic Finance", initials: "MYV", color: "stone" },
   { id: 8, name: "Mufti Ebrahim Salejee", specialty: "Hadith & Sunnah", initials: "MES", color: "neutral" },
+  { id: 9, name: "Moulana Ridwaan Kajee", specialty: "Family & Tarbiyah", initials: "MRK", color: "gray" },
 ];
 
 export const audioTracks: AudioTrack[] = [
+  {
+    id: 7,
+    title: "The Muslimah & Family Nurturing",
+    speaker: "Moulana Ridwaan Kajee",
+    speakerId: 9,
+    duration: "49:50",
+    topic: "Family",
+    description:
+      "The role of the Muslimah in nurturing the family and raising the next generation upon Deen.",
+    audioFileUrl: "/library/audios/the-muslimah-and-family-nurturing-ridwaan-kajee.mp3",
+  },
   {
     id: 1,
     title: "The Importance of Sunnah in Daily Life",
