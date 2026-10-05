@@ -24,4 +24,5 @@ npm run lint
 | `src/data/contact.ts` | Email, phone, location and Instagram link |
 | `public/library/` | PDFs, audio and notice posters served by the site |
 | `public/site.webmanifest`, `public/icons/` | App install name, colours and icons |
+| `public/fonts/` | Self-hosted Fraunces and Inter (declared in `src/index.css`, renamed with fixed file names so they can be preloaded) |
 | `src/pwaRegister.ts`, `vite.config.ts` | Service worker registration and offline caching rules |

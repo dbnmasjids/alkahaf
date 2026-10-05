@@ -8,7 +8,7 @@ interface PageBackdropProps {
 const PageBackdrop = ({ tinted = false, cinematic = false }: PageBackdropProps) => (
   <>
     <div
-      className={`fixed inset-0 -z-10 bg-[hsl(214_50%_10%)] bg-[url('/images/backdrop-mobile.webp')] bg-cover bg-center md:bg-[url('/images/backdrop.webp')] ${
+      className={`fixed inset-0 -z-10 bg-[hsl(214_50%_10%)] bg-cave bg-cover bg-center ${
         cinematic ? "motion-safe:animate-ken-burns" : ""
       }`}
       aria-hidden="true"

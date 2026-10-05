@@ -32,11 +32,12 @@ export default defineConfig(({ mode }) => ({
           "**/*.{js,css,ico,woff2}",
           "site.webmanifest",
           "images/*.{webp,png}",
+          "images/backdrop*.avif",
           "icons/icon-192.png",
           "icons/apple-touch-icon.png",
         ],
-        /** Stale HTML traps installed apps on old builds. */
-        globIgnores: ["**/*.html"],
+        /** Stale HTML traps installed apps on old builds; backdrop WebPs are only a fallback for browsers without AVIF; no italic text uses Latin Extended yet. */
+        globIgnores: ["**/*.html", "images/backdrop*.webp", "fonts/*-ext-italic.woff2"],
         runtimeCaching: [
           {
             /** PDFs open via window.open, so file navigations must not land in the HTML cache. */
@@ -53,7 +54,10 @@ export default defineConfig(({ mode }) => ({
             },
           },
           {
-            urlPattern: ({ url }) => url.pathname.startsWith("/library/posters/"),
+            urlPattern: ({ url }) =>
+              url.pathname.startsWith("/library/posters/") ||
+              url.pathname.startsWith("/images/backdrop") ||
+              url.pathname.startsWith("/fonts/"),
             handler: "StaleWhileRevalidate",
             options: {
               cacheName: "images",
@@ -68,23 +72,6 @@ export default defineConfig(({ mode }) => ({
               cacheName: "library-pdfs",
               expiration: { maxEntries: 12, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [200] },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: "StaleWhileRevalidate",
-            options: {
-              cacheName: "google-fonts-css",
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: "CacheFirst",
-            options: {
-              cacheName: "google-fonts",
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
             },
           },
         ],
