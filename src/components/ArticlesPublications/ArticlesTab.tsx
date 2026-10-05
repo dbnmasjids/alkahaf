@@ -1,9 +1,7 @@
-
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Eye, Clock, User } from "lucide-react";
-import { categoryBadgeClass } from "@/data/contentHelpers";
+import { ArrowRight, BookOpen, Clock, User } from "lucide-react";
 import type { Article } from "@/data/siteContent";
+import ContentCard from "./ContentCard";
 
 interface ArticlesTabProps {
   articles: Article[];
@@ -13,43 +11,36 @@ interface ArticlesTabProps {
 const ArticlesTab = ({ articles, onViewPDF }: ArticlesTabProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {articles.map((article) => (
-        <Card key={article.id} className="group hover:shadow-hover transition-all duration-300 cursor-pointer">
-          <CardContent className="p-6">
-            <div className="mb-4">
-              <span className={`inline-block px-3 py-1 text-xs font-medium rounded-full mb-2 ${categoryBadgeClass}`}>
-                {article.category}
+      {articles.map((article, index) => (
+        <ContentCard
+          key={article.id}
+          index={index}
+          category={article.category}
+          title={article.title}
+          description={article.excerpt}
+          meta={
+            <>
+              <span className="flex items-center gap-1.5">
+                <User className="h-3.5 w-3.5" />
+                {article.author}
               </span>
-              <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                {article.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {article.excerpt}
-              </p>
-            </div>
-            
-            <div className="flex items-center justify-between text-xs text-muted-foreground mb-4">
-              <div className="flex items-center gap-1">
-                <User className="h-3 w-3" />
-                <span>{article.author}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <Clock className="h-3 w-3" />
-                <span>{article.readTime}</span>
-              </div>
-            </div>
-            
-            <Button 
-              variant="outline" 
-              size="sm" 
-              className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+              <span className="flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5" />
+                {article.readTime}
+              </span>
+            </>
+          }
+          actions={
+            <Button
+              className="w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90"
               onClick={() => onViewPDF(article.pdfFile)}
             >
-              <Eye className="h-3 w-3 mr-2" />
+              <BookOpen className="mr-2 h-4 w-4 text-gold" />
               Read Article
+              <ArrowRight className="ml-auto h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Button>
-          </CardContent>
-        </Card>
+          }
+        />
       ))}
     </div>
   );

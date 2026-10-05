@@ -1,9 +1,8 @@
-
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Eye, Download, User } from "lucide-react";
-import { categoryBadgeClass, downloadFile } from "@/data/contentHelpers";
+import { Eye, Download, User, FileText } from "lucide-react";
+import { downloadFile } from "@/data/contentHelpers";
 import type { Publication } from "@/data/siteContent";
+import ContentCard from "./ContentCard";
 
 interface PublicationsTabProps {
   publications: Publication[];
@@ -13,51 +12,45 @@ interface PublicationsTabProps {
 const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {publications.map((publication) => (
-        <Card key={publication.id} className="group hover:shadow-hover transition-all duration-300 cursor-pointer">
-          <CardContent className="p-6">
-            <div className="mb-4">
-              <span className={`inline-block px-3 py-1 text-xs font-medium rounded-full mb-2 ${categoryBadgeClass}`}>
-                {publication.category}
+      {publications.map((publication, index) => (
+        <ContentCard
+          key={publication.id}
+          index={index}
+          category={publication.category}
+          title={publication.title}
+          description={publication.description}
+          meta={
+            <>
+              <span className="flex items-center gap-1.5">
+                <User className="h-3.5 w-3.5" />
+                {publication.author}
               </span>
-              <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                {publication.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                {publication.description}
-              </p>
-              <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2">
-                <User className="h-3 w-3" />
-                <span>{publication.author}</span>
-              </div>
-            </div>
-            
-            <div className="flex justify-between text-xs text-muted-foreground mb-4">
-              <span>{publication.pages} pages</span>
-              <span>{publication.format} / {publication.size}</span>
-            </div>
-            
+              <span className="flex items-center gap-1.5">
+                <FileText className="h-3.5 w-3.5" />
+                {publication.pages} pages · {publication.size}
+              </span>
+            </>
+          }
+          actions={
             <div className="flex gap-2">
-              <Button 
-                variant="outline" 
-                size="sm" 
-                className="flex-1"
+              <Button
+                variant="outline"
+                className="flex-1 rounded-xl border-foreground/15 bg-white/70 hover:border-gold/50 hover:bg-white"
                 onClick={() => onViewPDF(publication.pdfFile)}
               >
-                <Eye className="h-3 w-3 mr-2" />
+                <Eye className="mr-2 h-4 w-4" />
                 Preview
               </Button>
-              <Button 
-                size="sm" 
-                className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              <Button
+                className="flex-1 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90"
                 onClick={() => downloadFile(publication.pdfFile)}
               >
-                <Download className="h-3 w-3 mr-2" />
+                <Download className="mr-2 h-4 w-4 text-gold" />
                 Download
               </Button>
             </div>
-          </CardContent>
-        </Card>
+          }
+        />
       ))}
     </div>
   );

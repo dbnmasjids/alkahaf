@@ -1,5 +1,5 @@
-import { Card, CardContent } from "@/components/ui/card";
-import type { Speaker, SpeakerColor } from "@/data/siteContent";
+import { ArrowRight } from "lucide-react";
+import type { Speaker } from "@/data/siteContent";
 
 interface SpeakersTabProps {
   speakers: Speaker[];
@@ -8,87 +8,63 @@ interface SpeakersTabProps {
   speakerImage?: string;
 }
 
-const getBorderColor = (color: SpeakerColor): string => {
-  const colorMap: Record<SpeakerColor, string> = {
-    slate: "border-slate-400",
-    stone: "border-stone-400",
-    neutral: "border-neutral-400",
-    gray: "border-gray-400",
-    zinc: "border-zinc-400",
-  };
-
-  return colorMap[color] || "border-slate-400";
-};
-
-const getBackgroundColor = (color: SpeakerColor): string => {
-  const colorMap: Record<SpeakerColor, string> = {
-    slate: "bg-slate-50/80",
-    stone: "bg-stone-50/80",
-    neutral: "bg-neutral-50/80",
-    gray: "bg-gray-50/80",
-    zinc: "bg-zinc-50/80",
-  };
-
-  return colorMap[color] || "bg-slate-50/80";
-};
-
-const getOverlayColor = (color: SpeakerColor): string => {
-  const colorMap: Record<SpeakerColor, string> = {
-    slate: "bg-slate-200/70",
-    stone: "bg-stone-200/70",
-    neutral: "bg-neutral-200/70",
-    gray: "bg-gray-200/70",
-    zinc: "bg-zinc-200/70",
-  };
-
-  return colorMap[color] || "bg-slate-200/70";
-};
-
-const getGradientColor = (color: SpeakerColor): string => {
-  const colorMap: Record<SpeakerColor, string> = {
-    slate: "from-slate-500 to-slate-600",
-    stone: "from-stone-500 to-stone-600",
-    neutral: "from-neutral-500 to-neutral-600",
-    gray: "from-gray-500 to-gray-600",
-    zinc: "from-zinc-500 to-zinc-600",
-  };
-
-  return colorMap[color] || "from-slate-500 to-slate-600";
+const lectureLabel = (count: number) => {
+  if (count === 0) {
+    return "Lectures coming soon";
+  }
+  return `${count} ${count === 1 ? "lecture" : "lectures"}`;
 };
 
 const SpeakersTab = ({ speakers, trackCountsBySpeaker, onSpeakerClick, speakerImage }: SpeakersTabProps) => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-      {speakers.map((speaker) => (
-        <Card
-          key={speaker.id}
-          className={`group hover:shadow-hover transition-all duration-300 cursor-pointer border-2 ${getBorderColor(speaker.color)} ${getBackgroundColor(speaker.color)} hover:border-primary/30 relative overflow-hidden`}
-          onClick={() => onSpeakerClick(speaker)}
-        >
-          {speakerImage && (
-            <div className="absolute inset-0">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-5">
+      {speakers.map((speaker) => {
+        const count = trackCountsBySpeaker[speaker.id] ?? 0;
+        return (
+          <button
+            key={speaker.id}
+            type="button"
+            onClick={() => onSpeakerClick(speaker)}
+            className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/90 p-5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.35)] transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_24px_48px_-20px_rgba(15,23,42,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            {speakerImage && (
               <img
                 src={speakerImage}
-                alt={speaker.name}
-                className="w-full h-full object-cover"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="pointer-events-none absolute inset-y-0 right-0 h-full w-2/3 object-cover object-right opacity-30 transition-opacity duration-500 [mask-image:linear-gradient(to_left,black_30%,transparent)] group-hover:opacity-45"
               />
-              <div className={`absolute inset-0 ${getOverlayColor(speaker.color)}`} />
+            )}
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-0 h-[3px] w-12 bg-gradient-to-r from-gold-deep to-gold transition-all duration-500 group-hover:w-full"
+            />
+
+            <div className="relative flex h-full flex-col">
+              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[hsl(212_55%_30%)] to-[hsl(214_50%_14%)] text-sm font-bold tracking-wide text-gold shadow-md ring-2 ring-gold/40 ring-offset-2 ring-offset-white">
+                {speaker.initials}
+              </span>
+              <h3 className="font-display text-lg font-medium leading-snug text-foreground transition-colors duration-300 group-hover:text-primary">
+                {speaker.name}
+              </h3>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-deep">
+                {speaker.specialty}
+              </p>
+
+              <div className="mt-auto pt-5">
+                <div className="flex items-center justify-between gap-3 border-t border-foreground/10 pt-3 text-xs">
+                  <span className="text-muted-foreground">{lectureLabel(count)}</span>
+                  <span className="flex items-center gap-1 font-medium text-primary">
+                    View lectures
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </div>
             </div>
-          )}
-          <CardContent className="p-4 relative z-10">
-            <div
-              className={`flex items-center justify-center w-12 h-12 bg-gradient-to-br ${getGradientColor(speaker.color)} rounded-lg mb-3 text-white font-bold text-sm shadow-md ring-2 ring-white/20`}
-            >
-              {speaker.initials}
-            </div>
-            <h3 className="font-semibold text-foreground mb-1 text-sm">{speaker.name}</h3>
-            <p className="text-xs text-muted-foreground mb-2">{speaker.specialty}</p>
-            <p className="text-xs text-muted-foreground">
-              {trackCountsBySpeaker[speaker.id] ?? 0} tracks
-            </p>
-          </CardContent>
-        </Card>
-      ))}
+          </button>
+        );
+      })}
     </div>
   );
 };

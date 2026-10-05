@@ -144,33 +144,38 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors, watermarkIma
         <div className="flex items-center gap-3">
           <Button
             size="icon"
-            variant="ghost"
-            className="flex-shrink-0 rounded-full border-2 border-muted-foreground/20 hover:border-muted-foreground/40 w-10 h-10"
+            className="h-11 w-11 flex-shrink-0 rounded-full border border-white/40 bg-gold text-[hsl(215_32%_14%)] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgba(0,0,0,0.4),0_0_14px_1px_hsl(38_70%_55%/0.4)] hover:bg-[hsl(38_62%_60%)] disabled:opacity-100"
             onClick={onTogglePlay}
             disabled={!hasAudioSource}
+            aria-label={isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
           >
             {isPlaying ? (
-              <Pause className="h-4 w-4 text-dark-red" />
+              <Pause className="h-4 w-4 fill-current" />
             ) : (
-              <Play className="h-4 w-4 text-dark-red" />
+              <Play className="ml-0.5 h-4 w-4 fill-current" />
             )}
           </Button>
 
           <div className="flex-1 min-w-0">
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <div
-                className={`w-full bg-muted rounded-full h-2 ${hasAudioSource ? "cursor-pointer" : "cursor-not-allowed opacity-60"}`}
+                className={`relative h-2 w-full rounded-full bg-[hsl(215_32%_14%/0.18)] shadow-inner ${hasAudioSource ? "cursor-pointer" : "cursor-not-allowed"}`}
                 onClick={hasAudioSource ? handleProgressClick : undefined}
               >
                 <div
-                  className="bg-green-900 h-2 rounded-full transition-all duration-300"
+                  className="h-2 rounded-full bg-gradient-to-r from-gold-deep to-gold transition-all duration-300"
                   style={{ width: `${progress}%` }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-gold shadow-md transition-all duration-300"
+                  style={{ left: `${progress}%` }}
                 />
               </div>
 
-              <div className="flex justify-between text-xs text-muted-foreground">
+              <div className="flex justify-between text-xs font-medium text-foreground/70 tabular-nums">
                 <span>{formatTime(currentTime)}</span>
-                <span>{formatTime(duration)}</span>
+                <span>{duration ? formatTime(duration) : track.duration}</span>
               </div>
             </div>
           </div>

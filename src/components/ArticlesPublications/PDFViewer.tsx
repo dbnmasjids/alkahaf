@@ -1,7 +1,7 @@
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Download, X, ExternalLink } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
 import { downloadFile, getFileNameFromPath, openFileInNewTab } from "@/data/contentHelpers";
 import { useEffect, useRef } from "react";
 
@@ -35,19 +35,9 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
         aria-describedby="pdf-viewer-description"
       >
         <DialogHeader>
-          <div className="flex items-center justify-between">
-            <DialogTitle>
-              PDF Actions - {fileName}
-            </DialogTitle>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              onClick={onClose}
-              aria-label="Close dialog"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
+          <DialogTitle className="pr-6">
+            PDF Actions - {fileName}
+          </DialogTitle>
           <p id="pdf-viewer-description" className="sr-only">
             Choose an action for this PDF. Press Escape to close.
           </p>
