@@ -53,6 +53,10 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				gold: {
+					DEFAULT: 'hsl(var(--gold))',
+					deep: 'hsl(var(--gold-deep))',
+				},
 				'islamic-green': 'hsl(var(--islamic-green))',
 				'islamic-green-light': 'hsl(var(--islamic-green-light))',
 				'dark-red': 'hsl(var(--dark-red))',
@@ -97,10 +101,9 @@ export default {
 				'smooth': 'var(--transition-smooth)',
 			},
 			fontFamily: {
+				'sans': ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				'display': ['Fraunces', 'Georgia', 'serif'],
 				'arabic': ['Noto Sans Arabic', 'sans-serif'],
-				'inter': ['Inter', 'sans-serif'],
-				'sf-pro': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Helvetica Neue', 'sans-serif'],
-				'poppins': ['Poppins', 'sans-serif'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -123,11 +126,19 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				nudge: {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'30%': { transform: 'translateY(-8px)' },
+					'50%': { transform: 'translateY(0)' },
+					'65%': { transform: 'translateY(-3px)' },
+					'80%': { transform: 'translateY(0)' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				nudge: 'nudge 1s ease-in-out 3'
 			}
 		}
 	},

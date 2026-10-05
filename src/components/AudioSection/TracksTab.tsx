@@ -35,14 +35,14 @@ const TracksTab = ({
     <>
       {selectedSpeaker && (
         <div className="mb-6 p-4 bg-muted/50 rounded-lg">
-          <h3 className="text-lg font-semibold text-foreground mb-2 font-poppins">
+          <h3 className="text-lg font-semibold text-foreground mb-2">
             Tracks by {selectedSpeaker.name}
           </h3>
-          <p className="text-sm text-muted-foreground font-poppins">{selectedSpeaker.specialty}</p>
+          <p className="text-sm text-muted-foreground">{selectedSpeaker.specialty}</p>
           <Button
             variant="outline"
             size="sm"
-            className="mt-2 font-poppins"
+            className="mt-2"
             onClick={onBackToSpeakers}
           >
             Back to Speakers

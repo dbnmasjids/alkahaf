@@ -81,9 +81,9 @@ const SpeakersTab = ({ speakers, trackCountsBySpeaker, onSpeakerClick, speakerIm
             >
               {speaker.initials}
             </div>
-            <h3 className="font-semibold text-foreground mb-1 text-sm font-poppins">{speaker.name}</h3>
-            <p className="text-xs text-muted-foreground mb-2 font-poppins">{speaker.specialty}</p>
-            <p className="text-xs text-muted-foreground font-poppins">
+            <h3 className="font-semibold text-foreground mb-1 text-sm">{speaker.name}</h3>
+            <p className="text-xs text-muted-foreground mb-2">{speaker.specialty}</p>
+            <p className="text-xs text-muted-foreground">
               {trackCountsBySpeaker[speaker.id] ?? 0} tracks
             </p>
           </CardContent>

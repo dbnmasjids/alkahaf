@@ -1,13 +1,31 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [overHero, setOverHero] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const beneath = document
+        .elementsFromPoint(window.innerWidth / 2, 32)
+        .find((el) => !navRef.current?.contains(el));
+      setOverHero(Boolean(beneath?.closest('[data-nav-theme="dark"]')));
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
 
   // Close mobile menu on Escape key
   useEffect(() => {
@@ -38,8 +56,7 @@ const Navigation = () => {
 
   const handleNavigation = (itemName: string, href: string) => {
     switch (itemName.toLowerCase()) {
-      case 'articles':
-      case 'publications':
+      case 'library':
         navigate('/islamic-insights');
         break;
       case 'audio':
@@ -65,18 +82,21 @@ const Navigation = () => {
   };
 
   const navItems = [
-    { name: "Articles", href: "#articles" },
-    { name: "Publications", href: "#articles" },
+    { name: "Library", href: "#articles" },
     { name: "Audio", href: "#audio" },
-    { name: "Notices", href: "#notices" },
     { name: "Welfare", href: "#welfare" },
-    { name: "About", href: "#stay-connected" },
-    { name: "Contact", href: "#stay-connected" }
+    { name: "Notices", href: "#notices" },
+    { name: "Contact", href: "#contact" }
   ];
 
   return (
     <nav 
-      className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border"
+      ref={navRef}
+      className={`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
+        overHero
+          ? "bg-[hsl(214_50%_10%/0.3)] border-white/10"
+          : "bg-background/70 border-border/60 shadow-[0_8px_30px_-20px_hsl(215_32%_14%/0.35)]"
+      }`}
       aria-label="Main navigation"
     >
       <div className="container mx-auto px-4">
@@ -84,7 +104,7 @@ const Navigation = () => {
           {/* Logo */}
           <button 
             onClick={() => location.pathname !== '/' ? navigate('/') : scrollToSection('#home')}
-            className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
+            className="flex items-center gap-3 hover:opacity-80 transition-opacity"
             aria-label="Go to home page"
           >
             <img 
@@ -94,27 +114,25 @@ const Navigation = () => {
               width="40"
               height="40"
             />
-            <div className="flex flex-col">
-              <span className="font-bold text-lg md:text-xl text-primary leading-tight">AL KAHAF</span>
-              <div className="hidden md:block">
-                <span className="text-xs md:text-sm text-muted-foreground font-medium">PUBLICATIONS</span>
-              </div>
-              <div className="md:hidden">
-                <div className="text-xs text-muted-foreground font-medium">
-                  <div>Wisdom for the Mind,</div>
-                  <div>Light for the Soul</div>
-                </div>
-              </div>
+            <div className="flex flex-col items-start">
+              <span className={`font-display text-xl font-semibold leading-none transition-colors ${overHero ? "text-white" : "text-primary"}`}>
+                Al Kahaf
+              </span>
+              <span className={`mt-1 text-[10px] font-medium uppercase tracking-[0.3em] transition-colors ${overHero ? "text-white/70" : "text-muted-foreground"}`}>
+                Publications
+              </span>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8" role="menubar">
+          <div className="hidden md:flex items-center gap-9" role="menubar">
             {navItems.map((item) => (
               <button
                 key={item.name}
                 onClick={() => handleNavigation(item.name, item.href)}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                className={`text-sm font-medium transition-colors ${
+                  overHero ? "text-white/80 hover:text-white" : "text-foreground/70 hover:text-foreground"
+                }`}
                 aria-label={`Navigate to ${item.name}`}
                 role="menuitem"
               >
@@ -128,6 +146,7 @@ const Navigation = () => {
             <Button
               variant="ghost"
               size="icon"
+              className={overHero ? "text-white hover:bg-white/10 hover:text-white" : undefined}
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isOpen}
@@ -146,7 +165,7 @@ const Navigation = () => {
         {isOpen && (
           <div 
             id="mobile-menu"
-            className="md:hidden py-4 border-t border-border"
+            className={`md:hidden py-4 border-t ${overHero ? "border-white/10" : "border-border/60"}`}
             role="menu"
             aria-label="Mobile navigation menu"
           >
@@ -155,7 +174,9 @@ const Navigation = () => {
                 <button
                   key={item.name}
                   onClick={() => handleNavigation(item.name, item.href)}
-                  className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  className={`text-left text-sm font-medium transition-colors ${
+                    overHero ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground"
+                  }`}
                   aria-label={`Navigate to ${item.name}`}
                   role="menuitem"
                 >

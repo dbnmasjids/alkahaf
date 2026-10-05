@@ -31,7 +31,7 @@ const SectionPageLayout = ({
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-background font-sf-pro">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className={`relative mb-6 md:mb-8 p-4 md:p-6 rounded-xl md:rounded-2xl shadow-lg ${containerClassName}`}>
           <div className={`absolute inset-0 rounded-xl md:rounded-2xl ${overlayClassName}`} />

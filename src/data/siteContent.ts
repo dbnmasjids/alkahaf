@@ -46,7 +46,8 @@ export interface Notice {
   description?: string;
   poster_url: string;
   event_date?: string;
-  notice_type: "upcoming" | "info" | "urgent" | "announcement";
+  source?: string;
+  notice_type: "upcoming" | "info" | "urgent" | "announcement" | "reminder";
   priority: number;
   is_active: boolean;
 }
@@ -311,41 +312,42 @@ export const audioTracks: AudioTrack[] = [
 export const notices: Notice[] = [
   {
     id: 1,
-    title: "Upcoming Community Program",
-    description: "Join us for an evening of Quran recitation, reminders, and community reflection.",
-    poster_url: "/lovable-uploads/514cf2b8-afa8-433c-b94e-af1f31443489.png",
-    event_date: "2026-08-02",
-    notice_type: "upcoming",
+    title: "The Status of Luqmaan (‘Alayhis Salaam)",
+    description: "Asked how he attained such lofty piety, knowledge and wisdom, Hadhrat Luqmaan (‘alayhis salaam) answered with nine simple principles.",
+    poster_url: "/library/posters/status-of-luqmaan.jpg",
+    source: "Adapted from Subulus Salaam by Mujlisul Ulama",
+    notice_type: "reminder",
     priority: 10,
     is_active: true,
   },
   {
     id: 2,
-    title: "Weekly Dars Schedule",
-    description: "Our weekly Islamic lessons continue every Saturday after Asr.",
-    poster_url: "/lovable-uploads/629d3a6a-3a76-41da-99e9-2824f19e0aaa.png",
-    event_date: "2026-07-19",
-    notice_type: "info",
-    priority: 8,
-    is_active: true,
-  },
-  {
-    id: 3,
-    title: "Special Sisters' Program",
-    description: "A focused session on family, spirituality, and self-development.",
-    poster_url: "/lovable-uploads/808fdc30-37e7-46eb-8dfe-6761b68a681c.png",
-    event_date: "2026-07-26",
-    notice_type: "upcoming",
+    title: "The Blessings of Sadaqah",
+    description: "In the time of Nabi Saalih (‘alaihis salaam), a single loaf of bread given in charity saved a man from harm. A reminder to give something every day.",
+    poster_url: "/library/posters/blessings-of-sadaqah.jpg",
+    source: "Adapted from Path to Paradise, Vol. 2",
+    notice_type: "reminder",
     priority: 9,
     is_active: true,
   },
   {
+    id: 3,
+    title: "Your Mother's Right",
+    description: "Never can you fulfil it. Even a lifetime of service cannot repay a single night a mother spent caring for her child.",
+    poster_url: "/library/posters/your-mothers-right.jpg",
+    source: "Adapted from Subulus Salaam by Mujlisul Ulama",
+    notice_type: "reminder",
+    priority: 8,
+    is_active: true,
+  },
+  {
     id: 4,
-    title: "Publication Update",
-    description: "New PDFs have been added to the library and are available for direct download.",
-    poster_url: "/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png",
-    notice_type: "info",
-    priority: 6,
+    title: "The Sadaqah of Pious Children",
+    description: "For their deceased parents. The duas and charity of children reach their parents in the grave as gifts of noor.",
+    poster_url: "/library/posters/sadaqah-of-pious-children.jpg",
+    source: "Adapted from Subulus Salaam by Mujlisul Ulama",
+    notice_type: "reminder",
+    priority: 7,
     is_active: true,
   },
 ];
@@ -397,3 +399,13 @@ export const siteStats = {
   activeProjects: welfareProjects.length,
   totalRaised: welfareProjects.reduce((sum, project) => sum + project.raised, 0),
 };
+
+// Not tracked in code; update from site analytics.
+export const totalVisits = 25000;
+
+export const impactStats = [
+  { key: "articles", label: "Articles", value: articles.length, suffix: "" },
+  { key: "ebooks", label: "E-books", value: publications.length, suffix: "" },
+  { key: "audios", label: "Audio lectures", value: audioTracks.length, suffix: "" },
+  { key: "visits", label: "Visits", value: totalVisits, suffix: "+" },
+] as const;

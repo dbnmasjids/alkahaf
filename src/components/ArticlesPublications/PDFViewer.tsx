@@ -36,7 +36,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
       >
         <DialogHeader>
           <div className="flex items-center justify-between">
-            <DialogTitle className="font-poppins">
+            <DialogTitle>
               PDF Actions - {fileName}
             </DialogTitle>
             <Button 
@@ -57,7 +57,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
           <Button 
             ref={openButtonRef}
             onClick={() => openFileInNewTab(pdfPath)} 
-            className="w-full font-poppins"
+            className="w-full"
             aria-label={`Open ${fileName} in new tab`}
           >
             <ExternalLink className="h-4 w-4 mr-2" aria-hidden="true" />
@@ -67,7 +67,7 @@ const PDFViewer = ({ pdfPath, isOpen, onClose }: PDFViewerProps) => {
           <Button 
             variant="outline" 
             onClick={() => downloadFile(pdfPath)} 
-            className="w-full font-poppins"
+            className="w-full"
             aria-label={`Download ${fileName}`}
           >
             <Download className="h-4 w-4 mr-2" aria-hidden="true" />

@@ -1,179 +1,214 @@
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { notices as noticeData } from "@/data/siteContent";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { notices as noticeData, type Notice } from "@/data/siteContent";
+import { glassPanel } from "@/lib/glass";
 
-const upcomingNotices = noticeData.filter(
-  (notice) => notice.is_active && notice.notice_type === "upcoming"
-);
+const activeNotices = noticeData
+  .filter((notice) => notice.is_active)
+  .sort((a, b) => b.priority - a.priority);
 
-const informationalNotices = noticeData.filter(
-  (notice) => notice.is_active && notice.notice_type === "info"
-);
+const formatNoticeDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-const NoticesSection = () => {
+const noticeLabel = (notice: Notice) => {
+  if (notice.event_date) {
+    return formatNoticeDate(notice.event_date);
+  }
+  return notice.notice_type === "reminder" ? "Reminder" : "Announcement";
+};
+
+const lightTone = {
+  panel: glassPanel,
+  label: "text-gold-deep",
+  title: "text-foreground",
+  body: "text-muted-foreground",
+  link: "text-primary",
+  dotActive: "bg-gold-deep",
+  dotIdle: "bg-foreground/20",
+  control: "border-white/80 bg-white/60 backdrop-blur-md hover:bg-white/90",
+};
+
+const photoTone = {
+  panel:
+    "border border-white/20 bg-[hsl(214_50%_10%/0.4)] backdrop-blur-lg backdrop-saturate-150 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_24px_48px_-20px_rgba(0,0,0,0.6)]",
+  label: "text-gold",
+  title: "text-white",
+  body: "text-white/75",
+  link: "text-gold",
+  dotActive: "bg-gold",
+  dotIdle: "bg-white/30",
+  control: "border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white",
+};
+
+interface NoticesSectionProps {
+  onPhoto?: boolean;
+}
+
+const NoticesSection = ({ onPhoto = false }: NoticesSectionProps) => {
+  const tone = onPhoto ? photoTone : lightTone;
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [openNotice, setOpenNotice] = useState<Notice | null>(null);
 
   const nextSlide = useCallback(() => {
-    if (!upcomingNotices.length) {
+    if (!activeNotices.length) {
       return;
     }
-    setCurrentSlide((prev) => (prev + 1) % upcomingNotices.length);
+    setCurrentSlide((prev) => (prev + 1) % activeNotices.length);
   }, []);
 
   const prevSlide = useCallback(() => {
-    if (!upcomingNotices.length) {
+    if (!activeNotices.length) {
       return;
     }
-    setCurrentSlide((prev) => (prev - 1 + upcomingNotices.length) % upcomingNotices.length);
+    setCurrentSlide((prev) => (prev - 1 + activeNotices.length) % activeNotices.length);
   }, []);
 
   useEffect(() => {
-    if (!upcomingNotices.length) {
+    if (activeNotices.length < 2 || openNotice) {
       return;
     }
 
-    const interval = window.setInterval(nextSlide, 5000);
+    const interval = window.setInterval(nextSlide, 8000);
     return () => window.clearInterval(interval);
-  }, [nextSlide]);
+  }, [nextSlide, openNotice]);
+
+  const notice = activeNotices[currentSlide];
 
   return (
-    <section id="notices" className="py-20 bg-accent/30 border-b-[3px] border-border relative">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <header className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
+    <section
+      id="notices"
+      data-nav-theme={onPhoto ? "dark" : undefined}
+      className={`relative overflow-hidden py-24 md:py-32 ${onPhoto ? "bg-[hsl(214_50%_8%/0.35)]" : "bg-background"}`}
+    >
+      {!onPhoto && <div className="absolute inset-0 bg-geometric" aria-hidden="true" />}
+      <div className="container relative mx-auto px-4 max-w-6xl">
+        <header className={`text-center mb-14 md:mb-20 ${onPhoto ? "[text-shadow:0_2px_12px_rgba(0,0,0,0.6)]" : ""}`}>
+          <p className={`eyebrow mb-5 ${onPhoto ? "text-gold" : "text-gold-deep"}`}>Reminders &amp; Announcements</p>
+          <h2 className={`text-4xl md:text-5xl font-medium mb-5 ${onPhoto ? "text-white" : "text-foreground"}`}>
             Notices
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Stay informed about the latest events, programs, and announcements.
+          <p className={`text-lg max-w-2xl mx-auto ${onPhoto ? "text-white/85" : "text-muted-foreground"}`}>
+            Reflections, reminders and news from Al Kahaf Publications.
           </p>
         </header>
 
-        <Tabs defaultValue="upcoming" className="w-full">
-          <div className="flex justify-center mb-10 md:mb-16">
-            <TabsList className="bg-background shadow-elegant rounded-full p-1 w-full max-w-sm">
-              <TabsTrigger
-                value="upcoming"
-                className="flex-1 rounded-full data-[state=active]:bg-dark-yellow data-[state=active]:text-background"
-              >
-                Upcoming
-              </TabsTrigger>
-              <TabsTrigger
-                value="info"
-                className="flex-1 rounded-full data-[state=active]:bg-dark-yellow data-[state=active]:text-background"
-              >
-                Info
-              </TabsTrigger>
-            </TabsList>
+        {!notice ? (
+          <div className="text-center py-20" role="status">
+            <p className="text-muted-foreground">No notices at this time.</p>
           </div>
+        ) : (
+          <article
+            className={`mx-auto max-w-5xl rounded-3xl p-6 sm:p-8 md:p-12 ${tone.panel}`}
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div className="grid items-center gap-10 md:grid-cols-[380px_1fr] md:gap-16">
+              <button
+                type="button"
+                onClick={() => setOpenNotice(notice)}
+                className="group relative mx-auto block aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-xl border border-white/80 bg-white/80 p-3 shadow-elegant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                aria-label={`View full poster: ${notice.title}`}
+              >
+                <img
+                  src={notice.poster_url}
+                  alt={`${notice.title} poster`}
+                  className="h-full w-full rounded-md object-contain"
+                  loading="lazy"
+                  width="380"
+                  height="475"
+                />
+                <span className="absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-background/90 text-foreground opacity-0 shadow-elegant transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </button>
 
-          <TabsContent value="upcoming">
-            {upcomingNotices.length === 0 ? (
-              <div className="text-center py-20" role="status">
-                <p className="text-muted-foreground">No upcoming notices at this time.</p>
-              </div>
-            ) : (
-              <article className="relative mb-8 md:mb-12" aria-live="polite" aria-atomic="true">
-                <div className="relative h-[500px] md:h-[600px] flex items-center justify-center">
-                  <div className="rounded-xl shadow-elegant overflow-hidden w-80 h-[450px] md:h-[500px] bg-background border border-border">
-                    <img
-                      src={upcomingNotices[currentSlide].poster_url}
-                      alt={`${upcomingNotices[currentSlide].title} - Event poster`}
-                      className="w-full h-full object-contain rounded-xl"
-                      loading="lazy"
-                      width="320"
-                      height="500"
-                    />
-                  </div>
-                </div>
+              <div className="text-center md:text-left">
+                <p className={`eyebrow mb-4 ${tone.label}`}>{noticeLabel(notice)}</p>
+                <h3 className={`text-3xl md:text-4xl font-medium leading-tight ${tone.title}`}>
+                  {notice.title}
+                </h3>
+                {notice.description && (
+                  <p className={`mt-5 text-lg leading-relaxed ${tone.body}`}>
+                    {notice.description}
+                  </p>
+                )}
+                {notice.source && (
+                  <p className={`mt-4 font-display text-sm italic ${tone.body}`}>
+                    {notice.source}
+                  </p>
+                )}
 
                 <Button
-                  variant="outline"
-                  size="icon"
-                  className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 bg-background/90 hover:bg-background shadow-elegant rounded-full hidden md:flex"
-                  onClick={prevSlide}
-                  aria-label="Previous notice"
+                  variant="link"
+                  className={`mt-6 h-auto gap-2 p-0 ${tone.link}`}
+                  onClick={() => setOpenNotice(notice)}
                 >
-                  <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
+                  Read the full poster
+                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
 
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 bg-background/90 hover:bg-background shadow-elegant rounded-full hidden md:flex"
-                  onClick={nextSlide}
-                  aria-label="Next notice"
-                >
-                  <ChevronRight className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
-                </Button>
+                {activeNotices.length > 1 && (
+                  <div className="mt-10 flex items-center justify-center gap-4 md:justify-start">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className={`rounded-full ${tone.control}`}
+                      onClick={prevSlide}
+                      aria-label="Previous notice"
+                    >
+                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    </Button>
 
-                <div className="text-center mt-6">
-                  <h3 className="text-xl font-semibold text-foreground">{upcomingNotices[currentSlide].title}</h3>
-                  {upcomingNotices[currentSlide].event_date && (
-                    <p className="text-sm text-muted-foreground mt-1">
-                      {new Date(upcomingNotices[currentSlide].event_date as string).toLocaleDateString()}
-                    </p>
-                  )}
-                  {upcomingNotices[currentSlide].description && (
-                    <p className="text-muted-foreground mt-3 max-w-2xl mx-auto">
-                      {upcomingNotices[currentSlide].description}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex justify-center mt-8 md:mt-10 space-x-2" role="group" aria-label="Notice navigation dots">
-                  {upcomingNotices.map((notice, index) => (
-                    <button
-                      key={notice.id}
-                      className={`w-2 h-2 md:w-3 md:h-3 rounded-full transition-colors duration-300 ${
-                        index === currentSlide ? "bg-dark-yellow" : "bg-muted"
-                      }`}
-                      onClick={() => setCurrentSlide(index)}
-                      aria-label={`Go to notice ${index + 1}`}
-                      aria-current={index === currentSlide ? "true" : "false"}
-                    />
-                  ))}
-                </div>
-              </article>
-            )}
-          </TabsContent>
-
-          <TabsContent value="info">
-            {informationalNotices.length === 0 ? (
-              <div className="text-center py-20" role="status">
-                <p className="text-muted-foreground">No information notices at this time.</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
-                {informationalNotices.map((notice) => (
-                  <article key={notice.id} className="bg-background rounded-xl shadow-elegant overflow-hidden border border-border" role="listitem">
-                    <img
-                      src={notice.poster_url}
-                      alt={`${notice.title} - Information poster`}
-                      className="w-full h-48 object-cover"
-                      loading="lazy"
-                      width="400"
-                      height="192"
-                    />
-                    <div className="p-4">
-                      <h3 className="font-semibold text-foreground mb-2">{notice.title}</h3>
-                      {notice.description && (
-                        <p className="text-sm text-muted-foreground mb-3">{notice.description}</p>
-                      )}
-                      {notice.event_date && (
-                        <p className="text-xs text-primary font-medium">
-                          {new Date(notice.event_date).toLocaleDateString()}
-                        </p>
-                      )}
+                    <div className="flex items-center gap-2" role="group" aria-label="Notice navigation dots">
+                      {activeNotices.map((item, index) => (
+                        <button
+                          key={item.id}
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            index === currentSlide ? `w-6 ${tone.dotActive}` : `w-1.5 ${tone.dotIdle}`
+                          }`}
+                          onClick={() => setCurrentSlide(index)}
+                          aria-label={`Go to notice ${index + 1}: ${item.title}`}
+                          aria-current={index === currentSlide ? "true" : "false"}
+                        />
+                      ))}
                     </div>
-                  </article>
-                ))}
+
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className={`rounded-full ${tone.control}`}
+                      onClick={nextSlide}
+                      aria-label="Next notice"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </div>
+                )}
               </div>
-            )}
-          </TabsContent>
-        </Tabs>
+            </div>
+          </article>
+        )}
       </div>
+
+      <Dialog open={openNotice !== null} onOpenChange={(open) => !open && setOpenNotice(null)}>
+        <DialogContent className="max-w-3xl border-none bg-transparent p-0 shadow-none">
+          {openNotice && (
+            <>
+              <DialogTitle className="sr-only">{openNotice.title}</DialogTitle>
+              <DialogDescription className="sr-only">
+                {openNotice.description ?? `${openNotice.title} poster`}
+              </DialogDescription>
+              <img
+                src={openNotice.poster_url}
+                alt={`${openNotice.title} poster`}
+                className="max-h-[90vh] w-full rounded-lg object-contain"
+              />
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };

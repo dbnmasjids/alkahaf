@@ -8,10 +8,10 @@ const WelfareSection = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
   return (
-    <section id="welfare" className="py-20 bg-accent/20 border-b-[3px] border-border">
+    <section id="welfare" className="py-20 bg-accent/20">
       <div className="container mx-auto px-4">
         <header className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
+          <h2 className="text-3xl md:text-4xl font-medium text-foreground mb-4">
             Giving Hope
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -54,7 +54,7 @@ const WelfareSection = () => {
                   <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-dark-yellow/20 to-dark-yellow/30 rounded-2xl mb-4 shadow-lg">
                     <TrendingUp className="h-8 w-8 text-dark-yellow" />
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-3 font-sf-pro">
+                  <h3 className="text-xl font-medium text-foreground mb-3">
                     {project.title}
                   </h3>
                   <p className="text-muted-foreground text-sm mb-2">{project.location}</p>
@@ -75,7 +75,7 @@ const WelfareSection = () => {
                     </div>
                   </div>
 
-                  <Button className="w-full bg-gradient-accent hover:scale-105 transition-all duration-200 text-white font-semibold shadow-lg">
+                  <Button className="w-full bg-gradient-accent text-white font-semibold">
                     <Info className="h-4 w-4 mr-2" />
                     View Details
                   </Button>
@@ -95,7 +95,7 @@ const WelfareSection = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between items-start mb-2">
                         <div>
-                          <h3 className="text-lg font-semibold text-foreground font-sf-pro">
+                          <h3 className="text-xl font-medium text-foreground">
                             {project.title}
                           </h3>
                           <p className="text-sm text-muted-foreground">{project.location}</p>
@@ -117,7 +117,7 @@ const WelfareSection = () => {
                             />
                           </div>
                         </div>
-                        <Button className="bg-gradient-accent hover:scale-105 transition-all duration-200 text-white font-semibold shadow-lg">
+                        <Button className="bg-gradient-accent text-white font-semibold">
                           <Info className="h-4 w-4 mr-2" />
                           View Details
                         </Button>

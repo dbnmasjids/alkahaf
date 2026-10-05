@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Mail } from "lucide-react";
 import { useState, FormEvent } from "react";
 
 const NewsletterSection = () => {
@@ -48,15 +47,15 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-hero border-b-[3px] border-border">
+    <section data-nav-theme="dark" className="py-24 md:py-28 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-2xl backdrop-saturate-150">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-8">
-            <Mail className="h-16 w-16 text-white/80 mx-auto mb-6" aria-hidden="true" />
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-sf-pro">
+          <div className="mb-10">
+            <p className="eyebrow mb-5 text-gold">Newsletter</p>
+            <h2 className="text-4xl md:text-5xl font-medium text-white mb-5">
               Stay Connected
             </h2>
-            <p className="text-xl text-white/90 mb-8">
+            <p className="text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
               Join our newsletter to receive the latest articles, audio content, and updates from Al Kahaf Publications.
             </p>
           </div>
@@ -77,7 +76,8 @@ const NewsletterSection = () => {
               <Button 
                 type="submit"
                 disabled={status === "loading"}
-                className="bg-gradient-accent hover:scale-105 transition-transform duration-200 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+                variant="gold"
+                className="whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
                 aria-label={status === "loading" ? "Subscribing..." : "Subscribe to newsletter"}
               >
                 {status === "loading" ? "Subscribing..." : "Subscribe"}
@@ -104,17 +104,17 @@ const NewsletterSection = () => {
             )}
           </div>
           
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-white/80">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-10 text-white/75">
             <div>
-              <h3 className="font-semibold mb-2">Weekly Articles</h3>
+              <h3 className="text-lg font-medium text-white mb-2">Weekly Articles</h3>
               <p className="text-sm">Fresh Islamic content every week</p>
             </div>
             <div>
-              <h3 className="font-semibold mb-2">Event Updates</h3>
+              <h3 className="text-lg font-medium text-white mb-2">Event Updates</h3>
               <p className="text-sm">Stay informed about our programs</p>
             </div>
             <div>
-              <h3 className="font-semibold mb-2">Community News</h3>
+              <h3 className="text-lg font-medium text-white mb-2">Community News</h3>
               <p className="text-sm">Updates from our welfare projects</p>
             </div>
           </div>

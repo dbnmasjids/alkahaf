@@ -15,6 +15,8 @@ export const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         
+        gold: "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-elegant",
+
         // Elegant themed variants
         insights: "bg-insights-primary text-white hover:bg-insights-primary/90 shadow-elegant hover:shadow-hover",
         audio: "bg-audio-primary text-white hover:bg-audio-primary/90 shadow-elegant hover:shadow-hover",

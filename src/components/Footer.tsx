@@ -1,257 +1,173 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import FooterModals, { type FooterModalType } from "./FooterModals";
 
-import { useState, FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
-import FooterModals from "./FooterModals";
+const bottomLinks: { type: FooterModalType; label: string }[] = [
+  { type: "about", label: "About" },
+  { type: "guide", label: "Guide" },
+  { type: "sitemap", label: "Sitemap" },
+];
+
+const quickLinks = [
+  { name: "Islamic Insights", to: "/islamic-insights" },
+  { name: "Audio Library", to: "/audio-library" },
+  { name: "Notices", to: "/notices" },
+  { name: "Welfare Projects", to: "/welfare-projects" },
+];
+
+const contactItems = [
+  { icon: Mail, label: "Email", value: "alkahafpublications@gmail.com", href: "mailto:alkahafpublications@gmail.com" },
+  { icon: Phone, label: "Phone", value: "+260 777 542 408", href: "tel:+260777542408" },
+  { icon: MapPin, label: "Location", value: "Lusaka, Zambia" },
+];
+
+const socialLinks = [
+  { icon: Facebook, href: "#", name: "Facebook" },
+  { icon: Twitter, href: "#", name: "Twitter" },
+  { icon: Instagram, href: "#", name: "Instagram" },
+  { icon: Youtube, href: "#", name: "YouTube" },
+];
+
+const headingClass = "eyebrow mb-5 text-gold";
+const contactCardClass =
+  "group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-left transition-colors duration-200";
 
 const Footer = () => {
-  const [modalType, setModalType] = useState<string | null>(null);
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [message, setMessage] = useState("");
-
-  const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email)) {
-      setStatus("error");
-      setMessage("Please enter a valid email");
-      return;
-    }
-
-    setStatus("loading");
-    setMessage("");
-
-    try {
-      // TODO: Replace with actual API endpoint
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      
-      setStatus("success");
-      setMessage("Subscribed successfully!");
-      setEmail("");
-      
-      setTimeout(() => {
-        setStatus("idle");
-        setMessage("");
-      }, 5000);
-    } catch (error) {
-      setStatus("error");
-      setMessage("Failed. Please try again.");
-      
-      setTimeout(() => {
-        setStatus("idle");
-        setMessage("");
-      }, 5000);
-    }
-  };
-
-  const quickLinks = [
-    { name: "Articles", href: "#articles" },
-    { name: "Publications", href: "#articles" },
-    { name: "Audio", href: "#audio" },
-    { name: "Notices", href: "#notices" },
-    { name: "Welfare", href: "#welfare" }
-  ];
-
-  const stayConnectedLinks = [
-    { name: "About", href: "#stay-connected" },
-    { name: "Contact", href: "#stay-connected" }
-  ];
-
-  const socialLinks = [
-    { icon: Facebook, href: "#", name: "Facebook" },
-    { icon: Twitter, href: "#", name: "Twitter" },
-    { icon: Instagram, href: "#", name: "Instagram" },
-    { icon: Youtube, href: "#", name: "YouTube" }
-  ];
-
-  const handleModalOpen = (type: string) => {
-    setModalType(type);
-  };
+  const [modalType, setModalType] = useState<FooterModalType | null>(null);
 
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Brand Section */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center space-x-3 mb-6">
-              <img 
-                src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png" 
-                alt="Al Kahaf Publications logo" 
+    <footer data-nav-theme="dark" className="relative bg-primary text-primary-foreground">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+
+      <div className="container mx-auto px-5 pt-14 pb-24 sm:pb-8 md:px-4 md:pt-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8 lg:gap-12">
+          {/* Brand */}
+          <div className="flex flex-col items-center text-center md:col-span-5 md:items-start md:text-left">
+            <Link to="/" className="mb-5 flex items-center gap-3">
+              <img
+                src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png"
+                alt="Al Kahaf Publications logo"
                 className="h-12 w-auto"
                 width="48"
                 height="48"
                 loading="lazy"
               />
-              <div>
-                <h3 className="text-xl font-bold">Al Kaḥaf</h3>
-                <p className="text-sm text-primary-foreground/80">Publications</p>
+              <div className="text-left">
+                <p className="text-xl font-bold leading-tight">Al Kaḥaf</p>
+                <p className="text-sm text-primary-foreground/70">Publications</p>
               </div>
-            </div>
-            <p className="text-primary-foreground/80 mb-6 leading-relaxed">
-              Wisdom for the Mind, Light for the Soul. Providing authentic Islamic knowledge and fostering community growth in Zambia and beyond.
+            </Link>
+            <p className="font-display text-lg italic text-gold/90 mb-3">
+              Wisdom for the Mind, Light for the Soul
             </p>
-            <div className="flex space-x-3">
+            <p className="max-w-sm text-sm leading-relaxed text-primary-foreground/70 mb-6">
+              Providing authentic Islamic knowledge and fostering community growth in Zambia and beyond.
+            </p>
+            <div className="flex gap-3">
               {socialLinks.map((social) => (
-                <Button
+                <a
                   key={social.name}
-                  variant="ghost"
-                  size="sm"
-                  className="text-primary-foreground/80 hover:text-secondary hover:bg-primary-foreground/10 transition-colors duration-200"
-                  asChild
+                  href={social.href}
+                  aria-label={social.name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-primary-foreground/80 transition-colors duration-200 hover:border-gold/60 hover:bg-gold hover:text-[hsl(215_32%_14%)]"
                 >
-                  <a href={social.href} aria-label={social.name}>
-                    <social.icon className="h-5 w-5" />
-                  </a>
-                </Button>
+                  <social.icon className="h-[18px] w-[18px]" />
+                </a>
               ))}
             </div>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
-            <ul className="space-y-3">
+          <nav aria-label="Footer" className="text-center md:col-span-3 md:text-left">
+            <h4 className={headingClass}>Explore</h4>
+            <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-1 md:gap-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200 text-sm"
+                  <Link
+                    to={link.to}
+                    className="flex h-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 text-sm text-primary-foreground/85 transition-colors duration-200 hover:border-gold/40 hover:text-gold md:justify-start md:border-0 md:bg-transparent md:p-0"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Contact Info */}
-          <div>
-            <h4 className="text-lg font-semibold mb-6">Contact Info</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start space-x-3">
-                <Mail className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-sm text-primary-foreground/80">Email</p>
-                  <a href="mailto:alkahafpublications@gmail.com" className="text-sm font-medium hover:text-secondary transition-colors duration-200">
-                    alkahafpublications@gmail.com
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Phone className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-sm text-primary-foreground/80">Phone</p>
-                  <a href="tel:+260777542408" className="text-sm font-medium hover:text-secondary transition-colors duration-200">
-                    +260: 777 542 408
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-sm text-primary-foreground/80">Location</p>
-                  <p className="text-sm font-medium">
-                    Lusaka, Zambia
-                  </p>
-                </div>
-              </li>
+          <div id="contact" className="text-center md:col-span-4 md:text-left">
+            <h4 className={headingClass}>Get in Touch</h4>
+            <ul className="mx-auto flex max-w-sm flex-col gap-2.5 md:mx-0 md:max-w-none">
+              {contactItems.map((item) => {
+                const content = (
+                  <>
+                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
+                      <item.icon className="h-[18px] w-[18px]" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[11px] uppercase tracking-[0.16em] text-primary-foreground/50">
+                        {item.label}
+                      </span>
+                      <span className="block truncate text-sm font-medium text-white">{item.value}</span>
+                    </span>
+                    {item.href && (
+                      <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-primary-foreground/40 transition-colors duration-200 group-hover:text-gold" />
+                    )}
+                  </>
+                );
+                return (
+                  <li key={item.label}>
+                    {item.href ? (
+                      <a href={item.href} className={`${contactCardClass} hover:border-gold/40`}>
+                        {content}
+                      </a>
+                    ) : (
+                      <div className={contactCardClass}>{content}</div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
-          </div>
-
-          {/* Stay Connected */}
-          <div id="stay-connected">
-            <h4 className="text-lg font-semibold mb-6">Stay Connected</h4>
-            <ul className="space-y-3 mb-4">
-              {stayConnectedLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200 text-sm"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="text-primary-foreground/80 text-sm mb-4">
-              Subscribe to receive our latest content and updates.
-            </p>
-            <form onSubmit={handleSubscribe} className="space-y-3">
-              <Input
-                type="email"
-                placeholder="Your email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={status === "loading"}
-                required
-                aria-label="Email address for footer newsletter"
-                aria-describedby={message ? "footer-newsletter-message" : undefined}
-                className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder-primary-foreground/60 focus:bg-primary-foreground/20 disabled:opacity-50"
-              />
-              <Button 
-                type="submit"
-                disabled={status === "loading"}
-                className="w-full bg-gradient-accent hover:scale-105 transition-transform duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                aria-label={status === "loading" ? "Subscribing..." : "Subscribe to newsletter"}
-              >
-                {status === "loading" ? "Subscribing..." : "Subscribe"}
-              </Button>
-              {message && (
-                <p 
-                  id="footer-newsletter-message"
-                  className={`text-xs ${
-                    status === "success" ? "text-green-300" : "text-red-300"
-                  }`}
-                  role={status === "error" ? "alert" : "status"}
-                  aria-live="polite"
-                >
-                  {message}
-                </p>
-              )}
-            </form>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-primary-foreground/20 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4 mb-4 md:mb-0">
-              <p className="text-primary-foreground/80 text-sm">
-                © 2026 Simtech W for Al Kaḥaf Publications. All Rights Reserved.
-              </p>
+        <div className="mt-12 border-t border-white/10 pt-6">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <div className="flex items-center gap-3 text-sm">
+              {bottomLinks.map((link, i) => (
+                <span key={link.type} className="flex items-center gap-3">
+                  {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold/50" />}
+                  <button
+                    type="button"
+                    onClick={() => setModalType(link.type)}
+                    className="text-primary-foreground/75 transition-colors duration-200 hover:text-gold"
+                  >
+                    {link.label}
+                  </button>
+                </span>
+              ))}
             </div>
-            <div className="flex space-x-6 text-sm">
-              <button 
-                onClick={() => handleModalOpen("privacy")}
-                className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200"
-              >
-                Privacy Policy
-              </button>
-              <button 
-                onClick={() => handleModalOpen("terms")}
-                className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200"
-              >
-                Terms of Service
-              </button>
-              <button 
-                onClick={() => handleModalOpen("sitemap")}
-                className="text-primary-foreground/80 hover:text-secondary transition-colors duration-200"
-              >
-                Sitemap
-              </button>
+            <div className="flex items-center gap-3">
+              <img
+                src="/lovable-uploads/afca2484-6aab-4993-b140-670e97a67203.png"
+                alt=""
+                className="h-9 w-auto sm:h-7"
+                width="36"
+                height="36"
+                loading="lazy"
+              />
+              <p className="border-l border-white/15 pl-3 text-left text-xs leading-snug text-primary-foreground/60 sm:text-sm">
+                © 2027 Al Kaḥaf Publications.{" "}
+                <span className="block sm:inline">All Rights Reserved.</span>
+              </p>
             </div>
           </div>
         </div>
       </div>
-      
-      <FooterModals 
-        modalType={modalType} 
-        onClose={() => setModalType(null)} 
-      />
+
+      <FooterModals modalType={modalType} onClose={() => setModalType(null)} />
     </footer>
   );
 };

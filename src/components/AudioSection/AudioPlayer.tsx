@@ -101,15 +101,15 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
 
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-3">
-          <h4 className="font-medium text-foreground leading-tight font-poppins flex-1">
+          <h4 className="font-medium text-foreground leading-tight flex-1">
             {track.title}
           </h4>
-          <span className="text-sm text-muted-foreground font-poppins flex-shrink-0">
+          <span className="text-sm text-muted-foreground flex-shrink-0">
             {track.duration}
           </span>
         </div>
 
-        <p className="text-sm text-muted-foreground font-poppins leading-relaxed">
+        <p className="text-sm text-muted-foreground leading-relaxed">
           {track.description}
         </p>
 
@@ -157,7 +157,7 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
                 />
               </div>
 
-              <div className="flex justify-between text-xs text-muted-foreground font-poppins">
+              <div className="flex justify-between text-xs text-muted-foreground">
                 <span>{formatTime(currentTime)}</span>
                 <span>{formatTime(duration)}</span>
               </div>

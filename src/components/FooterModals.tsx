@@ -1,166 +1,188 @@
+import type { ComponentType } from "react";
+import { Link } from "react-router-dom";
+import { BookOpen, Headphones, Heart, Bell, Home, Mail, Phone, Menu } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { useEffect, useRef } from "react";
+export type FooterModalType = "about" | "guide" | "sitemap";
 
 interface FooterModalsProps {
-  modalType: string | null;
+  modalType: FooterModalType | null;
   onClose: () => void;
 }
 
+const EMAIL = "alkahafpublications@gmail.com";
+const PHONE_DISPLAY = "+260 777 542 408";
+const PHONE_HREF = "tel:+260777542408";
+
+const contactLinkClass =
+  "inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/50 px-3 py-1.5 text-sm text-foreground transition-colors hover:border-gold/50 hover:text-gold-deep";
+
+const AboutContent = () => (
+  <div className="space-y-4 text-sm leading-relaxed text-foreground/75">
+    <p className="font-display text-lg italic text-foreground/80">Wisdom for the Mind, Light for the Soul.</p>
+    <p>
+      Al Kaḥaf Publications is an Islamic publisher based in Lusaka, Zambia. We share authentic
+      knowledge through articles, e-books, audio lectures and reminders, open for everyone to read,
+      listen to and share.
+    </p>
+    <p>We also run community welfare projects to support those in need in Zambia and beyond.</p>
+    <div className="flex flex-wrap gap-2 pt-2">
+      <a href={`mailto:${EMAIL}`} className={contactLinkClass}>
+        <Mail className="h-4 w-4 text-gold-deep" aria-hidden="true" />
+        {EMAIL}
+      </a>
+      <a href={PHONE_HREF} className={contactLinkClass}>
+        <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
+        {PHONE_DISPLAY}
+      </a>
+    </div>
+  </div>
+);
+
+interface GuideItem {
+  icon: ComponentType<{ className?: string }>;
+  title: string;
+  body: string;
+}
+
+const guideTabs: { value: string; label: string; items: GuideItem[] }[] = [
+  {
+    value: "read",
+    label: "Read & Listen",
+    items: [
+      {
+        icon: BookOpen,
+        title: "Islamic Insights",
+        body: "The Articles tab has short reads; tap Read Article to open one in the viewer. The Publications tab has full e-books to read online or download as PDF.",
+      },
+      {
+        icon: Headphones,
+        title: "Audio Library",
+        body: "Browse lectures by speaker or by title. Recordings are still being added, so some show “Audio link coming soon”.",
+      },
+      {
+        icon: Menu,
+        title: "Getting around",
+        body: "Use the menu at the top to move between pages. The gold arrow at the bottom right takes you back to the top.",
+      },
+    ],
+  },
+  {
+    value: "involved",
+    label: "Get Involved",
+    items: [
+      {
+        icon: Bell,
+        title: "Notices",
+        body: "The latest reminders are on the homepage. Use the arrows or dots to browse and tap a poster to see it full size.",
+      },
+      {
+        icon: Heart,
+        title: "Welfare Projects",
+        body: "See each community project and how far it has come. Contact us to give or volunteer.",
+      },
+      {
+        icon: Mail,
+        title: "Contact us",
+        body: `Email ${EMAIL} or call ${PHONE_DISPLAY}. You'll also find our details at the bottom of every page.`,
+      },
+    ],
+  },
+];
+
+const GuideContent = () => (
+  <Tabs defaultValue={guideTabs[0].value}>
+    <TabsList className="grid h-11 w-full grid-cols-2 rounded-full border border-white/70 bg-white/50 p-1">
+      {guideTabs.map((tab) => (
+        <TabsTrigger key={tab.value} value={tab.value} className="rounded-full">
+          {tab.label}
+        </TabsTrigger>
+      ))}
+    </TabsList>
+    {guideTabs.map((tab) => (
+      <TabsContent key={tab.value} value={tab.value} className="mt-5">
+        <ul className="space-y-4">
+          {tab.items.map(({ icon: Icon, title, body }) => (
+            <li key={title} className="flex gap-4">
+              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary text-gold">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="font-medium text-foreground">{title}</h3>
+                <p className="mt-0.5 text-sm leading-normal text-foreground/75">{body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </TabsContent>
+    ))}
+  </Tabs>
+);
+
+const sitemapEntries = [
+  { to: "/", icon: Home, title: "Home" },
+  { to: "/islamic-insights", icon: BookOpen, title: "Islamic Insights" },
+  { to: "/audio-library", icon: Headphones, title: "Audio Library" },
+  { to: "/notices", icon: Bell, title: "Notices" },
+  { to: "/welfare-projects", icon: Heart, title: "Welfare Projects" },
+];
+
+const SitemapContent = ({ onNavigate }: { onNavigate: () => void }) => (
+  <ul className="divide-y divide-white/70 overflow-hidden rounded-xl border border-white/70 bg-white/40">
+    {sitemapEntries.map(({ to, icon: Icon, title }) => (
+      <li key={to}>
+        <Link
+          to={to}
+          onClick={onNavigate}
+          className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-gold/5 hover:text-gold-deep focus-visible:bg-gold/5 focus-visible:outline-none"
+        >
+          <Icon className="h-4 w-4 flex-shrink-0 text-gold-deep" aria-hidden="true" />
+          {title}
+        </Link>
+      </li>
+    ))}
+  </ul>
+);
+
+const modalMeta: Record<FooterModalType, { eyebrow: string; title: string; description: string }> = {
+  about: {
+    eyebrow: "Al Kaḥaf Publications",
+    title: "About Us",
+    description: "Who we are and what we do.",
+  },
+  guide: {
+    eyebrow: "Getting around",
+    title: "Site Guide",
+    description: "How to read, listen and take part.",
+  },
+  sitemap: {
+    eyebrow: "All pages",
+    title: "Sitemap",
+    description: "Every page on the site.",
+  },
+};
+
 const FooterModals = ({ modalType, onClose }: FooterModalsProps) => {
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-
-  // Focus management - focus close button when modal opens
-  useEffect(() => {
-    if (modalType && closeButtonRef.current) {
-      // Small delay to ensure modal is fully rendered
-      const timer = setTimeout(() => {
-        closeButtonRef.current?.focus();
-      }, 100);
-      
-      return () => clearTimeout(timer);
-    }
-  }, [modalType]);
-
-  const getModalContent = () => {
-    switch (modalType) {
-      case "privacy":
-        return {
-          title: "Privacy Policy",
-          content: (
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold">Information We Collect</h3>
-              <p className="text-sm text-muted-foreground">
-                We collect information you provide directly to us, such as when you subscribe to our newsletter, 
-                download publications, or contact us through our website.
-              </p>
-              
-              <h3 className="text-lg font-semibold">How We Use Your Information</h3>
-              <p className="text-sm text-muted-foreground">
-                We use the information we collect to provide, maintain, and improve our services, 
-                send you updates about our publications, and respond to your inquiries.
-              </p>
-              
-              <h3 className="text-lg font-semibold">Information Sharing</h3>
-              <p className="text-sm text-muted-foreground">
-                We do not sell, trade, or otherwise transfer your personal information to third parties 
-                without your consent, except as described in this policy.
-              </p>
-              
-              <h3 className="text-lg font-semibold">Contact Us</h3>
-              <p className="text-sm text-muted-foreground">
-                If you have any questions about this Privacy Policy, please contact us at 
-                alkahafpublications@gmail.com
-              </p>
-            </div>
-          )
-        };
-      
-      case "terms":
-        return {
-          title: "Terms of Service",
-          content: (
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold">Acceptance of Terms</h3>
-              <p className="text-sm text-muted-foreground">
-                By accessing and using Al Kaḥaf Publications website, you accept and agree to be bound 
-                by the terms and provision of this agreement.
-              </p>
-              
-              <h3 className="text-lg font-semibold">Use License</h3>
-              <p className="text-sm text-muted-foreground">
-                Permission is granted to temporarily download one copy of the materials on Al Kaḥaf Publications 
-                website for personal, non-commercial transitory viewing only.
-              </p>
-              
-              <h3 className="text-lg font-semibold">Disclaimer</h3>
-              <p className="text-sm text-muted-foreground">
-                The materials on Al Kaḥaf Publications website are provided on an 'as is' basis. 
-                Al Kaḥaf Publications makes no warranties, expressed or implied.
-              </p>
-              
-              <h3 className="text-lg font-semibold">Limitations</h3>
-              <p className="text-sm text-muted-foreground">
-                In no event shall Al Kaḥaf Publications be liable for any damages arising out of the use 
-                or inability to use the materials on its website.
-              </p>
-            </div>
-          )
-        };
-      
-      case "sitemap":
-        return {
-          title: "Sitemap",
-          content: (
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold">Main Sections</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>• Home - Main landing page</li>
-                <li>• Articles - Islamic articles and insights</li>
-                <li>• Publications - Downloadable Islamic books and materials</li>
-                <li>• Audio - Islamic lectures and recitations</li>
-                <li>• Notices - Important announcements</li>
-                <li>• Welfare - Community welfare initiatives</li>
-                <li>• Newsletter - Subscribe for updates</li>
-                <li>• About - Information about Al Kaḥaf Publications</li>
-                <li>• Contact - Get in touch with us</li>
-              </ul>
-              
-              <h3 className="text-lg font-semibold">Resources</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>• PDF Downloads</li>
-                <li>• Audio Streaming</li>
-                <li>• Newsletter Subscription</li>
-                <li>• Contact Form</li>
-              </ul>
-              
-              <h3 className="text-lg font-semibold">Legal</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>• Privacy Policy</li>
-                <li>• Terms of Service</li>
-                <li>• Copyright Information</li>
-              </ul>
-            </div>
-          )
-        };
-      
-      default:
-        return null;
-    }
-  };
-
-  const content = getModalContent();
-  
-  if (!content) return null;
+  const meta = modalType ? modalMeta[modalType] : null;
 
   return (
-    <Dialog open={!!modalType} onOpenChange={onClose}>
-      <DialogContent 
-        className="max-w-2xl max-h-[80vh]"
-        aria-describedby="modal-description"
-      >
-        <DialogHeader>
-          <DialogTitle className="font-poppins">{content.title}</DialogTitle>
-          <p id="modal-description" className="sr-only">
-            Press Escape to close this dialog
-          </p>
-        </DialogHeader>
-        <ScrollArea className="max-h-[60vh] pr-4">
-          {content.content}
-        </ScrollArea>
-        <div className="flex justify-end mt-4">
-          <Button 
-            ref={closeButtonRef}
-            onClick={onClose} 
-            variant="outline"
-            aria-label="Close dialog"
-          >
-            Close
-          </Button>
-        </div>
-      </DialogContent>
+    <Dialog open={modalType !== null} onOpenChange={(open) => !open && onClose()}>
+      {meta && (
+        <DialogContent
+          overlayClassName="bg-[hsl(214_50%_8%/0.45)]"
+          className="w-[calc(100%-2rem)] max-w-lg gap-5 rounded-2xl border-white/60 bg-white/65 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.85),0_24px_60px_-20px_rgba(0,0,0,0.55)] backdrop-blur-2xl backdrop-brightness-150 backdrop-saturate-150 sm:rounded-2xl sm:p-7"
+        >
+          <DialogHeader className="space-y-1.5 pr-6 text-left">
+            <p className="eyebrow text-gold-deep">{meta.eyebrow}</p>
+            <DialogTitle className="font-display text-2xl font-medium sm:text-3xl">{meta.title}</DialogTitle>
+            <DialogDescription className="text-foreground/70">{meta.description}</DialogDescription>
+          </DialogHeader>
+          {modalType === "about" && <AboutContent />}
+          {modalType === "guide" && <GuideContent />}
+          {modalType === "sitemap" && <SitemapContent onNavigate={onClose} />}
+        </DialogContent>
+      )}
     </Dialog>
   );
 };

@@ -41,7 +41,7 @@ const AudioSection = () => {
   return (
     <section
       id="audio"
-      className="py-20 bg-background border-b-[3px] border-border"
+      className="py-20 bg-background"
       style={{
         backgroundImage: "url(/lovable-uploads/a2dae7b6-ded1-4c3e-9a37-11417c057e90.png)",
         backgroundSize: "cover",
@@ -51,7 +51,7 @@ const AudioSection = () => {
       <div className="bg-white/70">
         <div className="container mx-auto px-4 py-20">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
+            <h2 className="text-3xl md:text-4xl font-medium text-foreground mb-4">
               Audio Library
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">

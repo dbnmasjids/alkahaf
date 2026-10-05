@@ -16,11 +16,11 @@ const ArticlesPublications = () => {
   return (
     <section 
       id="articles" 
-      className="py-20 bg-muted/30 border-b-[3px] border-border"
+      className="py-20 bg-muted/30"
     >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-sf-pro">
+          <h2 className="text-3xl md:text-4xl font-medium text-foreground mb-4">
             Islamic Insights
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">

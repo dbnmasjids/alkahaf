@@ -2,7 +2,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Eye, Download, User } from "lucide-react";
-import { downloadFile, getCategoryBadgeClass } from "@/data/contentHelpers";
+import { categoryBadgeClass, downloadFile } from "@/data/contentHelpers";
 import type { Publication } from "@/data/siteContent";
 
 interface PublicationsTabProps {
@@ -17,7 +17,7 @@ const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
         <Card key={publication.id} className="group hover:shadow-hover transition-all duration-300 cursor-pointer">
           <CardContent className="p-6">
             <div className="mb-4">
-              <span className={`inline-block px-3 py-1 text-xs font-medium rounded-full mb-2 ${getCategoryBadgeClass(publication.category)}`}>
+              <span className={`inline-block px-3 py-1 text-xs font-medium rounded-full mb-2 ${categoryBadgeClass}`}>
                 {publication.category}
               </span>
               <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">

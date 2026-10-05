@@ -11,32 +11,32 @@ import AudioLibrarySummaryCard from "@/components/SummaryCards/AudioLibrarySumma
 import WelfareProjectsSummaryCard from "@/components/SummaryCards/WelfareProjectsSummaryCard";
 import { siteStats } from "@/data/siteContent";
 
+const BACKDROP_IMAGE = "/lovable-uploads/15231b90-b8ec-43d0-8ad5-a2b1481a4110.png";
+
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background font-sf-pro">
+    <div className="relative isolate min-h-screen">
+      <div
+        className="fixed inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: `url('${BACKDROP_IMAGE}')` }}
+        aria-hidden="true"
+      />
       <Navigation />
       <main>
         <HeroSection />
-        <section className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-5" aria-hidden="true">
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary rounded-full blur-3xl transform -translate-y-1/2"></div>
-            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary rounded-full blur-3xl transform translate-y-1/2"></div>
-          </div>
-
-          <div className="container mx-auto px-4 relative z-10">
-            <header className="text-center mb-16">
-              <div className="inline-block mb-4">
-                <div className="w-24 h-1 bg-gradient-to-r from-primary via-secondary to-primary mx-auto mb-6 rounded-full" aria-hidden="true"></div>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-primary via-foreground to-primary bg-clip-text text-transparent">
+        <section data-nav-theme="dark" className="relative overflow-hidden py-24 md:py-32 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-2xl backdrop-saturate-150">
+          <div className="container relative mx-auto px-4">
+            <header className="text-center mb-16 md:mb-20 [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
+              <p className="eyebrow mb-5 text-gold">The Library</p>
+              <h2 className="text-4xl md:text-5xl font-medium text-white mb-6">
                 Explore Our Resources
               </h2>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              <p className="text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
                 Discover our collection of Islamic articles, publications, audio lectures, and community welfare initiatives.
               </p>
             </header>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
               <IslamicInsightsSummaryCard
                 articlesCount={siteStats.articles}
                 ebooksCount={siteStats.ebooks}
@@ -52,7 +52,7 @@ const Index = () => {
             </div>
           </div>
         </section>
-        <NoticesSection />
+        <NoticesSection onPhoto />
         <NewsletterSection />
         <CounterSection />
       </main>

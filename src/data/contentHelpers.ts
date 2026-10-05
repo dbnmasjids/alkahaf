@@ -1,23 +1,4 @@
-import type { Article, Publication } from "./siteContent";
-
-export type ContentCategory = Article["category"] | Publication["category"];
-
-const categoryBadgeClasses: Record<ContentCategory, string> = {
-  Spirituality: "bg-indigo-600 text-white",
-  Finance: "bg-emerald-600 text-white",
-  Ramadan: "bg-purple-600 text-white",
-  Dhikr: "bg-blue-600 text-white",
-  "Islamic Ethics": "bg-orange-600 text-white",
-  "Quran Studies": "bg-green-600 text-white",
-  Fiqh: "bg-rose-600 text-white",
-  Biography: "bg-teal-600 text-white",
-  History: "bg-amber-600 text-white",
-  Gratitude: "bg-lime-600 text-white",
-  "Character Building": "bg-cyan-600 text-white",
-};
-
-export const getCategoryBadgeClass = (category: ContentCategory) =>
-  categoryBadgeClasses[category] ?? "bg-gray-600 text-white";
+export const categoryBadgeClass = "bg-gold/10 text-gold-deep ring-1 ring-inset ring-gold/30";
 
 export const getFileNameFromPath = (path: string) => path.split("/").pop() || "document";
 
