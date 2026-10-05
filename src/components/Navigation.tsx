@@ -13,7 +13,7 @@ const navItems = [
 ];
 
 interface NavigationProps {
-  /** Drops the bar in; held back while the intro is covering the page. */
+  /** Drops the bar in; off while the intro covers the page or when returning to a saved spot. */
   revealed?: boolean;
 }
 

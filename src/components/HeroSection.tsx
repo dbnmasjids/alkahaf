@@ -8,7 +8,7 @@ const secondaryLinkClass = "underline-offset-4 transition-colors hover:text-whit
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
 
 interface HeroSectionProps {
-  /** Starts the staggered entrance; held back while the intro is covering the page. */
+  /** Plays the staggered entrance; off while the intro covers the page or when returning to a saved spot. */
   revealed?: boolean;
 }
 
