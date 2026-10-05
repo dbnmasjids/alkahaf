@@ -1,11 +1,11 @@
 import { Suspense, lazy, useState } from "react";
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { Instagram, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import type { FooterModalType } from "./FooterModals";
 
 const FooterModals = lazy(() => import("./FooterModals"));
 import { LOGO_IMAGE } from "@/data/assets";
-import { CONTACT_EMAIL, CONTACT_LOCATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/data/contact";
+import { CONTACT_EMAIL, CONTACT_LOCATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, INSTAGRAM_URL } from "@/data/contact";
 
 const bottomLinks: { type: FooterModalType; label: string }[] = [
   { type: "about", label: "About" },
@@ -26,12 +26,8 @@ const contactItems = [
   { icon: MapPin, label: "Location", value: CONTACT_LOCATION },
 ];
 
-const socialLinks = [
-  { icon: Facebook, href: "#", name: "Facebook" },
-  { icon: Twitter, href: "#", name: "Twitter" },
-  { icon: Instagram, href: "#", name: "Instagram" },
-  { icon: Youtube, href: "#", name: "YouTube" },
-];
+const instagramButtonClass =
+  "flex h-8 w-8 items-center justify-center rounded-[10px] bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)] text-white ring-1 ring-white/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_4px_12px_-4px_rgba(0,0,0,0.5)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_6px_16px_-4px_rgba(214,36,159,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
 const headingClass = "eyebrow mb-5 text-gold";
 const contactCardClass =
@@ -74,18 +70,15 @@ const Footer = () => {
             <p className="max-w-sm text-sm leading-relaxed text-primary-foreground/70 mb-6">
               Providing authentic Islamic knowledge and fostering community growth in Zambia and beyond.
             </p>
-            <div className="flex gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  aria-label={social.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-primary-foreground/80 transition-colors duration-200 hover:border-gold/60 hover:bg-gold hover:text-[hsl(215_32%_14%)]"
-                >
-                  <social.icon className="h-[18px] w-[18px]" />
-                </a>
-              ))}
-            </div>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Al Kahaf Publications on Instagram"
+              className={instagramButtonClass}
+            >
+              <Instagram className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+            </a>
           </div>
 
           {/* Quick Links */}
