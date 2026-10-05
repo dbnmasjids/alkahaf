@@ -7,6 +7,10 @@ import TracksTab from "./TracksTab";
 
 const AUDIO_ART = "/lovable-uploads/808fdc30-37e7-46eb-8dfe-6761b68a681c.png";
 
+const speakersWithAudio = new Set(
+  audioTracks.filter((track) => track.audioFileUrl).map((track) => track.speakerId)
+);
+
 const AudioSection = () => {
   const [activeTab, setActiveTab] = useState("speakers");
   const [selectedSpeaker, setSelectedSpeaker] = useState<Speaker | null>(null);
@@ -58,6 +62,7 @@ const AudioSection = () => {
           <SpeakersTab
             speakers={speakers}
             trackCountsBySpeaker={trackCountsBySpeaker}
+            speakersWithAudio={speakersWithAudio}
             onSpeakerClick={handleSpeakerClick}
             speakerImage={AUDIO_ART}
           />

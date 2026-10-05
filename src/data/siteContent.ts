@@ -236,6 +236,7 @@ export const publications: Publication[] = [
 ];
 
 export const speakers: Speaker[] = [
+  { id: 9, name: "Moulana Ridwaan Kajee", specialty: "Family & Tarbiyah", initials: "MRK", color: "gray" },
   { id: 1, name: "Moulana Imraan Kajee", specialty: "Hadith & Fiqh", initials: "MIK", color: "slate" },
   { id: 2, name: "Moulana Moosa Kajee", specialty: "Tafsir & Spirituality", initials: "MMK", color: "stone" },
   { id: 3, name: "Moulana Bilal Valli", specialty: "Youth Guidance", initials: "MBV", color: "neutral" },
@@ -244,7 +245,6 @@ export const speakers: Speaker[] = [
   { id: 6, name: "Qari Ismail Desai", specialty: "Quran Recitation", initials: "QID", color: "slate" },
   { id: 7, name: "Mufti Yaqub Vally", specialty: "Islamic Finance", initials: "MYV", color: "stone" },
   { id: 8, name: "Mufti Ebrahim Salejee", specialty: "Hadith & Sunnah", initials: "MES", color: "neutral" },
-  { id: 9, name: "Moulana Ridwaan Kajee", specialty: "Family & Tarbiyah", initials: "MRK", color: "gray" },
 ];
 
 export const audioTracks: AudioTrack[] = [

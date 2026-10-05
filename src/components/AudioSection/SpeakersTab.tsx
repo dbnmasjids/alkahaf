@@ -1,9 +1,10 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Headphones } from "lucide-react";
 import type { Speaker } from "@/data/siteContent";
 
 interface SpeakersTabProps {
   speakers: Speaker[];
   trackCountsBySpeaker: Record<number, number>;
+  speakersWithAudio: Set<number>;
   onSpeakerClick: (speaker: Speaker) => void;
   speakerImage?: string;
 }
@@ -15,7 +16,7 @@ const lectureLabel = (count: number) => {
   return `${count} ${count === 1 ? "lecture" : "lectures"}`;
 };
 
-const SpeakersTab = ({ speakers, trackCountsBySpeaker, onSpeakerClick, speakerImage }: SpeakersTabProps) => {
+const SpeakersTab = ({ speakers, trackCountsBySpeaker, speakersWithAudio, onSpeakerClick, speakerImage }: SpeakersTabProps) => {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-5">
       {speakers.map((speaker) => {
@@ -40,6 +41,13 @@ const SpeakersTab = ({ speakers, trackCountsBySpeaker, onSpeakerClick, speakerIm
               aria-hidden="true"
               className="absolute left-0 top-0 h-[3px] w-12 bg-gradient-to-r from-gold-deep to-gold transition-all duration-500 group-hover:w-full"
             />
+
+            {speakersWithAudio.has(speaker.id) && (
+              <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold shadow-md ring-1 ring-gold/40">
+                <Headphones className="h-3 w-3" aria-hidden="true" />
+                Audio
+              </span>
+            )}
 
             <div className="relative flex h-full flex-col">
               <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[hsl(212_55%_30%)] to-[hsl(214_50%_14%)] text-sm font-bold tracking-wide text-gold shadow-md ring-2 ring-gold/40 ring-offset-2 ring-offset-white">
