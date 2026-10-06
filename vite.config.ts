@@ -45,6 +45,8 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
   },
+  /** Pre-bundling breaks ffmpeg.wasm's `new URL("./worker.js", import.meta.url)` worker. */
+  optimizeDeps: { exclude: ["@ffmpeg/ffmpeg", "@ffmpeg/util"] },
   plugins: [
     react(),
     libraryFileSizes(),
@@ -73,7 +75,7 @@ export default defineConfig(({ mode }) => ({
           "icons/apple-touch-icon.png",
         ],
         /** Stale HTML traps installed apps on old builds; backdrop WebPs are only a fallback for browsers without AVIF; no italic text uses Latin Extended yet. */
-        globIgnores: ["**/*.html", "images/backdrop*.webp", "fonts/*-ext-italic.woff2"],
+        globIgnores: ["**/*.html", "admin/**", "images/backdrop*.webp", "fonts/*-ext-italic.woff2"],
         /** Function matchers also see cross-origin URLs, so the poster and PDF rules cover files on B2 (`/library/...`). */
         runtimeCaching: [
           {
@@ -99,9 +101,10 @@ export default defineConfig(({ mode }) => ({
               url.pathname.startsWith("/fonts/"),
             handler: "StaleWhileRevalidate",
             options: {
-              cacheName: "images",
+              /** Opaque (status 0) poster copies would be served to the admin page's CORS requests and fail there. */
+              cacheName: "images-cors",
               expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 30 },
-              cacheableResponse: { statuses: [0, 200] },
+              cacheableResponse: { statuses: [200] },
             },
           },
           {

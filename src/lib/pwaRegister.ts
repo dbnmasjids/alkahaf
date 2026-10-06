@@ -110,6 +110,9 @@ window.addEventListener("vite:preloadError", (event) => {
 });
 
 if ("serviceWorker" in navigator) {
+  /** Old poster cache full of opaque copies; the worker now uses `images-cors`. */
+  void caches?.delete("images").catch(() => {});
+
   void import("virtual:pwa-register").then(({ registerSW }) => {
     applyUpdate = registerSW({
       immediate: true,

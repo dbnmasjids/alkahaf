@@ -21,6 +21,8 @@ const AudioLibrary = lazy(pageImports.audio);
 const WelfareProjects = lazy(pageImports.welfare);
 const Notices = lazy(pageImports.notices);
 const NotFound = lazy(pageImports.notFound);
+/** Admin tool: left out of `pageImports` so visitors never prefetch it. */
+const AudioConverter = lazy(() => import("@/pages/AudioConverter"));
 
 const popupImports = [() => import("@/components/notices/NoticePosterDialog"), () => import("@/components/pwa/PwaInstallCard")];
 
@@ -60,6 +62,7 @@ const App = () => {
             <Route path="/audio-library" element={<AudioLibrary />} />
             <Route path="/notices" element={<Notices />} />
             <Route path="/welfare-projects" element={<WelfareProjects />} />
+            <Route path="/tools/audio-converter" element={<AudioConverter />} />
             <Route path="/admin" element={<AdminRedirect />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

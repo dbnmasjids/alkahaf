@@ -7,12 +7,14 @@
 app_title: Al Kaḥaf Admin
 site_url: https://alkahafpublications.org
 logo:
-  src: /icons/icon-512.png
+  src: /images/logo.webp
 
 backend:
   name: github
   repo: dbnmasjids/alkahaf
   branch: main
+  # "Sign In with GitHub" needs an OAuth server, which isn't set up.
+  auth_methods: [token]
 
 media_folder: /public/library/uploads
 public_folder: /library/uploads
@@ -118,11 +120,11 @@ collections:
     label: Audio Lectures
     label_singular: Lecture
     icon: headphones
-    description: Lectures in the Audio Library, shown in this order. Add the speaker first under Speakers.
+    description: Lectures in the Audio Library, shown in this order. Add the speaker first under Speakers. Adding the audio file fills in Title and Length from the file.
     file: /src/content/audio.json
     identifier_field: title
     fields:
-      - { name: title, label: Title, widget: string }
+      - { name: title, label: Title, widget: string, hint: "Filled in from the audio file's title tag (or its file name) if left empty. Adjust as needed." }
       - name: speaker
         label: Speaker
         widget: relation
@@ -135,7 +137,7 @@ collections:
         widget: file
         required: false
         accept: .mp3,.m4a,audio/mpeg,audio/mp4
-        hint: MP3 or M4A, up to 95 MB. Speech sounds fine at 32 to 64 kbps, which keeps files small.
+        hint: "MP3 or M4A, up to 95 MB. Run lectures through the [audio converter](/tools/audio-converter) first (MP3, 32 kbps, stereo, 44.1 kHz) to keep files small."
         media_libraries:
           all: { max_file_size: 99614720 } # 95 MB
           default: false
@@ -143,9 +145,9 @@ collections:
       - name: duration
         label: Length
         widget: string
-        hint: Minutes and seconds, for example 49:50 or 1:02:15
+        hint: Filled in from the audio file. Minutes and seconds, for example 49:50 or 1:02:15
         pattern: ['^(\d{1,2}:)?\d{1,2}:\d{2}$', "Use minutes:seconds, for example 49:50"]
-      - { name: topic, label: Topic, widget: string, hint: "For example: Family, Tafsir, Hadith" }
+      - { name: topic, label: Theme, widget: string, hint: "For example: Family, Tafsir, Hadith" }
       - { name: description, label: Short description, widget: text }
 
   - name: speakers

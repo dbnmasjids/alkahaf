@@ -35,6 +35,7 @@ A file-by-file guide to the Al Kaḥaf Publications site: what each file does, w
 | `/welfare-projects` | `src/pages/WelfareProjects.tsx` | Welfare projects with progress bars |
 | `/notices` | `src/pages/Notices.tsx` | Notices carousel on its own page |
 | `/admin/` | `public/admin/index.html` | Admin page (not part of the React app) |
+| `/tools/audio-converter` | `src/pages/AudioConverter.tsx` | Admin tool (unlisted, `noindex`): converts any audio or video file to MP3, 32 kbps, stereo, 44.1 kHz in the browser. Linked from the Audio file hint in the admin page |
 | anything else | `src/pages/NotFound.tsx` | 404 page, marked `noindex` |
 
 The homepage loads with the app; the other pages are split into their own chunks and prefetched when the browser is idle (`src/App.tsx`). The footer copyright line links to `/admin/`.
@@ -61,7 +62,8 @@ The homepage loads with the app; the other pages are split into their own chunks
 
 | Path | Purpose |
 | --- | --- |
-| `admin/index.html` | Admin gate: cave backdrop, grid-line effects and a date access code (today as DDMM). Once the code is entered it loads Sveltia CMS (pinned `@sveltia/cms@0.229` from unpkg). The unlock is saved as today's date (`alkahaf:admin-gate`, in `sessionStorage`, or `localStorage` with "Remember until midnight") and only counts on that date, so the code is asked again after midnight |
+| `admin/index.html` | Admin gate: cave backdrop, grid-line effects and a date access code (today as DDMM). Once the code is entered it loads Sveltia CMS (pinned `@sveltia/cms@0.229` from unpkg). The unlock is saved as today's date (`alkahaf:admin-gate`, in `sessionStorage`, or `localStorage` with "Remember until midnight") and only counts on that date, so the code is asked again after midnight. It also restyles Sveltia's own sign-in screen and token dialog to match (CSS keyed to Sveltia 0.229's markup; re-check when the CMS version changes) |
+| `admin/audio-autofill.js` | Loaded with the CMS. In the Audio Lectures editor, a new audio file (uploaded or picked from B2) fills in Length from its duration and, if Title is empty, Title from the MP3/M4A title tag or the file name. Relies on Sveltia's `[data-key-path]` field markup, so re-check it when the pinned CMS version changes |
 | `admin/config.yml` | CMS settings: GitHub backend (`dbnmasjids/alkahaf`, `main`), B2 media library, and one collection per JSON file, with the fields, hints and upload size limits |
 | `fonts/` | Self-hosted Fraunces (headings) and Inter (body), Latin and Latin Extended (for "ḥ"), with their OFL licences |
 | `icons/` | App icons for install and home screen (192, 512, 512 maskable, Apple 180) |
@@ -71,7 +73,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `images/favicon.png`, `favicon.ico` | Browser tab icons |
 | `images/og-image.jpg` | Preview image for social media links |
 | `site.webmanifest` | App install name, colours and icons |
-| `robots.txt` | Allows everything except `/admin/` |
+| `robots.txt` | Allows everything except `/admin/` and `/tools/` |
 | `_headers`, `_redirects` | Netlify / Cloudflare Pages: cache and security headers, SPA fallback |
 | `.htaccess` | Apache hosts: SPA fallback, cache and security headers |
 
@@ -94,7 +96,7 @@ Each file is a JSON array, and each array order is the order shown on the site.
 | --- | --- | --- | --- |
 | `articles.json` | Articles | `title`, `pdfFile`, `excerpt`, `category`, `readMinutes?`, `publishDate?`, `author?` | `library/articles/` |
 | `ebooks.json` | E-books | `title`, `pdfFile`, `description`, `category`, `pages?`, `author?` | `library/ebooks/` |
-| `audio.json` | Audio Lectures | `title`, `speaker` (must match a speaker name), `audioFileUrl?`, `duration`, `topic`, `description` | `library/audios/` |
+| `audio.json` | Audio Lectures | `title`, `speaker` (must match a speaker name), `audioFileUrl?`, `duration`, `topic` (labelled "Theme" in the admin), `description` | `library/audios/` |
 | `speakers.json` | Speakers | `name`, `specialty`, `color?` (`slate`, `stone`, `neutral`, `gray`, `zinc`) | none |
 | `notices.json` | Notices & Posters | `title`, `poster_url`, `description?`, `source?`, `notice_type`, `event_date?`, `is_active` | `library/posters/` |
 | `welfare.json` | Welfare Projects | `title`, `description`, `location`, `raised`, `target`, `supporters` | none |
@@ -121,6 +123,7 @@ Each file is a JSON array, and each array order is the order shown on the site.
 | `Index.tsx` | Homepage: intro curtain (first visit per session), hero, summary cards, notices, newsletter, counters, footer |
 | `IslamicInsights.tsx`, `AudioLibrary.tsx`, `WelfareProjects.tsx`, `Notices.tsx` | Thin wrappers that put a section component inside `SectionPageLayout` |
 | `NotFound.tsx` | 404 page with section links |
+| `AudioConverter.tsx` | Audio converter page: pick or drop a file, optional title and speaker tags, progress with Cancel, preview and Download MP3 |
 
 ### `components/`
 
@@ -175,6 +178,7 @@ Each file is a JSON array, and each array order is the order shown on the site.
 | File | Purpose |
 | --- | --- |
 | `files.ts` | Open a file in a new tab, or download it. B2 files are fetched as a blob first (bypassing the browser cache), because browsers ignore `download` on links to another site |
+| `convertAudio.ts` | ffmpeg.wasm conversion for the audio converter. The engine (`@ffmpeg/core`, about 31 MB) loads from unpkg the first time it is used, never on public pages |
 | `pwaRegister.ts` | Registers the service worker, checks for updates every 60 seconds and when the tab regains focus, applies new builds automatically, and recovers from missing code chunks after a deploy |
 | `styles.ts` | Shared class strings: `goldGlowButton`, `premiumCard`, `cardAccentLine` |
 | `intro.ts` | Decides whether the homepage intro plays (once per session, never with reduced motion) |
@@ -215,7 +219,8 @@ Configured in `vite.config.ts` and applied by `src/lib/pwaRegister.ts`:
 
 - **Precached on install:** JS, CSS, fonts, logo, icons and AVIF backdrops.
 - **HTML:** network first, with a 3-second timeout before the cached copy is used; never precached, so installed apps don't get stuck on old builds.
-- **Posters and backdrops:** stale-while-revalidate for 30 days, so a replaced poster shows from the second visit.
+- **Posters and backdrops:** stale-while-revalidate for 30 days (cache `images-cors`), so a replaced poster shows from the second visit.
+- **Posters load with CORS** (`posterImageProps` in `src/lib/files.ts`). B2 sends no `Vary: Origin` on plain requests, so a plain cached copy would blank the admin page's poster thumbnails. If a plain copy is already cached, the image retries without CORS.
 - **PDFs:** network first, falling back to the cache when offline (last 12, 30 days).
 - **Audio:** always streamed, never cached.
 - **New deploys:** detected within a minute; the page shows the update pill and reloads itself.

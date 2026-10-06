@@ -26,6 +26,7 @@ Content is managed at [/admin/](https://alkahafpublications.org/admin/) (also re
 - **Sign in:** choose "Sign In Using Access Token" and follow its link to create a GitHub fine-grained token for `dbnmasjids/alkahaf` with Contents read and write. The GitHub account needs write access to the repo. "Sign In with GitHub" needs an OAuth server, which isn't set up.
 - **Uploads:** the first upload asks for the B2 Application Key (the secret half). Sveltia keeps it in that browser only; it is never stored in the repo.
 - **Locally:** with `npm run dev` running, open `/admin/index.html` on the dev server in Chrome or Edge and choose "Work with Local Repository". Changes are written to your files, and you commit them yourself.
+- **Audio:** convert lectures first at [/tools/audio-converter](https://alkahafpublications.org/tools/audio-converter) (MP3, 32 kbps, stereo, 44.1 kHz; runs in the browser, nothing is uploaded). Adding the file in Audio Lectures then fills in Title and Length.
 - **Settings:** fields, upload folders and size limits are in `public/admin/config.yml`.
 - After someone edits through the admin page, pull before working locally.
 

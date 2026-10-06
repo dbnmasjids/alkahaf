@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { Notice } from "@/data/siteContent";
+import { posterImageProps } from "@/lib/files";
 
 interface NoticePosterDialogProps {
   notice: Notice | null;
@@ -13,7 +14,7 @@ const NoticePosterDialog = ({ notice, onClose }: NoticePosterDialogProps) => (
         <>
           <DialogTitle className="sr-only">{notice.title}</DialogTitle>
           <DialogDescription className="sr-only">{notice.description ?? `${notice.title} poster`}</DialogDescription>
-          <img src={notice.poster_url} alt={`${notice.title} poster`} className="max-h-[90vh] w-full rounded-lg object-contain" />
+          <img {...posterImageProps} src={notice.poster_url} alt={`${notice.title} poster`} className="max-h-[90vh] w-full rounded-lg object-contain" />
         </>
       )}
     </DialogContent>
