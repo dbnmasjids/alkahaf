@@ -1,5 +1,5 @@
 import { Bell } from "lucide-react";
-import NoticesSection from "@/components/NoticesSection";
+import NoticesSection from "@/components/notices/NoticesSection";
 import SectionPageLayout from "@/components/layout/SectionPageLayout";
 
 const Notices = () => {

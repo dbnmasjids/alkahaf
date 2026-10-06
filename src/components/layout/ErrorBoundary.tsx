@@ -1,6 +1,6 @@
 import { Component, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { isChunkLoadError, recoverFromChunkError } from "@/pwaRegister";
+import { isChunkLoadError, recoverFromChunkError } from "@/lib/pwaRegister";
 
 interface Props {
   children: ReactNode;

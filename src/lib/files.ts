@@ -1,4 +1,5 @@
-export const getFileNameFromPath = (path: string) => path.split("/").pop() || "document";
+/** Opening and downloading the PDFs, audio and posters linked from `src/content/`. */
+const getFileNameFromPath = (path: string) => path.split("/").pop() || "document";
 
 const toEncodedAssetUrl = (path: string) => encodeURI(path);
 
@@ -13,7 +14,8 @@ export const openFileInNewTab = (path: string) => {
 const toDownloadHref = async (url: URL) => {
   if (url.origin === window.location.origin) return { href: url.href, isBlob: false };
   try {
-    const response = await fetch(url);
+    /** B2 sends no `Vary: Origin` on plain requests, so a copy cached by a viewed PDF or the audio player would fail CORS. */
+    const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return { href: URL.createObjectURL(await response.blob()), isBlob: true };
   } catch {

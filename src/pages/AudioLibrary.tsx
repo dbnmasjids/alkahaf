@@ -1,5 +1,5 @@
 import { Headphones } from "lucide-react";
-import AudioSection from "@/components/AudioSection/AudioSection";
+import AudioSection from "@/components/audio/AudioSection";
 import SectionPageLayout from "@/components/layout/SectionPageLayout";
 
 const AudioLibrary = () => {

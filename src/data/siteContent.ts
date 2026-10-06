@@ -61,6 +61,7 @@ interface NoticeEntry {
   is_active?: boolean;
 }
 
+/** Amounts are US dollars ($), never kwacha. */
 interface WelfareEntry {
   title: string;
   description?: string;
@@ -237,7 +238,7 @@ export const siteStats = {
 };
 
 // Not tracked in code; update from site analytics.
-const totalVisits = 25000;
+const totalVisits = 1000;
 
 export const impactStats = [
   { key: "articles", label: "Articles", value: articles.length, suffix: "" },

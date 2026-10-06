@@ -5,16 +5,16 @@ import ContentCard from "./ContentCard";
 
 interface ArticlesTabProps {
   articles: Article[];
-  onViewPDF: (pdfPath: string) => void;
+  onViewPDF: (article: Article) => void;
 }
 
 const ArticlesTab = ({ articles, onViewPDF }: ArticlesTabProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {articles.map((article, index) => (
+      {articles.map((article) => (
         <ContentCard
           key={article.id}
-          index={index}
+          index={article.id - 1}
           category={article.category}
           title={article.title}
           description={article.excerpt}
@@ -35,7 +35,7 @@ const ArticlesTab = ({ articles, onViewPDF }: ArticlesTabProps) => {
           actions={
             <Button
               className="w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90"
-              onClick={() => onViewPDF(article.pdfFile)}
+              onClick={() => onViewPDF(article)}
             >
               <BookOpen className="mr-2 h-4 w-4 text-gold" />
               Read Article

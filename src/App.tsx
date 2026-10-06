@@ -1,19 +1,19 @@
 import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ErrorBoundary from "./components/ErrorBoundary";
-import LoadingSpinner from "./components/LoadingSpinner";
-import PwaInstallFab from "./components/PwaInstallFab";
-import PwaUpdateToast from "./components/PwaUpdateToast";
-import ScrollManager from "./components/ScrollManager";
-import SkipLink from "./components/SkipLink";
-import Index from "./pages/Index";
+import ErrorBoundary from "@/components/layout/ErrorBoundary";
+import LoadingSpinner from "@/components/layout/LoadingSpinner";
+import PwaInstallFab from "@/components/pwa/PwaInstallFab";
+import PwaUpdateToast from "@/components/pwa/PwaUpdateToast";
+import ScrollManager from "@/components/layout/ScrollManager";
+import SkipLink from "@/components/layout/SkipLink";
+import Index from "@/pages/Index";
 
 const pageImports = {
-  insights: () => import("./pages/IslamicInsights"),
-  audio: () => import("./pages/AudioLibrary"),
-  welfare: () => import("./pages/WelfareProjects"),
-  notices: () => import("./pages/Notices"),
-  notFound: () => import("./pages/NotFound"),
+  insights: () => import("@/pages/IslamicInsights"),
+  audio: () => import("@/pages/AudioLibrary"),
+  welfare: () => import("@/pages/WelfareProjects"),
+  notices: () => import("@/pages/Notices"),
+  notFound: () => import("@/pages/NotFound"),
 };
 
 const IslamicInsights = lazy(pageImports.insights);
@@ -22,7 +22,7 @@ const WelfareProjects = lazy(pageImports.welfare);
 const Notices = lazy(pageImports.notices);
 const NotFound = lazy(pageImports.notFound);
 
-const popupImports = [() => import("./components/NoticePosterDialog"), () => import("./components/PwaInstallCard")];
+const popupImports = [() => import("@/components/notices/NoticePosterDialog"), () => import("@/components/pwa/PwaInstallCard")];
 
 /** The admin page is a static file in `public/admin/`; send hosts that route `/admin` to the app over to it. */
 const AdminRedirect = () => {

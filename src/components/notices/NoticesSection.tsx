@@ -79,6 +79,15 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
     return () => window.clearInterval(interval);
   }, [nextSlide, openNotice, inView, hovered, focused, reduceMotion]);
 
+  /** Warm the cache for the next and previous posters so changing slide never shows a blank frame. */
+  useEffect(() => {
+    if (!inView || activeNotices.length < 2) return;
+    const count = activeNotices.length;
+    for (const offset of [1, -1]) {
+      new Image().src = activeNotices[(currentSlide + offset + count) % count].poster_url;
+    }
+  }, [currentSlide, inView]);
+
   const notice = activeNotices[currentSlide];
 
   return (

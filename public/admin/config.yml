@@ -169,13 +169,13 @@ collections:
     label: Welfare Projects
     label_singular: Project
     icon: volunteer_activism
-    description: Welfare projects, shown in this order. The progress bar is worked out from raised and target.
+    description: Welfare projects, shown in this order. Add a project with New Project. Amounts are in US dollars ($), not kwacha. The progress bar is worked out from raised and target.
     file: /src/content/welfare.json
     identifier_field: title
     fields:
       - { name: title, label: Title, widget: string }
       - { name: description, label: Short description, widget: text }
       - { name: location, label: Location, widget: string }
-      - { name: raised, label: Amount raised ($), widget: number, value_type: int, min: 0 }
-      - { name: target, label: Target amount ($), widget: number, value_type: int, min: 1 }
+      - { name: raised, label: Amount raised (US$), widget: number, value_type: int, min: 0, hint: "Whole US dollars, not kwacha. For example 18000" }
+      - { name: target, label: Target amount (US$), widget: number, value_type: int, min: 1, hint: "Whole US dollars, not kwacha. For example 25000" }
       - { name: supporters, label: Number of supporters, widget: number, value_type: int, min: 0 }

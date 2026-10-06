@@ -1,5 +1,5 @@
 import { Heart } from "lucide-react";
-import WelfareSection from "@/components/WelfareSection";
+import WelfareSection from "@/components/welfare/WelfareSection";
 import SectionPageLayout from "@/components/layout/SectionPageLayout";
 
 const WelfareProjects = () => {

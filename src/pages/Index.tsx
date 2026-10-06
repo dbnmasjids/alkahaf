@@ -1,15 +1,15 @@
 import { useCallback, useState } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { BookOpen, Headphones, Heart } from "lucide-react";
-import CinematicIntro from "@/components/CinematicIntro";
-import Navigation from "@/components/Navigation";
-import HeroSection from "@/components/HeroSection";
-import NoticesSection from "@/components/NoticesSection";
-import NewsletterSection from "@/components/NewsletterSection";
-import CounterSection from "@/components/CounterSection";
-import Footer from "@/components/Footer";
-import BackToTop from "@/components/BackToTop";
-import SummaryCard from "@/components/SummaryCard";
+import CinematicIntro from "@/components/home/CinematicIntro";
+import Navigation from "@/components/layout/Navigation";
+import HeroSection from "@/components/home/HeroSection";
+import NoticesSection from "@/components/notices/NoticesSection";
+import NewsletterSection from "@/components/home/NewsletterSection";
+import CounterSection from "@/components/home/CounterSection";
+import Footer from "@/components/layout/Footer";
+import BackToTop from "@/components/layout/BackToTop";
+import SummaryCard from "@/components/home/SummaryCard";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 import { siteStats } from "@/data/siteContent";
 import { shouldPlayIntro } from "@/lib/intro";
@@ -47,7 +47,7 @@ const summaryCards = [
     description: "Support our community welfare initiatives and help make a difference in people's lives through charitable projects.",
     stats: [
       { value: String(siteStats.activeProjects), label: "Active projects" },
-      { value: `$${siteStats.totalRaised.toLocaleString()}`, label: "Raised" },
+      { value: `$${siteStats.totalRaised.toLocaleString("en-US")}`, label: "Raised" },
     ],
     cta: "View projects",
     to: "/welfare-projects",

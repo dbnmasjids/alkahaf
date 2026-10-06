@@ -15,4 +15,8 @@
   <FilesMatch "\.woff2$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/admin/#">
+    Header set Cache-Control "no-cache"
+    Header set X-Robots-Tag "noindex"
+  </If>
 </IfModule>

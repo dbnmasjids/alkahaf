@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { onPwaNeedRefresh } from "@/pwaRegister";
+import { onPwaNeedRefresh } from "@/lib/pwaRegister";
 
 /** Shown while a new build is applied; `pwaRegister` always finishes with a reload. */
 const PwaUpdateToast = () => {

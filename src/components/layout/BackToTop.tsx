@@ -11,7 +11,9 @@ const BackToTop = () => {
   const wasAtBottom = useRef(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       setIsVisible(window.scrollY > 300);
 
       const atBottom =
@@ -21,9 +23,15 @@ const BackToTop = () => {
       }
       wasAtBottom.current = atBottom;
     };
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const scrollToTop = () => {

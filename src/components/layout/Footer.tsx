@@ -2,10 +2,10 @@ import { Suspense, lazy, useState } from "react";
 import { Link } from "react-router-dom";
 import { Instagram, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import type { FooterModalType } from "./FooterModals";
-
-const FooterModals = lazy(() => import("./FooterModals"));
 import { LOGO_IMAGE } from "@/data/assets";
 import { CONTACT_EMAIL, CONTACT_LOCATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, INSTAGRAM_URL } from "@/data/contact";
+
+const FooterModals = lazy(() => import("./FooterModals"));
 
 const bottomLinks: { type: FooterModalType; label: string }[] = [
   { type: "about", label: "About" },

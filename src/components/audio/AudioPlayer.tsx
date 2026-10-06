@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import DownloadButton from "@/components/shared/DownloadButton";
 import AudioWave from "./AudioWave";
 import CardWatermark from "./CardWatermark";
 import type { AudioTrack } from "@/data/siteContent";
@@ -12,15 +13,18 @@ const formatTime = (time: number) => {
   return `${minutes}:${seconds.toString().padStart(2, "0")}`;
 };
 
+export interface SpeakerTheme {
+  bg: string;
+  border: string;
+  badge: string;
+  text: string;
+}
+
 interface AudioPlayerProps {
   track: AudioTrack;
   isPlaying: boolean;
   onTogglePlay: () => void;
-  themeColors: {
-    bg: string;
-    border: string;
-    badge: string;
-  };
+  themeColors: SpeakerTheme;
 }
 
 const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlayerProps) => {
@@ -112,14 +116,23 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
         <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
           <Badge
             variant="outline"
-            className={`border-2 ${themeColors.border} ${themeColors.badge.replace("bg-", "text-")} bg-transparent w-fit`}
+            className={`border-2 ${themeColors.border} ${themeColors.text} bg-transparent w-fit`}
           >
             {track.speaker}
           </Badge>
           <Badge className={`${themeColors.badge} text-white border-2 ${themeColors.border} w-fit`}>
             {track.topic}
           </Badge>
-          {!hasAudioSource && (
+          {track.audioFileUrl ? (
+            <DownloadButton
+              file={track.audioFileUrl}
+              variant="outline"
+              size="sm"
+              className="h-8 w-fit rounded-full border-gold/50 bg-white/70 px-3 text-xs font-semibold text-foreground hover:border-gold hover:bg-white sm:ml-auto"
+              iconClassName="text-gold-deep"
+              aria-label={`Download ${track.title}`}
+            />
+          ) : (
             <Badge variant="secondary" className="w-fit">
               Audio link coming soon
             </Badge>

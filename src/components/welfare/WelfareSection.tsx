@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Grid3X3, Info, List, TrendingUp } from "lucide-react";
+import { Grid3X3, HandHeart, List, TrendingUp } from "lucide-react";
+import { CONTACT_EMAIL } from "@/data/contact";
 import { welfareProjects } from "@/data/siteContent";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -27,10 +28,15 @@ const ProgressBar = ({ progress }: { progress: number }) => (
   </div>
 );
 
-const ViewDetailsButton = ({ className = "" }: { className?: string }) => (
-  <Button className={`bg-gradient-accent font-semibold text-white ${className}`}>
-    <Info className="mr-2 h-4 w-4" />
-    View Details
+const supportHref = (title: string) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Supporting: ${title}`)}`;
+
+const SupportButton = ({ title, className = "" }: { title: string; className?: string }) => (
+  <Button asChild className={`bg-gradient-accent font-semibold text-white ${className}`}>
+    <a href={supportHref(title)}>
+      <HandHeart className="mr-2 h-4 w-4" aria-hidden="true" />
+      Support this project
+    </a>
   </Button>
 );
 
@@ -81,7 +87,7 @@ const WelfareSection = () => {
                   <ProgressBar progress={project.progress} />
                 </div>
 
-                <ViewDetailsButton className="w-full" />
+                <SupportButton title={project.title} className="w-full" />
               </CardContent>
             </Card>
           ))}
@@ -109,7 +115,7 @@ const WelfareSection = () => {
                       <div className="flex-1">
                         <ProgressBar progress={project.progress} />
                       </div>
-                      <ViewDetailsButton className="w-full sm:w-auto" />
+                      <SupportButton title={project.title} className="w-full sm:w-auto" />
                     </div>
                   </div>
                 </div>

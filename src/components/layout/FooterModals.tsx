@@ -55,12 +55,12 @@ const guideTabs: { value: string; label: string; items: GuideItem[] }[] = [
       {
         icon: BookOpen,
         title: "Islamic Insights",
-        body: "The Articles tab has short reads; tap Read Article to open one in the viewer. The Publications tab has full e-books to read online or download as PDF.",
+        body: "Search by title, author or topic at the top of the page. The Articles tab has short reads; tap Read Article to open one in the viewer. The Publications tab has full e-books: Preview opens one in a new tab, Download saves the PDF.",
       },
       {
         icon: Headphones,
         title: "Audio Library",
-        body: "Browse lectures by speaker or by title. Recordings are still being added, so some show “Audio link coming soon”.",
+        body: "Browse lectures by speaker or by title, play them here or download them to listen offline. Recordings are still being added, so some show “Audio link coming soon”.",
       },
       {
         icon: Menu,

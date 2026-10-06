@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import type { AudioTrack, Speaker } from "@/data/siteContent";
-import AudioPlayer from "./AudioPlayer";
+import AudioPlayer, { type SpeakerTheme } from "./AudioPlayer";
 
 interface TracksTabProps {
   selectedSpeaker: Speaker | null;
@@ -10,16 +10,13 @@ interface TracksTabProps {
   onTrackPlay: (trackId: number | null) => void;
 }
 
-const getSpeakerThemeColors = (speakerColor?: string) => {
-  const colorMap: Record<string, { bg: string; border: string; badge: string }> = {
-    slate: { bg: "bg-slate-50/90", border: "border-slate-400", badge: "bg-slate-700" },
-    stone: { bg: "bg-stone-50/90", border: "border-stone-400", badge: "bg-stone-700" },
-    neutral: { bg: "bg-neutral-50/90", border: "border-neutral-400", badge: "bg-neutral-700" },
-    gray: { bg: "bg-gray-50/90", border: "border-gray-400", badge: "bg-gray-700" },
-    zinc: { bg: "bg-zinc-50/90", border: "border-zinc-400", badge: "bg-zinc-700" },
-  };
-
-  return colorMap[speakerColor || "slate"] || colorMap.slate;
+/** Full class names only: Tailwind can't see classes assembled at runtime. */
+const speakerThemes: Record<Speaker["color"], SpeakerTheme> = {
+  slate: { bg: "bg-slate-50/90", border: "border-slate-400", badge: "bg-slate-700", text: "text-slate-700" },
+  stone: { bg: "bg-stone-50/90", border: "border-stone-400", badge: "bg-stone-700", text: "text-stone-700" },
+  neutral: { bg: "bg-neutral-50/90", border: "border-neutral-400", badge: "bg-neutral-700", text: "text-neutral-700" },
+  gray: { bg: "bg-gray-50/90", border: "border-gray-400", badge: "bg-gray-700", text: "text-gray-700" },
+  zinc: { bg: "bg-zinc-50/90", border: "border-zinc-400", badge: "bg-zinc-700", text: "text-zinc-700" },
 };
 
 const TracksTab = ({
@@ -29,7 +26,7 @@ const TracksTab = ({
   onBackToSpeakers,
   onTrackPlay,
 }: TracksTabProps) => {
-  const themeColors = getSpeakerThemeColors(selectedSpeaker?.color);
+  const themeColors = speakerThemes[selectedSpeaker?.color ?? "slate"];
 
   return (
     <>

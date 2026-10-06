@@ -1,5 +1,5 @@
 import { BookOpen } from "lucide-react";
-import ArticlesPublications from "@/components/ArticlesPublications/ArticlesPublications";
+import ArticlesPublications from "@/components/library/ArticlesPublications";
 import SectionPageLayout from "@/components/layout/SectionPageLayout";
 
 const IslamicInsights = () => {
