@@ -37,10 +37,18 @@ const AudioConverter = () => {
   const [artist, setArtist] = useState("");
   const [dragging, setDragging] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  /** Bumped on cancel so a run that finishes or fails afterwards can't overwrite the screen. */
+  const runRef = useRef(0);
 
   const resultUrl = status.kind === "done" ? status.url : null;
   useEffect(() => () => void (resultUrl && URL.revokeObjectURL(resultUrl)), [resultUrl]);
-  useEffect(() => () => void cancelConversion(), []);
+  useEffect(
+    () => () => {
+      runRef.current += 1;
+      void cancelConversion();
+    },
+    [],
+  );
 
   const working = status.kind === "working";
 
@@ -58,26 +66,28 @@ const AudioConverter = () => {
 
   const convert = async () => {
     if (!file) return;
+    const run = ++runRef.current;
+    const isCurrent = () => run === runRef.current;
     setStatus({ kind: "working", stage: "loading", ratio: 0 });
     try {
       const blob = await convertToMp3(file, {
         title,
         artist,
-        onProgress: (stage, ratio) => setStatus({ kind: "working", stage, ratio }),
+        onProgress: (stage, ratio) => isCurrent() && setStatus({ kind: "working", stage, ratio }),
       });
-      setStatus({ kind: "done", url: URL.createObjectURL(blob), name: mp3FileName(file.name), size: blob.size });
+      if (isCurrent()) setStatus({ kind: "done", url: URL.createObjectURL(blob), name: mp3FileName(file.name), size: blob.size });
     } catch (error) {
-      setStatus((current) =>
-        current.kind === "idle"
-          ? current
-          : { kind: "error", message: error instanceof Error ? error.message : "This file could not be converted." },
-      );
+      if (isCurrent()) {
+        setStatus({ kind: "error", message: error instanceof Error ? error.message : "This file could not be converted." });
+      }
     }
   };
 
-  const cancel = async () => {
-    await cancelConversion();
+  /** The engine download can't be interrupted, so the screen resets now and the worker stops once it has loaded. */
+  const cancel = () => {
+    runRef.current += 1;
     setStatus({ kind: "idle" });
+    void cancelConversion();
   };
 
   const reset = () => {
@@ -162,7 +172,7 @@ const AudioConverter = () => {
                   <span className="flex-1">
                     {status.stage === "loading" ? "Downloading the converter (first time only, about 31 MB)" : "Converting"}… {percent}%
                   </span>
-                  <Button variant="ghost" size="sm" onClick={() => void cancel()}>
+                  <Button variant="ghost" size="sm" onClick={cancel}>
                     <X className="mr-1 h-4 w-4" aria-hidden="true" />
                     Cancel
                   </Button>

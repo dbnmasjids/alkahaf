@@ -184,7 +184,7 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
                         <button
                           key={item.id}
                           type="button"
-                          className="flex h-6 items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full"
+                          className="flex h-6 min-w-6 items-center justify-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full"
                           onClick={() => setCurrentSlide(index)}
                           aria-label={`Go to notice ${index + 1}: ${item.title}`}
                           aria-current={index === currentSlide ? "true" : undefined}

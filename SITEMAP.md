@@ -73,7 +73,8 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `images/favicon.png`, `favicon.ico` | Browser tab icons |
 | `images/og-image.jpg` | Preview image for social media links |
 | `site.webmanifest` | App install name, colours and icons |
-| `robots.txt` | Allows everything except `/admin/` and `/tools/` |
+| `robots.txt` | Allows everything except `/admin/` and `/tools/`, and points to `sitemap.xml` |
+| `sitemap.xml` | The five public pages for search engines; add a line here when a new public page is added |
 | `_headers`, `_redirects` | Netlify / Cloudflare Pages: cache and security headers, SPA fallback |
 | `.htaccess` | Apache hosts: SPA fallback, cache and security headers |
 

@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /tools/
+
+Sitemap: https://alkahafpublications.org/sitemap.xml
