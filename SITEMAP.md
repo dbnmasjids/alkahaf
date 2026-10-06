@@ -47,7 +47,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `README.md` | Setup, commands, admin page and B2 setup |
 | `SITEMAP.md` | This file |
 | `package.json`, `package-lock.json` | Dependencies and scripts (`dev`, `build`, `build:dev`, `preview`, `lint`) |
-| `index.html` | HTML shell: meta and social tags, font and backdrop preloads, theme colour |
+| `index.html` | HTML shell: meta and social tags, Organization and WebSite structured data (JSON-LD) for Google, font and backdrop preloads, theme colour |
 | `vite.config.ts` | Dev server, `@` → `src` alias, Lovable tagger (dev only), PWA and offline caching rules, and the `virtual:library-file-sizes` plugin that reads e-book PDF sizes from B2 at build time |
 | `tailwind.config.ts` | Theme colours (navy, gold, section colours), fonts, and the custom animations (`rise`, `ken-burns`, `tracking-in`, `draw-line`, `drop-in`, `intro-logo`, `fade-in`, `sheen`, `nudge`) |
 | `postcss.config.js` | Tailwind + Autoprefixer |
@@ -74,7 +74,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `images/og-image.jpg` | Preview image for social media links |
 | `site.webmanifest` | App install name, colours and icons |
 | `robots.txt` | Allows everything except `/admin/` and `/tools/`, and points to `sitemap.xml` |
-| `sitemap.xml` | The five public pages for search engines; add a line here when a new public page is added |
+| `sitemap.xml` | The five public pages for search engines, with `lastmod` dates; add a line here when a new public page is added, and bump `lastmod` after big content updates |
 | `_headers`, `_redirects` | Netlify / Cloudflare Pages: cache and security headers, SPA fallback |
 | `.htaccess` | Apache hosts: SPA fallback, cache and security headers |
 
@@ -171,7 +171,7 @@ Each file is a JSON array, and each array order is the order shown on the site.
 
 | File | Purpose |
 | --- | --- |
-| `usePageTitle.ts` | Sets the browser tab title per page ("Audio Library – Al Kaḥaf Publications"); used by `pages/Index.tsx` and `SectionPageLayout` |
+| `usePageMeta.ts` | Sets each page's title ("Audio Library – Al Kaḥaf Publications"), meta description, canonical link and og/twitter title, description and URL; used by `pages/Index.tsx` and `SectionPageLayout` (pages pass `description`). `index.html` deliberately has no canonical: every route serves that file |
 | `usePwaInstall.ts` | Install prompt state: visit counting, reminder schedule (visits 1 and 5, then every 5), snooze and opt-out |
 
 ### `lib/`
@@ -242,7 +242,7 @@ Browser storage keys: `alkahaf-intro-seen` (session), `alkahaf:chunk-reload-at` 
 | Admin fields, upload folders and size limits | `public/admin/config.yml` |
 | Admin access-code screen | `public/admin/index.html` |
 | Colours | `src/index.css` (variables) and `tailwind.config.ts` |
-| SEO and social preview text | `index.html` |
+| SEO and social preview text | `index.html` (site-wide defaults, structured data); per-page descriptions in each `pages/*.tsx` |
 | App name and icons | `public/site.webmanifest`, `public/icons/` |
 | Offline caching | `workbox` in `vite.config.ts` |
 | Cache or security headers | `vercel.json`, `public/_headers` and `public/.htaccess` (one per host type; keep them in step). No `X-Frame-Options` or CSP on purpose: they would block the Lovable editor preview and the CMS script from unpkg |

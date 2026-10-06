@@ -5,23 +5,25 @@ import PageBackdrop from "./PageBackdrop";
 import { sections } from "@/data/sections";
 import { goldGlowButton } from "@/lib/styles";
 import { getOrigin } from "@/lib/navMemory";
-import { usePageTitle } from "@/hooks/usePageTitle";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { cn } from "@/lib/utils";
 
 interface SectionPageLayoutProps {
   icon: LucideIcon;
   title: string;
   subtitle: string;
+  /** Search-result and link-preview summary for this page. */
+  description?: string;
   iconClassName: string;
   /** Wrap the content in a light frosted panel; turn off for content already styled for the photo. */
   framed?: boolean;
   children: ReactNode;
 }
 
-const SectionPageLayout = ({ icon: Icon, title, subtitle, iconClassName, framed = true, children }: SectionPageLayoutProps) => {
+const SectionPageLayout = ({ icon: Icon, title, subtitle, description, iconClassName, framed = true, children }: SectionPageLayoutProps) => {
   const { pathname, key } = useLocation();
   const navigate = useNavigate();
-  usePageTitle(title);
+  usePageMeta({ title, description });
 
   /** Opened straight from the homepage: step back to the exact spot. Otherwise open home fresh. */
   const handleBack = (event: MouseEvent<HTMLAnchorElement>) => {

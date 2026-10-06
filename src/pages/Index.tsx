@@ -14,7 +14,7 @@ import PageBackdrop from "@/components/layout/PageBackdrop";
 import { siteStats } from "@/data/siteContent";
 import { shouldPlayIntro } from "@/lib/intro";
 import { getScrollPosition } from "@/lib/navMemory";
-import { usePageTitle } from "@/hooks/usePageTitle";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const summaryCards = [
   {
@@ -64,7 +64,7 @@ const Index = () => {
   const [revealed, setRevealed] = useState(!playIntro);
   const reveal = useCallback(() => setRevealed(true), []);
   const animateEntrance = revealed && !returning;
-  usePageTitle();
+  usePageMeta();
 
   return (
     <div className="relative isolate min-h-screen">

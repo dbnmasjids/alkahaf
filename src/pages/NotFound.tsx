@@ -15,6 +15,7 @@ const useNotFoundMeta = () => {
     const previousRobots = robots?.content;
     document.title = TITLE;
     robots?.setAttribute("content", "noindex, follow");
+    document.head.querySelector('link[rel="canonical"]')?.remove();
     return () => {
       document.title = previousTitle;
       if (robots && previousRobots) robots.setAttribute("content", previousRobots);

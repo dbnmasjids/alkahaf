@@ -20,12 +20,11 @@
     <meta name="description" content="Wisdom for the Mind, Light for the Soul. Providing authentic Islamic knowledge and fostering community growth in Zambia and beyond. Access Islamic articles, ebooks, audio lectures, and support welfare projects." />
     <meta name="keywords" content="Islamic publications, Islamic articles, Islamic ebooks, Islamic audio, Zambia Islam, Islamic knowledge, Quran studies, Hadith, Islamic welfare, Al Kahaf, Muslim community Lusaka" />
     <meta name="author" content="Al Kaḥaf Publications" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://alkahafpublications.org/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- Canonical link and og:url are set per page by usePageMeta: every route serves this file. -->
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://alkahafpublications.org/" />
     <meta property="og:site_name" content="Al Kaḥaf Publications" />
     <meta property="og:title" content="Al Kaḥaf Publications - Wisdom for the Mind, Light for the Soul" />
     <meta property="og:description" content="Providing authentic Islamic knowledge and fostering community growth. Access Islamic articles, ebooks, audio lectures, and support welfare projects in Zambia." />
@@ -38,7 +37,6 @@
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://alkahafpublications.org/" />
     <meta name="twitter:title" content="Al Kaḥaf Publications - Wisdom for the Mind, Light for the Soul" />
     <meta name="twitter:description" content="Providing authentic Islamic knowledge and fostering community growth. Access Islamic articles, ebooks, audio lectures, and support welfare projects." />
     <meta name="twitter:image" content="https://alkahafpublications.org/images/og-image.jpg" />
@@ -57,7 +55,44 @@
     <meta name="geo.placename" content="Lusaka" />
     <meta name="geo.position" content="-15.4167;28.2833" />
     <meta name="ICBM" content="-15.4167, 28.2833" />
-    
+
+    <!-- Structured data: site name and organisation details for Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://alkahafpublications.org/#organization",
+            "name": "Al Kaḥaf Publications",
+            "alternateName": "Al Kahaf Publications",
+            "url": "https://alkahafpublications.org/",
+            "logo": "https://alkahafpublications.org/icons/icon-512.png",
+            "image": "https://alkahafpublications.org/images/og-image.jpg",
+            "description": "Authentic Islamic knowledge and community welfare in Zambia: Islamic articles, e-books, audio lectures and welfare projects.",
+            "slogan": "Wisdom for the Mind, Light for the Soul",
+            "email": "alkahafpublications@gmail.com",
+            "telephone": "+260777542408",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Lusaka",
+              "addressCountry": "ZM"
+            },
+            "areaServed": "Zambia",
+            "sameAs": ["https://www.instagram.com/al.kahafpublications/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://alkahafpublications.org/#website",
+            "url": "https://alkahafpublications.org/",
+            "name": "Al Kaḥaf Publications",
+            "alternateName": ["Al Kahaf Publications", "Al Kahaf"],
+            "inLanguage": "en",
+            "publisher": { "@id": "https://alkahafpublications.org/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
