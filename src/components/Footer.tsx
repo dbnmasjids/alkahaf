@@ -165,8 +165,10 @@ const Footer = () => {
                 loading="lazy"
               />
               <p className="border-l border-white/15 pl-3 text-left text-xs leading-snug text-primary-foreground/60 sm:text-sm">
-                © {new Date().getFullYear()} Al Kaḥaf Publications.{" "}
-                <span className="block sm:inline">All Rights Reserved.</span>
+                <a href="/admin/" rel="nofollow">
+                  © {new Date().getFullYear()} Al Kaḥaf Publications.{" "}
+                  <span className="block sm:inline">All Rights Reserved.</span>
+                </a>
               </p>
             </div>
           </div>
