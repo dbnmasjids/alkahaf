@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 #
 # Admin page for alkahafpublications.com, served at /admin/.
-# Every save commits to GitHub; the site shows the change after the next publish.
+# Text saves commit to GitHub; PDFs, audio and posters upload to the Backblaze B2 bucket.
+# The site shows the change after the next publish.
 
-app_title: Al Kaḥaf Admin
+app_title: Al Kaá¸¥af Admin
 site_url: https://alkahafpublications.com
 logo:
   src: /icons/icon-512.png
@@ -17,16 +18,21 @@ media_folder: /public/library/uploads
 public_folder: /library/uploads
 
 media_libraries:
-  default:
-    config:
-      slugify_filename: true
-      max_file_size: 15728640 # 15 MB
-      transformations:
-        raster_image:
-          format: webp
-          quality: 82
-          width: 1440
-          height: 2160
+  all:
+    slugify_filename: true
+    max_file_size: 15728640 # 15 MB
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1440
+        height: 2160
+  # The secret Application Key is never stored here; the CMS asks for it on first upload.
+  # Each upload field repeats `bucket` because field-level storage options must name it.
+  backblaze_b2:
+    access_key_id: 0037e0de8b728de0000000003
+    bucket: alkahaf
+    region: eu-central-003
 
 collections:
   - name: notices
@@ -43,8 +49,9 @@ collections:
         label: Poster image
         widget: image
         hint: JPG, PNG or WebP. Converted to WebP and resized automatically.
-        media_folder: /public/library/posters
-        public_folder: /library/posters
+        media_libraries:
+          default: false
+          backblaze_b2: { bucket: alkahaf, prefix: library/posters/ }
       - { name: description, label: Short description, widget: text, required: false }
       - { name: source, label: Source, widget: string, required: false, hint: "For example: Adapted from Subulus Salaam by Mujlisul Ulama" }
       - name: notice_type
@@ -75,12 +82,10 @@ collections:
         label: PDF
         widget: file
         accept: .pdf,application/pdf
-        media_folder: /public/library/articles
-        public_folder: /library/articles
         media_libraries:
-          default:
-            config:
-              max_file_size: 41943040 # 40 MB
+          all: { max_file_size: 41943040 } # 40 MB
+          default: false
+          backblaze_b2: { bucket: alkahaf, prefix: library/articles/ }
       - { name: excerpt, label: Short description, widget: text }
       - { name: category, label: Category, widget: string, hint: "For example: Spirituality, Finance, Ramadan" }
       - { name: readMinutes, label: Reading time (minutes), widget: number, value_type: int, min: 1, required: false }
@@ -100,12 +105,10 @@ collections:
         label: PDF
         widget: file
         accept: .pdf,application/pdf
-        media_folder: /public/library/ebooks
-        public_folder: /library/ebooks
         media_libraries:
-          default:
-            config:
-              max_file_size: 41943040 # 40 MB
+          all: { max_file_size: 41943040 } # 40 MB
+          default: false
+          backblaze_b2: { bucket: alkahaf, prefix: library/ebooks/ }
       - { name: description, label: Short description, widget: text }
       - { name: category, label: Category, widget: string, hint: "For example: Fiqh, Biography, Quran Studies" }
       - { name: pages, label: Number of pages, widget: number, value_type: int, min: 1, required: false }
@@ -133,12 +136,10 @@ collections:
         required: false
         accept: .mp3,.m4a,audio/mpeg,audio/mp4
         hint: MP3 or M4A, up to 95 MB. Speech sounds fine at 32 to 64 kbps, which keeps files small.
-        media_folder: /public/library/audios
-        public_folder: /library/audios
         media_libraries:
-          default:
-            config:
-              max_file_size: 99614720 # 95 MB
+          all: { max_file_size: 99614720 } # 95 MB
+          default: false
+          backblaze_b2: { bucket: alkahaf, prefix: library/audios/ }
       - name: duration
         label: Length
         widget: string

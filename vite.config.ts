@@ -5,11 +5,15 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
 
-/** Exposes the byte size of every file in `public/library` so e-book sizes never have to be typed in. */
+/**
+ * Exposes the byte size of every file in `public/library`, plus e-books linked from Backblaze B2,
+ * so e-book sizes never have to be typed in.
+ */
 const libraryFileSizes = (): Plugin => {
   const moduleId = "virtual:library-file-sizes";
   const resolvedId = `\0${moduleId}`;
   const publicDir = path.resolve(__dirname, "public");
+  const ebooksFile = path.resolve(__dirname, "src/content/ebooks.json");
   const listFiles = (dir: string): string[] =>
     fs.existsSync(dir)
       ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -18,18 +22,31 @@ const libraryFileSizes = (): Plugin => {
         })
       : [];
 
+  /** A size that can't be read is left out, and the e-book card simply shows no size. */
+  const remoteSize = async (url: string): Promise<[string, number] | null> => {
+    try {
+      const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(8000) });
+      const length = Number(response.headers.get("content-length"));
+      return response.ok && length > 0 ? [url, length] : null;
+    } catch {
+      return null;
+    }
+  };
+
   return {
     name: "library-file-sizes",
     resolveId: (id) => (id === moduleId ? resolvedId : undefined),
-    load(id) {
+    async load(id) {
       if (id !== resolvedId) return;
-      const sizes = Object.fromEntries(
-        listFiles(path.join(publicDir, "library")).map((file) => [
-          `/${path.relative(publicDir, file).split(path.sep).join("/")}`,
-          fs.statSync(file).size,
-        ]),
-      );
-      return `export default ${JSON.stringify(sizes)};`;
+      this.addWatchFile(ebooksFile);
+      const localSizes = listFiles(path.join(publicDir, "library")).map((file): [string, number] => [
+        `/${path.relative(publicDir, file).split(path.sep).join("/")}`,
+        fs.statSync(file).size,
+      ]);
+      const ebooks: { pdfFile?: string }[] = JSON.parse(fs.readFileSync(ebooksFile, "utf8"));
+      const remoteUrls = ebooks.map((ebook) => ebook.pdfFile ?? "").filter((url) => /^https?:\/\//.test(url));
+      const remoteSizes = (await Promise.all(remoteUrls.map(remoteSize))).filter((entry): entry is [string, number] => entry !== null);
+      return `export default ${JSON.stringify(Object.fromEntries([...localSizes, ...remoteSizes]))};`;
     },
   };
 };
@@ -69,6 +86,7 @@ export default defineConfig(({ mode }) => ({
         ],
         /** Stale HTML traps installed apps on old builds; backdrop WebPs are only a fallback for browsers without AVIF; no italic text uses Latin Extended yet. */
         globIgnores: ["**/*.html", "images/backdrop*.webp", "fonts/*-ext-italic.woff2"],
+        /** B2 uploads keep the same `/library/...` paths, so the poster and PDF rules match files on either host. */
         runtimeCaching: [
           {
             /** PDFs open via window.open and the admin page is its own HTML, so neither may land in the app's HTML cache. */

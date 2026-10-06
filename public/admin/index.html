@@ -4,10 +4,460 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0d1826" />
     <title>Al Kaḥaf Admin</title>
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="preload" as="font" href="/fonts/fraunces-latin.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="/fonts/inter-latin.woff2" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/fraunces-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/fraunces-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+      @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+
+      :root {
+        --navy: #0d1826;
+        --ink: #1b2636;
+        --gold: #d9a441;
+        --gold-bright: #f3d58a;
+        --gold-deep: #a8761f;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: var(--navy); }
+      body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+      /* ── Shell ─────────────────────────────────────────────────────────── */
+      .gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 2.5rem 1rem; }
+      .gate.is-exiting { animation: gate-out 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      @keyframes gate-out { to { opacity: 0; filter: blur(3px); } }
+      .layer { pointer-events: none; position: absolute; inset: 0; }
+
+      .cave {
+        background-color: var(--navy);
+        background-image: url("/images/backdrop-mobile.webp");
+        background-image: image-set(url("/images/backdrop-mobile.avif") type("image/avif"), url("/images/backdrop-mobile.webp") type("image/webp"));
+        background-size: cover; background-position: center;
+        animation: cave-drift 24s ease-out both;
+      }
+      @media (min-width: 768px) {
+        .cave {
+          background-image: url("/images/backdrop.webp");
+          background-image: image-set(url("/images/backdrop.avif") type("image/avif"), url("/images/backdrop.webp") type("image/webp"));
+        }
+      }
+      @keyframes cave-drift { from { transform: scale(1.1); } to { transform: scale(1); } }
+
+      .tint { background: linear-gradient(165deg, rgba(10, 20, 34, 0.5) 0%, rgba(13, 24, 38, 0.7) 45%, rgba(6, 12, 22, 0.9) 100%); }
+      .glows {
+        background:
+          radial-gradient(900px 520px at 12% 8%, rgba(255, 255, 255, 0.1), transparent 58%),
+          radial-gradient(780px 460px at 90% 90%, rgba(217, 164, 65, 0.22), transparent 55%),
+          radial-gradient(520px 340px at 50% 38%, rgba(243, 213, 138, 0.08), transparent 60%);
+      }
+
+      /* Grid lines: base, two scanning sweeps and a cursor glow, all masked to the 48px grid. */
+      .grid-base {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.7) 1px, transparent 1px);
+        background-size: 48px 48px;
+        animation: grid-breathe 7.5s ease-in-out infinite;
+      }
+      @keyframes grid-breathe { 0%, 100% { opacity: 0.08; } 50% { opacity: 0.13; } }
+      .grid-scan, .grid-scan-x, .grid-glow {
+        -webkit-mask-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+        mask-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+        -webkit-mask-size: 48px 48px; mask-size: 48px 48px;
+        background-repeat: no-repeat;
+      }
+      .grid-scan {
+        background-image: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.03) 40%, rgba(243, 213, 138, 0.2) 50%, rgba(255, 255, 255, 0.03) 60%, transparent 100%);
+        background-size: 100% 32%;
+        animation: scan-y 9s ease-in-out infinite;
+      }
+      @keyframes scan-y { from { background-position: 0 -30%; } to { background-position: 0 130%; } }
+      .grid-scan-x {
+        background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.03) 60%, transparent 100%);
+        background-size: 32% 100%;
+        animation: scan-x 11s ease-in-out infinite;
+      }
+      @keyframes scan-x { from { background-position: -30% 0; } to { background-position: 130% 0; } }
+      .grid-glow {
+        background: radial-gradient(460px circle at var(--glow-x, 50%) var(--glow-y, 45%), rgba(255, 244, 214, 0.8), rgba(217, 164, 65, 0.32) 36%, transparent 70%);
+        opacity: 0; transition: opacity 0.28s ease;
+      }
+      .grid-glow.is-active { opacity: 0.85; }
+
+      /* ── Loading ───────────────────────────────────────────────────────── */
+      .progress { position: fixed; inset: 0 0 auto; z-index: 120; height: 3px; background: rgba(13, 24, 38, 0.4); }
+      .progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-bright), var(--gold) 45%, var(--gold-deep)); box-shadow: 0 0 14px rgba(217, 164, 65, 0.6); }
+      .loading-pill {
+        position: fixed; left: 50%; bottom: 2.5rem; z-index: 120; transform: translateX(-50%);
+        border-radius: 999px; padding: 0.4rem 1rem; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #2b1d05; border: 1px solid rgba(168, 118, 31, 0.4);
+        box-shadow: 0 8px 24px rgba(217, 164, 65, 0.35); transition: opacity 220ms ease-out;
+      }
+      [hidden] { display: none !important; }
+
+      /* ── Content ───────────────────────────────────────────────────────── */
+      .panel { position: relative; width: 100%; max-width: 440px; transition: opacity 500ms ease-out, filter 500ms ease-out, transform 500ms ease-out; }
+      .gate.is-booting .panel { opacity: 0.45; filter: blur(1.5px); transform: scale(0.985); pointer-events: none; }
+      .gate.is-exiting .panel { opacity: 0.85; filter: none; transform: none; }
+
+      .brand { margin-bottom: 1.75rem; text-align: center; color: #fff; }
+      .brand img { display: block; width: 4.75rem; height: auto; margin: 0 auto; filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.55)); }
+      .eyebrow { margin: 1.25rem 0 0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3em; color: var(--gold); }
+      .brand h1 { margin: 0.5rem 0 0; font-family: Fraunces, Georgia, serif; font-optical-sizing: auto; font-size: 34px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.05; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4); }
+      .divider { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 0.85rem; }
+      .divider i { display: block; height: 1px; width: 2.5rem; }
+      .divider i:first-child { background: linear-gradient(90deg, transparent, rgba(217, 164, 65, 0.75)); }
+      .divider i:last-child { background: linear-gradient(270deg, transparent, rgba(217, 164, 65, 0.75)); }
+      .divider b { display: block; width: 6px; height: 6px; transform: rotate(45deg); background: var(--gold); }
+
+      .card {
+        position: relative; overflow: hidden; border-radius: 1.75rem; padding: 1.5rem;
+        background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(252, 249, 242, 0.84) 55%, rgba(255, 255, 255, 0.78) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(217, 164, 65, 0.18), 0 32px 80px -24px rgba(0, 0, 0, 0.7), 0 0 48px rgba(217, 164, 65, 0.14);
+        color: var(--ink);
+      }
+      .card::before { content: ""; position: absolute; inset: 0 2.5rem auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(217, 164, 65, 0.9), transparent); }
+      @media (min-width: 640px) { .card { padding: 1.75rem; } }
+      .card-eyebrow { margin: 0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold-deep); }
+      .card h2 { margin: 0.3rem 0 0; font-family: Fraunces, Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: -0.01em; }
+      .card-lead { margin: 0.35rem 0 0; font-size: 13px; line-height: 1.55; color: rgba(27, 38, 54, 0.7); }
+
+      .row { display: flex; align-items: center; justify-content: space-between; margin-top: 1.25rem; font-size: 11px; }
+      .row-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(27, 38, 54, 0.55); }
+      .row-count { font-variant-numeric: tabular-nums; color: rgba(27, 38, 54, 0.45); }
+
+      .slots { display: flex; justify-content: center; gap: 0.6rem; margin-top: 0.85rem; }
+      .slot { width: 2.6rem; height: 0.75rem; border-radius: 999px; border: 1px solid; transition: all 300ms ease-out; }
+      .slot:nth-child(1) { border-color: rgba(217, 164, 65, 0.4); background: rgba(217, 164, 65, 0.12); }
+      .slot:nth-child(2) { border-color: rgba(199, 134, 43, 0.35); background: rgba(199, 134, 43, 0.1); }
+      .slot:nth-child(3) { border-color: rgba(184, 154, 98, 0.4); background: rgba(184, 154, 98, 0.12); }
+      .slot:nth-child(4) { border-color: rgba(13, 24, 38, 0.25); background: rgba(13, 24, 38, 0.07); }
+      .slot.is-filled { border-color: transparent; transform: scale(1.05); }
+      .slot:nth-child(1).is-filled { background: linear-gradient(90deg, var(--gold-bright), var(--gold)); box-shadow: 0 4px 16px rgba(217, 164, 65, 0.5); }
+      .slot:nth-child(2).is-filled { background: linear-gradient(90deg, #f0b35a, #c7862b); box-shadow: 0 4px 16px rgba(199, 134, 43, 0.45); }
+      .slot:nth-child(3).is-filled { background: linear-gradient(90deg, #e9d9b5, #b89a62); box-shadow: 0 4px 16px rgba(184, 154, 98, 0.45); }
+      .slot:nth-child(4).is-filled { background: linear-gradient(90deg, #2a3f5c, var(--navy)); box-shadow: 0 4px 16px rgba(13, 24, 38, 0.45); }
+      .slots.is-error .slot.is-filled { background: #dc2626; box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4); }
+
+      .dial {
+        display: flex; gap: 0.45rem; margin-top: 1rem; padding: 0.6rem; border-radius: 1rem;
+        border: 1px solid rgba(27, 38, 54, 0.18);
+        background: linear-gradient(180deg, rgba(250, 246, 236, 0.95), rgba(242, 236, 222, 0.92));
+        box-shadow: 0 14px 40px rgba(13, 24, 38, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(13, 24, 38, 0.05);
+        transition: border-color 200ms, background 200ms;
+      }
+      .dial.is-error { border-color: rgba(220, 38, 38, 0.5); background: rgba(254, 242, 242, 0.9); }
+      .key {
+        position: relative; flex: 1 1 0; min-width: 0; height: 3rem; display: flex; align-items: center; justify-content: center;
+        border-radius: 0.6rem; border: 1px solid rgba(27, 38, 54, 0.16);
+        background: linear-gradient(180deg, #fff, #f7f2e6); color: var(--ink);
+        font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 500; letter-spacing: 0.06em;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 1px 2px rgba(13, 24, 38, 0.06);
+        cursor: pointer; transition: all 150ms ease-out;
+      }
+      .key::after { content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.5rem; height: 1px; background: var(--gold-bright); transform: scaleX(0); transition: transform 150ms; }
+      .key:hover:not(:disabled) { border-color: rgba(13, 24, 38, 0.5); background: linear-gradient(180deg, var(--navy), #1c2c44); color: var(--gold-bright); box-shadow: 0 8px 18px rgba(13, 24, 38, 0.25); }
+      .key:hover:not(:disabled)::after { transform: scaleX(1); }
+      .key:active:not(:disabled) { transform: translateY(1px) scale(0.98); box-shadow: inset 0 2px 5px rgba(13, 24, 38, 0.22); }
+      .key:disabled { opacity: 0.35; cursor: default; }
+      .key:focus-visible, .continue:focus-visible, .remember:focus-within { outline: 2px solid rgba(217, 164, 65, 0.6); outline-offset: 2px; }
+      .key.is-delete { flex: 0 0 3rem; color: var(--gold-deep); font-family: inherit; }
+      .key.is-delete:hover:not(:disabled) { border-color: rgba(217, 164, 65, 0.7); background: linear-gradient(180deg, #fff, #f7f2e6); color: #7a5413; box-shadow: 0 6px 14px rgba(217, 164, 65, 0.25); }
+      .key.is-delete:hover:not(:disabled)::after { transform: scaleX(0); }
+
+      .error { margin: 0.6rem 0 0; text-align: center; font-size: 12px; font-weight: 500; color: #b91c1c; }
+
+      .remember {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem;
+        padding: 0.65rem 0.8rem; border-radius: 0.8rem; border: 1px solid rgba(27, 38, 54, 0.2); background: rgba(255, 255, 255, 0.45);
+        font-size: 12.5px; font-weight: 500; color: var(--ink); cursor: pointer; transition: background 150ms, border-color 150ms;
+      }
+      .remember:hover { background: rgba(255, 255, 255, 0.65); border-color: rgba(27, 38, 54, 0.32); }
+      .remember input { position: absolute; opacity: 0; pointer-events: none; }
+      .switch { position: relative; flex: 0 0 auto; width: 2.1rem; height: 1.2rem; border-radius: 999px; background: rgba(27, 38, 54, 0.2); transition: background 200ms; }
+      .switch::after { content: ""; position: absolute; top: 0.15rem; left: 0.15rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 200ms; }
+      .remember input:checked + .switch { background: var(--gold); }
+      .remember input:checked + .switch::after { transform: translateX(0.9rem); }
+
+      .continue {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; height: 2.75rem; margin-top: 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; cursor: pointer;
+        background: var(--gold); color: var(--ink); font: 600 14px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px -8px rgba(0, 0, 0, 0.5), 0 0 20px 2px rgba(217, 164, 65, 0.4);
+        transition: background-color 300ms, box-shadow 300ms, opacity 200ms;
+      }
+      .continue:hover:not(:disabled) { background: #e2b25a; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px -8px rgba(0, 0, 0, 0.5), 0 0 28px 6px rgba(217, 164, 65, 0.55); }
+      .continue:disabled { opacity: 0.45; cursor: default; }
+
+      .footnote { margin: 1.5rem 0 0; text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.5); }
+      .footnote a { color: rgba(243, 213, 138, 0.8); text-decoration: none; }
+      .footnote a:hover { color: var(--gold-bright); }
+
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cave, .grid-base, .grid-scan, .grid-scan-x { animation: none; }
+        .grid-base { opacity: 0.12; }
+        .grid-scan, .grid-scan-x { opacity: 0; }
+        .gate.is-exiting { animation: none; opacity: 0; }
+      }
+    </style>
   </head>
   <body>
-    <!-- Pinned to a minor release: Sveltia CMS is pre-1.0, so minor releases may change behaviour. -->
-    <script src="https://unpkg.com/@sveltia/cms@0.229/dist/sveltia-cms.js"></script>
+    <div class="gate" id="gate">
+      <div class="layer cave"></div>
+      <div class="layer tint"></div>
+      <div class="layer glows"></div>
+      <div class="layer grid-base" aria-hidden="true"></div>
+      <div class="layer grid-scan" aria-hidden="true"></div>
+      <div class="layer grid-scan-x" aria-hidden="true"></div>
+      <div class="layer grid-glow" id="glow" aria-hidden="true"></div>
+
+      <div class="progress" role="progressbar" aria-label="Opening admin" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div>
+      <div class="loading-pill" id="pill" hidden>Opening admin · <span id="pct">0</span>%</div>
+
+      <main class="panel">
+        <header class="brand">
+          <img src="/images/logo.webp" alt="" width="196" height="256" />
+          <p class="eyebrow">Publications · Admin</p>
+          <h1>Al Kaḥaf</h1>
+          <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
+        </header>
+
+        <form class="card" id="form" autocomplete="off">
+          <p class="card-eyebrow">Content manager</p>
+          <h2>Library, audio &amp; notices</h2>
+          <p class="card-lead">Enter the daily 4-digit access key.</p>
+
+          <div class="row">
+            <span class="row-label">Access code</span>
+            <span class="row-count" id="count">0/4</span>
+          </div>
+          <div class="slots" id="slots" aria-live="polite" aria-label="Digits entered">
+            <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+          </div>
+
+          <div class="dial" id="dial" role="group" aria-label="Dial pad"></div>
+          <p class="error" id="error" role="alert" hidden>Incorrect code. Try again.</p>
+
+          <label class="remember">
+            <span>Remember this device</span>
+            <input type="checkbox" id="remember" />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+
+          <button type="submit" class="continue" id="continue" disabled>
+            <span id="continue-label">Continue</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </button>
+        </form>
+
+        <p class="footnote"><a href="/">← Back to alkahafpublications.com</a></p>
+      </main>
+    </div>
+
+    <script>
+      (() => {
+        // Pinned to a minor release: Sveltia CMS is pre-1.0, so minor releases may change behaviour.
+        const CMS_SRC = "https://unpkg.com/@sveltia/cms@0.229/dist/sveltia-cms.js";
+        const STORAGE_KEY = "alkahaf:admin-gate";
+        const PIN_LENGTH = 4;
+
+        /** A first lock against casual visitors only; GitHub sign-in inside the CMS is what protects the content. */
+        const dateCode = (now = new Date()) =>
+          String(now.getDate()).padStart(2, "0") + String(now.getMonth() + 1).padStart(2, "0");
+
+        /** Today's digits plus 0, padded with decoys picked the same way all day, as six sorted keys and 0. */
+        const dialKeys = (now = new Date()) => {
+          const required = new Set([...dateCode(now), "0"]);
+          const leftovers = ["1", "2", "3", "4", "5", "6", "7", "8", "9"].filter((digit) => !required.has(digit));
+          let seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+          const rand = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff);
+          for (let i = leftovers.length - 1; i > 0; i -= 1) {
+            const j = rand() % (i + 1);
+            [leftovers[i], leftovers[j]] = [leftovers[j], leftovers[i]];
+          }
+          const keys = new Set(required);
+          for (const digit of leftovers) {
+            if (keys.size >= 7) break;
+            keys.add(digit);
+          }
+          return [...[...keys].filter((digit) => digit !== "0").sort(), "0"];
+        };
+
+        const isUnlocked = () =>
+          localStorage.getItem(STORAGE_KEY) === "granted" || sessionStorage.getItem(STORAGE_KEY) === "granted";
+
+        const unlock = (remember) => {
+          (remember ? localStorage : sessionStorage).setItem(STORAGE_KEY, "granted");
+          (remember ? sessionStorage : localStorage).removeItem(STORAGE_KEY);
+        };
+
+        const loadCms = () => {
+          document.getElementById("gate")?.remove();
+          const script = document.createElement("script");
+          script.src = CMS_SRC;
+          document.body.appendChild(script);
+        };
+
+        if (isUnlocked()) {
+          loadCms();
+          return;
+        }
+
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const gate = document.getElementById("gate");
+        const form = document.getElementById("form");
+        const dial = document.getElementById("dial");
+        const slots = document.getElementById("slots");
+        const slotEls = [...slots.children];
+        const count = document.getElementById("count");
+        const error = document.getElementById("error");
+        const continueBtn = document.getElementById("continue");
+        const continueLabel = document.getElementById("continue-label");
+        const remember = document.getElementById("remember");
+        const bar = document.getElementById("bar");
+        const pill = document.getElementById("pill");
+        const pct = document.getElementById("pct");
+        const progress = bar.parentElement;
+
+        let pin = "";
+        let booting = false;
+        let today = new Date();
+
+        const renderDial = () => {
+          dial.replaceChildren(
+            ...dialKeys(today).map((digit) => {
+              const key = document.createElement("button");
+              key.type = "button";
+              key.className = "key";
+              key.textContent = digit;
+              key.addEventListener("click", () => pushDigit(digit));
+              return key;
+            }),
+          );
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "key is-delete";
+          del.id = "delete";
+          del.setAttribute("aria-label", "Delete last digit");
+          del.innerHTML =
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/></svg>';
+          del.addEventListener("click", backspace);
+          dial.appendChild(del);
+        };
+
+        const render = (failed = false) => {
+          slotEls.forEach((slot, index) => slot.classList.toggle("is-filled", index < pin.length));
+          slots.classList.toggle("is-error", failed);
+          dial.classList.toggle("is-error", failed);
+          error.hidden = !failed;
+          count.textContent = `${pin.length}/${PIN_LENGTH}`;
+          continueBtn.disabled = booting || pin !== dateCode(today);
+          document.getElementById("delete").disabled = booting || pin.length === 0;
+        };
+
+        const fail = () => {
+          slotEls.forEach((slot) => slot.classList.add("is-filled"));
+          slots.classList.add("is-error");
+          dial.classList.add("is-error");
+          error.hidden = false;
+          pin = "";
+          setTimeout(() => render(true), 450);
+        };
+
+        const animate = (from, to, duration) =>
+          new Promise((resolve) => {
+            const start = performance.now();
+            const tick = (now) => {
+              const t = Math.min(1, (now - start) / duration);
+              const value = from + (to - from) * (1 - Math.pow(1 - t, 3));
+              bar.style.width = `${value}%`;
+              pct.textContent = Math.round(value);
+              progress.setAttribute("aria-valuenow", Math.round(value));
+              continueLabel.textContent = `Opening ${Math.round(value)}%`;
+              if (t < 1) requestAnimationFrame(tick);
+              else resolve();
+            };
+            requestAnimationFrame(tick);
+          });
+
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        const enter = async () => {
+          if (booting) return;
+          if (pin !== dateCode(today)) return fail();
+          booting = true;
+          gate.classList.add("is-booting");
+          pill.hidden = false;
+          render();
+          await Promise.all([animate(0, 88, reduceMotion ? 1 : 420), wait(reduceMotion ? 0 : 260)]);
+          await animate(88, 100, reduceMotion ? 1 : 140);
+          unlock(remember.checked);
+          pill.style.opacity = "0";
+          gate.classList.add("is-exiting");
+          await wait(reduceMotion ? 0 : 340);
+          loadCms();
+        };
+
+        const pushDigit = (digit) => {
+          if (booting || pin.length >= PIN_LENGTH) return;
+          pin += digit;
+          render();
+          if (pin.length === PIN_LENGTH) setTimeout(() => (pin === dateCode(today) ? enter() : fail()), 90);
+        };
+
+        const backspace = () => {
+          if (booting) return;
+          pin = pin.slice(0, -1);
+          render();
+        };
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          enter();
+        });
+
+        addEventListener("keydown", (event) => {
+          if (booting || event.target === remember) return;
+          if (event.key >= "0" && event.key <= "9") {
+            event.preventDefault();
+            pushDigit(event.key);
+          } else if (event.key === "Backspace") {
+            event.preventDefault();
+            backspace();
+          }
+        });
+
+        /** Swap to the next day's code and keys if the page stays open past midnight. */
+        setInterval(() => {
+          const now = new Date();
+          if (now.toDateString() !== today.toDateString()) {
+            today = now;
+            pin = "";
+            renderDial();
+            render();
+          }
+        }, 60000);
+
+        if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          const glow = document.getElementById("glow");
+          gate.addEventListener("pointermove", (event) => {
+            const rect = gate.getBoundingClientRect();
+            glow.style.setProperty("--glow-x", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+            glow.style.setProperty("--glow-y", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+            glow.classList.add("is-active");
+          });
+          gate.addEventListener("pointerleave", () => glow.classList.remove("is-active"));
+        }
+
+        renderDial();
+        render();
+      })();
+    </script>
   </body>
 </html>
