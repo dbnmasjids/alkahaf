@@ -45,7 +45,7 @@ const HeroSection = ({ revealed = true }: HeroSectionProps) => {
           </p>
 
           <h1
-            className={`text-6xl font-medium leading-none text-white sm:text-7xl md:text-8xl ${motion("motion-safe:animate-tracking-in")}`}
+            className={`whitespace-nowrap text-6xl font-medium leading-none text-white sm:text-7xl md:text-8xl ${motion("motion-safe:animate-tracking-in")}`}
             style={delay(400)}
           >
             Al Kahaf

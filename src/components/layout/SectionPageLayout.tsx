@@ -5,6 +5,7 @@ import PageBackdrop from "./PageBackdrop";
 import { sections } from "@/data/sections";
 import { goldGlowButton } from "@/lib/styles";
 import { getOrigin } from "@/lib/navMemory";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { cn } from "@/lib/utils";
 
 interface SectionPageLayoutProps {
@@ -20,6 +21,7 @@ interface SectionPageLayoutProps {
 const SectionPageLayout = ({ icon: Icon, title, subtitle, iconClassName, framed = true, children }: SectionPageLayoutProps) => {
   const { pathname, key } = useLocation();
   const navigate = useNavigate();
+  usePageTitle(title);
 
   /** Opened straight from the homepage: step back to the exact spot. Otherwise open home fresh. */
   const handleBack = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -37,7 +39,7 @@ const SectionPageLayout = ({ icon: Icon, title, subtitle, iconClassName, framed 
     <div className="relative isolate min-h-screen">
       <PageBackdrop tinted />
 
-      <main className="container mx-auto px-4 pt-6 pb-28 md:pt-10">
+      <main id="main" className="container mx-auto px-4 pt-6 pb-28 md:pt-10">
         <header className="mb-6 flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/[0.06] p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_16px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl md:mb-8 md:p-6 lg:flex-row lg:items-center">
           <div className="flex items-center gap-4">
             <div className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl shadow-md md:h-12 md:w-12 ${iconClassName}`}>

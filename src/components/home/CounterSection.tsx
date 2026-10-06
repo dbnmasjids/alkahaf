@@ -87,7 +87,7 @@ const CounterSection = () => {
           aria-label="Impact statistics"
         >
           {impactStats.map((stat, index) => (
-            <article
+            <div
               key={stat.key}
               role="listitem"
               className={`flex flex-col items-center justify-center rounded-lg sm:rounded-xl border border-white/15 ${tones[stat.key]} px-1.5 py-5 sm:px-4 sm:py-8 md:py-10 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_16px_32px_-16px_rgba(0,0,0,0.6)] backdrop-blur-md md:backdrop-blur-xl md:backdrop-saturate-150`}
@@ -98,7 +98,7 @@ const CounterSection = () => {
               <div className="text-[10px] sm:text-sm md:text-base font-medium leading-snug text-white/90">
                 {stat.label}
               </div>
-            </article>
+            </div>
           ))}
         </div>
       </div>

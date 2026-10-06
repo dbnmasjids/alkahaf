@@ -89,6 +89,8 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
   }, [currentSlide, inView]);
 
   const notice = activeNotices[currentSlide];
+  /** The Notices page has no section heading, so the title moves up a level there. */
+  const NoticeTitle = embedded ? "h2" : "h3";
 
   return (
     <section
@@ -144,7 +146,7 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
 
               <div className="text-center md:text-left">
                 <p className="eyebrow mb-4 text-gold">{noticeLabel(notice)}</p>
-                <h3 className="text-3xl font-medium leading-tight text-white md:text-4xl">{notice.title}</h3>
+                <NoticeTitle className="text-3xl font-medium leading-tight text-white md:text-4xl">{notice.title}</NoticeTitle>
                 {notice.description && (
                   <p className="mt-5 text-lg leading-relaxed text-white/75">{notice.description}</p>
                 )}
@@ -173,17 +175,23 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     </Button>
 
-                    <div className="flex items-center gap-2" role="group" aria-label="Notice navigation dots">
+                    <div className="flex items-center" role="group" aria-label="Notice navigation dots">
                       {activeNotices.map((item, index) => (
                         <button
                           key={item.id}
-                          className={`h-1.5 rounded-full transition-all duration-300 ${
-                            index === currentSlide ? "w-6 bg-gold" : "w-1.5 bg-white/30"
-                          }`}
+                          type="button"
+                          className="flex h-6 items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full"
                           onClick={() => setCurrentSlide(index)}
                           aria-label={`Go to notice ${index + 1}: ${item.title}`}
                           aria-current={index === currentSlide ? "true" : undefined}
-                        />
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`h-1.5 rounded-full transition-all duration-300 ${
+                              index === currentSlide ? "w-6 bg-gold" : "w-1.5 bg-white/30"
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
 

@@ -47,7 +47,7 @@ const WelfareSection = () => {
     <section id="welfare">
       <header className="mb-10 text-center md:mb-12">
         <h2 className="mb-4 text-3xl font-medium text-foreground md:text-4xl">Giving Hope</h2>
-        <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+        <p className="mx-auto max-w-2xl text-lg text-foreground/75">
           Empowering lives through acts of compassion and care.
         </p>
       </header>

@@ -84,7 +84,6 @@ const Navigation = ({ revealed = true }: NavigationProps) => {
             to="/"
             onClick={() => location.pathname === "/" && window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-            aria-label="Al Kahaf Publications home"
           >
             <img src={LOGO_IMAGE} alt="" className="h-10 w-10 object-contain" width="40" height="40" />
             <div className="flex flex-col items-start">

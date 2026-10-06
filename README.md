@@ -1,6 +1,6 @@
 # Al Kaḥaf Publications
 
-Website for Al Kaḥaf Publications, Lusaka, Zambia: Islamic articles, ebooks, audio lectures, notices and welfare projects. Live at [alkahafpublications.com](https://alkahafpublications.com/).
+Website for Al Kaḥaf Publications, Lusaka, Zambia: Islamic articles, ebooks, audio lectures, notices and welfare projects. Live at [alkahafpublications.org](https://alkahafpublications.org/).
 
 Built with Vite, React, TypeScript, Tailwind CSS and shadcn/ui, and installable as a PWA (offline-capable via `vite-plugin-pwa`). PDFs, audio and posters are served from a Backblaze B2 bucket.
 
@@ -20,9 +20,9 @@ npm run lint
 
 ## Admin page
 
-Content is managed at [/admin/](https://alkahafpublications.com/admin/) (also reached by clicking the copyright line in the footer) with [Sveltia CMS](https://sveltiacms.app/) (a Decap CMS successor). Text edits go to the JSON files in `src/content/`, committed straight to `main` on GitHub; the live site changes after the next publish. PDFs, audio and posters live in the Backblaze B2 bucket `alkahaf`, under `library/articles`, `library/ebooks`, `library/audios` and `library/posters`, and the content files link to them by full URL.
+Content is managed at [/admin/](https://alkahafpublications.org/admin/) (also reached by clicking the copyright line in the footer) with [Sveltia CMS](https://sveltiacms.app/) (a Decap CMS successor). Text edits go to the JSON files in `src/content/`, committed straight to `main` on GitHub; the live site changes after the next publish. PDFs, audio and posters live in the Backblaze B2 bucket `alkahaf`, under `library/articles`, `library/ebooks`, `library/audios` and `library/posters`, and the content files link to them by full URL.
 
-- **Access code:** the first screen asks for today's date as day then month (6 October is `0610`). It only keeps casual visitors out, since the code is in the page source. "Remember this device" skips it on that browser until its site data is cleared.
+- **Access code:** the first screen asks for today's date as day then month (6 October is `0610`). It only keeps casual visitors out, since the code is in the page source. An unlock only lasts for the day the code belongs to: without "Remember until midnight" it ends when the tab closes, and with it the browser skips the code until midnight. After midnight the next day's code is needed.
 - **Sign in:** choose "Sign In Using Access Token" and follow its link to create a GitHub fine-grained token for `dbnmasjids/alkahaf` with Contents read and write. The GitHub account needs write access to the repo. "Sign In with GitHub" needs an OAuth server, which isn't set up.
 - **Uploads:** the first upload asks for the B2 Application Key (the secret half). Sveltia keeps it in that browser only; it is never stored in the repo.
 - **Locally:** with `npm run dev` running, open `/admin/index.html` on the dev server in Chrome or Edge and choose "Work with Local Repository". Changes are written to your files, and you commit them yourself.

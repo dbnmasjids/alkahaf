@@ -101,9 +101,9 @@ const AudioPlayer = ({ track, isPlaying, onTogglePlay, themeColors }: AudioPlaye
 
       <div className="relative space-y-3">
         <div className="flex items-start justify-between gap-3">
-          <h4 className="font-medium text-foreground leading-tight flex-1">
+          <h3 className="font-sans font-medium tracking-normal text-foreground leading-tight flex-1">
             {track.title}
-          </h4>
+          </h3>
           <span className="text-sm text-muted-foreground flex-shrink-0">
             {track.duration}
           </span>

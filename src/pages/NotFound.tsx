@@ -29,7 +29,7 @@ const NotFound = () => {
   useNotFoundMeta();
 
   return (
-    <main className="relative isolate flex min-h-screen items-center justify-center px-4 py-16 supports-[min-height:100svh]:min-h-svh">
+    <main id="main" className="relative isolate flex min-h-screen items-center justify-center px-4 py-16 supports-[min-height:100svh]:min-h-svh">
       <PageBackdrop tinted />
       <article className="w-full max-w-lg rounded-3xl border border-white/15 bg-white/[0.06] p-7 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_24px_60px_-24px_rgba(0,0,0,0.7)] backdrop-blur-md sm:p-10 md:backdrop-blur-xl">
         <p className="eyebrow text-gold/90">Error 404</p>

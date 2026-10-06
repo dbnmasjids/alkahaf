@@ -41,9 +41,9 @@ const SpeakersTab = ({ speakers, trackCountsBySpeaker, speakersWithAudio, onSpea
             <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[hsl(212_55%_30%)] to-[hsl(214_50%_14%)] text-sm font-bold tracking-wide text-gold shadow-md ring-2 ring-gold/40 ring-offset-2 ring-offset-white">
               {speaker.initials}
             </span>
-            <h3 className="font-display text-lg font-medium leading-snug text-foreground transition-colors duration-300 group-hover:text-primary">
+            <h2 className="font-display text-lg font-medium leading-snug text-foreground transition-colors duration-300 group-hover:text-primary">
               {speaker.name}
-            </h3>
+            </h2>
             <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-deep">
               {speaker.specialty}
             </p>

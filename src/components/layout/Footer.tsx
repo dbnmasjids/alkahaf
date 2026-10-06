@@ -31,7 +31,7 @@ const instagramButtonClass =
 const instagramTintClass =
   "absolute inset-0 bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)] opacity-60 transition-opacity duration-300 group-hover:opacity-100";
 
-const headingClass = "eyebrow mb-5 text-gold";
+const headingClass = "eyebrow mb-5 font-sans text-gold";
 const contactCardClass =
   "group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-left transition-colors duration-200";
 
@@ -66,7 +66,7 @@ const Footer = () => {
                 <p className="text-sm text-primary-foreground/70">Publications</p>
               </div>
             </Link>
-            <p className="font-display text-lg italic text-gold/90 mb-3">
+            <p className="font-display text-lg italic text-gold mb-3">
               Wisdom for the Mind, Light for the Soul
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-primary-foreground/70 mb-6">
@@ -86,7 +86,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <nav aria-label="Footer" className="text-center md:col-span-3 md:text-left">
-            <h4 className={headingClass}>Explore</h4>
+            <h3 className={headingClass}>Explore</h3>
             <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-1 md:gap-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
@@ -103,7 +103,7 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div id="contact" className="text-center md:col-span-4 md:text-left">
-            <h4 className={headingClass}>Get in Touch</h4>
+            <h3 className={headingClass}>Get in Touch</h3>
             <ul className="mx-auto flex max-w-sm flex-col gap-2.5 md:mx-0 md:max-w-none">
               {contactItems.map((item) => {
                 const content = (
@@ -112,7 +112,7 @@ const Footer = () => {
                       <item.icon className="h-[18px] w-[18px]" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] uppercase tracking-[0.16em] text-primary-foreground/50">
+                      <span className="block text-[11px] uppercase tracking-[0.16em] text-primary-foreground/70">
                         {item.label}
                       </span>
                       <span className="block truncate text-sm font-medium text-white">{item.value}</span>

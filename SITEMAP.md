@@ -53,7 +53,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `eslint.config.js` | Lint rules (TypeScript, React Hooks, React Refresh) |
 | `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json` | TypeScript settings for the app and for `vite.config.ts` |
 | `components.json` | shadcn/ui generator settings |
-| `vercel.json` | Vercel: build output, cache headers, SPA rewrite |
+| `vercel.json` | Vercel: build output, cache and security headers, SPA rewrite |
 | `.gitignore` | Ignores `node_modules`, `dist`, `.env` and `.env.*` |
 | `.env` (not committed) | Local B2 keys for scripts; see [Backblaze B2](#backblaze-b2) |
 
@@ -61,7 +61,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 
 | Path | Purpose |
 | --- | --- |
-| `admin/index.html` | Admin gate: cave backdrop, grid-line effects and a date access code (today as DDMM). Once the code is entered it loads Sveltia CMS (pinned `@sveltia/cms@0.229` from unpkg). "Remember this device" keeps the gate open in `localStorage` (`alkahaf:admin-gate`) |
+| `admin/index.html` | Admin gate: cave backdrop, grid-line effects and a date access code (today as DDMM). Once the code is entered it loads Sveltia CMS (pinned `@sveltia/cms@0.229` from unpkg). The unlock is saved as today's date (`alkahaf:admin-gate`, in `sessionStorage`, or `localStorage` with "Remember until midnight") and only counts on that date, so the code is asked again after midnight |
 | `admin/config.yml` | CMS settings: GitHub backend (`dbnmasjids/alkahaf`, `main`), B2 media library, and one collection per JSON file, with the fields, hints and upload size limits |
 | `fonts/` | Self-hosted Fraunces (headings) and Inter (body), Latin and Latin Extended (for "ḥ"), with their OFL licences |
 | `icons/` | App icons for install and home screen (192, 512, 512 maskable, Apple 180) |
@@ -72,8 +72,8 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `images/og-image.jpg` | Preview image for social media links |
 | `site.webmanifest` | App install name, colours and icons |
 | `robots.txt` | Allows everything except `/admin/` |
-| `_headers`, `_redirects` | Netlify / Cloudflare Pages: cache headers and SPA fallback |
-| `.htaccess` | Apache hosts: SPA fallback and cache headers |
+| `_headers`, `_redirects` | Netlify / Cloudflare Pages: cache and security headers, SPA fallback |
+| `.htaccess` | Apache hosts: SPA fallback, cache and security headers |
 
 ## `src/`
 
@@ -167,6 +167,7 @@ Each file is a JSON array, and each array order is the order shown on the site.
 
 | File | Purpose |
 | --- | --- |
+| `usePageTitle.ts` | Sets the browser tab title per page ("Audio Library – Al Kaḥaf Publications"); used by `pages/Index.tsx` and `SectionPageLayout` |
 | `usePwaInstall.ts` | Install prompt state: visit counting, reminder schedule (visits 1 and 5, then every 5), snooze and opt-out |
 
 ### `lib/`
@@ -238,4 +239,4 @@ Browser storage keys: `alkahaf-intro-seen` (session), `alkahaf:chunk-reload-at` 
 | SEO and social preview text | `index.html` |
 | App name and icons | `public/site.webmanifest`, `public/icons/` |
 | Offline caching | `workbox` in `vite.config.ts` |
-| Cache headers | `vercel.json`, `public/_headers` and `public/.htaccess` (one per host type; keep them in step) |
+| Cache or security headers | `vercel.json`, `public/_headers` and `public/.htaccess` (one per host type; keep them in step). No `X-Frame-Options` or CSP on purpose: they would block the Lovable editor preview and the CMS script from unpkg |

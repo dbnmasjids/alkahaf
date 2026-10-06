@@ -9,6 +9,9 @@
 </IfModule>
 
 <IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   <FilesMatch "^(sw\.js|workbox-.*\.js|index\.html|site\.webmanifest)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>

@@ -16,14 +16,14 @@ const ContentCard = ({ index, category, title, description, meta, actions }: Con
 
     <div className="flex items-start justify-between gap-4">
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-deep">{category}</p>
-      <span className="font-display text-3xl italic leading-none text-foreground/15 tabular-nums">
+      <span aria-hidden="true" className="font-display text-3xl italic leading-none text-foreground/15 tabular-nums">
         {String(index + 1).padStart(2, "0")}
       </span>
     </div>
 
-    <h3 className="mt-3 mb-3 font-display text-xl font-medium leading-snug text-foreground transition-colors duration-300 group-hover:text-primary">
+    <h2 className="mt-3 mb-3 font-display text-xl font-medium leading-snug text-foreground transition-colors duration-300 group-hover:text-primary">
       {title}
-    </h3>
+    </h2>
     <p className="mb-6 text-sm leading-relaxed text-muted-foreground">{description}</p>
 
     <div className="mt-auto">

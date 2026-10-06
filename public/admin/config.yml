@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 #
-# Admin page for alkahafpublications.com, served at /admin/.
+# Admin page for alkahafpublications.org, served at /admin/.
 # Text saves commit to GitHub; PDFs, audio and posters upload to the Backblaze B2 bucket.
 # The site shows the change after the next publish.
 
 app_title: Al Kaḥaf Admin
-site_url: https://alkahafpublications.com
+site_url: https://alkahafpublications.org
 logo:
   src: /icons/icon-512.png
 

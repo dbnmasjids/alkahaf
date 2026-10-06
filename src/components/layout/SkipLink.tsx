@@ -3,7 +3,7 @@ import type { MouseEvent } from "react";
 /** Moves keyboard focus past the navigation; handled in JS so the router never sees a hash change. */
 const SkipLink = () => {
   const skipToMain = (event: MouseEvent<HTMLAnchorElement>) => {
-    const main = document.querySelector("main");
+    const main = document.getElementById("main");
     if (!main) return;
     event.preventDefault();
     main.setAttribute("tabindex", "-1");

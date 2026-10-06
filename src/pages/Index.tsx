@@ -14,6 +14,7 @@ import PageBackdrop from "@/components/layout/PageBackdrop";
 import { siteStats } from "@/data/siteContent";
 import { shouldPlayIntro } from "@/lib/intro";
 import { getScrollPosition } from "@/lib/navMemory";
+import { usePageTitle } from "@/hooks/usePageTitle";
 
 const summaryCards = [
   {
@@ -63,13 +64,14 @@ const Index = () => {
   const [revealed, setRevealed] = useState(!playIntro);
   const reveal = useCallback(() => setRevealed(true), []);
   const animateEntrance = revealed && !returning;
+  usePageTitle();
 
   return (
     <div className="relative isolate min-h-screen">
       {playIntro && <CinematicIntro onReveal={reveal} />}
       <PageBackdrop cinematic={!returning} />
       <Navigation revealed={animateEntrance} />
-      <main>
+      <main id="main">
         <HeroSection revealed={animateEntrance} />
         <section data-nav-theme="dark" className="relative overflow-hidden py-24 md:py-32 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-md md:backdrop-blur-2xl md:backdrop-saturate-150">
           <div className="container relative mx-auto px-4">
