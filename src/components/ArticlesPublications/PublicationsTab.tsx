@@ -9,6 +9,8 @@ interface PublicationsTabProps {
   onViewPDF: (pdfPath: string) => void;
 }
 
+const fileDetails = ({ pages, size }: Publication) => [pages && `${pages} pages`, size].filter(Boolean).join(" · ");
+
 const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -25,10 +27,12 @@ const PublicationsTab = ({ publications, onViewPDF }: PublicationsTabProps) => {
                 <User className="h-3.5 w-3.5" />
                 {publication.author}
               </span>
-              <span className="flex items-center gap-1.5">
-                <FileText className="h-3.5 w-3.5" />
-                {publication.pages} pages · {publication.size}
-              </span>
+              {fileDetails(publication) && (
+                <span className="flex items-center gap-1.5">
+                  <FileText className="h-3.5 w-3.5" />
+                  {fileDetails(publication)}
+                </span>
+              )}
             </>
           }
           actions={

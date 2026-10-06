@@ -24,6 +24,14 @@ const NotFound = lazy(pageImports.notFound);
 
 const popupImports = [() => import("./components/NoticePosterDialog"), () => import("./components/PwaInstallCard")];
 
+/** The admin page is a static file in `public/admin/`; send hosts that route `/admin` to the app over to it. */
+const AdminRedirect = () => {
+  useEffect(() => {
+    window.location.replace("/admin/index.html");
+  }, []);
+  return null;
+};
+
 /** Fetches the other pages and homepage popups once the browser is idle so opening them is instant. */
 const usePrefetchPages = () => {
   useEffect(() => {
@@ -52,6 +60,7 @@ const App = () => {
             <Route path="/audio-library" element={<AudioLibrary />} />
             <Route path="/notices" element={<Notices />} />
             <Route path="/welfare-projects" element={<WelfareProjects />} />
+            <Route path="/admin" element={<AdminRedirect />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Ramadhaan - Iftaari Feeding Project",
+    "description": "Providing iftar meals to 500 people across 4 masjids during the holy month of Ramadan.",
+    "location": "4 Masjids",
+    "raised": 18000,
+    "target": 25000,
+    "supporters": 142
+  },
+  {
+    "title": "60 Eid Gifts for Matero Orphanage",
+    "description": "Bringing joy and celebration to orphaned children with special Eid gifts and treats.",
+    "location": "Matero Orphanage",
+    "raised": 4500,
+    "target": 6000,
+    "supporters": 38
+  },
+  {
+    "title": "May - 95 Blanket Distribution in John Howard",
+    "description": "Providing warmth and comfort through blanket distribution to families in need.",
+    "location": "John Howard",
+    "raised": 2850,
+    "target": 4000,
+    "supporters": 28
+  }
+]

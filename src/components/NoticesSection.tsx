@@ -8,9 +8,7 @@ const NoticePosterDialog = lazy(() => import("./NoticePosterDialog"));
 
 const AUTO_ADVANCE_MS = 8000;
 
-const activeNotices = noticeData
-  .filter((notice) => notice.is_active)
-  .sort((a, b) => b.priority - a.priority);
+const activeNotices = noticeData.filter((notice) => notice.is_active);
 
 const formatNoticeDate = (date: string) =>
   new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });

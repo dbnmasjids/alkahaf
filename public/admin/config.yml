@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Admin page for alkahafpublications.com, served at /admin/.
+# Every save commits to GitHub; the site shows the change after the next publish.
+
+app_title: Al Kaḥaf Admin
+site_url: https://alkahafpublications.com
+logo:
+  src: /icons/icon-512.png
+
+backend:
+  name: github
+  repo: dbnmasjids/alkahaf
+  branch: main
+
+media_folder: /public/library/uploads
+public_folder: /library/uploads
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 15728640 # 15 MB
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1440
+          height: 2160
+
+collections:
+  - name: notices
+    label: Notices & Posters
+    label_singular: Notice
+    icon: campaign
+    description: Posters in the Notices carousel, shown in this order. Drag to reorder.
+    file: /src/content/notices.json
+    identifier_field: title
+    thumbnail: poster_url
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: poster_url
+        label: Poster image
+        widget: image
+        hint: JPG, PNG or WebP. Converted to WebP and resized automatically.
+        media_folder: /public/library/posters
+        public_folder: /library/posters
+      - { name: description, label: Short description, widget: text, required: false }
+      - { name: source, label: Source, widget: string, required: false, hint: "For example: Adapted from Subulus Salaam by Mujlisul Ulama" }
+      - name: notice_type
+        label: Label
+        widget: select
+        default: reminder
+        options:
+          - { label: Reminder, value: reminder }
+          - { label: Announcement, value: announcement }
+      - name: event_date
+        label: Event date
+        widget: datetime
+        type: date
+        required: false
+        hint: Optional. When set, the date is shown instead of the label.
+      - { name: is_active, label: Show on site, widget: boolean, default: true }
+
+  - name: articles
+    label: Articles
+    label_singular: Article
+    icon: article
+    description: Articles in the Library, shown in this order. Drag to reorder.
+    file: /src/content/articles.json
+    identifier_field: title
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: pdfFile
+        label: PDF
+        widget: file
+        accept: .pdf,application/pdf
+        media_folder: /public/library/articles
+        public_folder: /library/articles
+        media_libraries:
+          default:
+            config:
+              max_file_size: 41943040 # 40 MB
+      - { name: excerpt, label: Short description, widget: text }
+      - { name: category, label: Category, widget: string, hint: "For example: Spirituality, Finance, Ramadan" }
+      - { name: readMinutes, label: Reading time (minutes), widget: number, value_type: int, min: 1, required: false }
+      - { name: publishDate, label: Publish date, widget: datetime, type: date, required: false }
+      - { name: author, label: Author, widget: string, default: Al Kahaf Publications, required: false }
+
+  - name: ebooks
+    label: E-books
+    label_singular: E-book
+    icon: menu_book
+    description: E-books in the Library, shown in this order. The file size is worked out automatically.
+    file: /src/content/ebooks.json
+    identifier_field: title
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: pdfFile
+        label: PDF
+        widget: file
+        accept: .pdf,application/pdf
+        media_folder: /public/library/ebooks
+        public_folder: /library/ebooks
+        media_libraries:
+          default:
+            config:
+              max_file_size: 41943040 # 40 MB
+      - { name: description, label: Short description, widget: text }
+      - { name: category, label: Category, widget: string, hint: "For example: Fiqh, Biography, Quran Studies" }
+      - { name: pages, label: Number of pages, widget: number, value_type: int, min: 1, required: false }
+      - { name: author, label: Author, widget: string, default: Al Kahaf Publications, required: false }
+
+  - name: audio
+    label: Audio Lectures
+    label_singular: Lecture
+    icon: headphones
+    description: Lectures in the Audio Library, shown in this order. Add the speaker first under Speakers.
+    file: /src/content/audio.json
+    identifier_field: title
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: speaker
+        label: Speaker
+        widget: relation
+        collection: speakers
+        value_field: name
+        search_fields: [name]
+        display_fields: [name]
+      - name: audioFileUrl
+        label: Audio file
+        widget: file
+        required: false
+        accept: .mp3,.m4a,audio/mpeg,audio/mp4
+        hint: MP3 or M4A, up to 95 MB. Speech sounds fine at 32 to 64 kbps, which keeps files small.
+        media_folder: /public/library/audios
+        public_folder: /library/audios
+        media_libraries:
+          default:
+            config:
+              max_file_size: 99614720 # 95 MB
+      - name: duration
+        label: Length
+        widget: string
+        hint: Minutes and seconds, for example 49:50 or 1:02:15
+        pattern: ['^(\d{1,2}:)?\d{1,2}:\d{2}$', "Use minutes:seconds, for example 49:50"]
+      - { name: topic, label: Topic, widget: string, hint: "For example: Family, Tafsir, Hadith" }
+      - { name: description, label: Short description, widget: text }
+
+  - name: speakers
+    label: Speakers
+    label_singular: Speaker
+    icon: record_voice_over
+    description: Speakers in the Audio Library. Initials are made from the name automatically.
+    file: /src/content/speakers.json
+    identifier_field: name
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: specialty, label: Specialty, widget: string, hint: "For example: Hadith & Fiqh" }
+      - name: color
+        label: Card colour
+        widget: select
+        required: false
+        hint: Optional. Picked automatically when left empty.
+        options: [slate, stone, neutral, gray, zinc]
+
+  - name: welfare
+    label: Welfare Projects
+    label_singular: Project
+    icon: volunteer_activism
+    description: Welfare projects, shown in this order. The progress bar is worked out from raised and target.
+    file: /src/content/welfare.json
+    identifier_field: title
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Short description, widget: text }
+      - { name: location, label: Location, widget: string }
+      - { name: raised, label: Amount raised ($), widget: number, value_type: int, min: 0 }
+      - { name: target, label: Target amount ($), widget: number, value_type: int, min: 1 }
+      - { name: supporters, label: Number of supporters, widget: number, value_type: int, min: 0 }

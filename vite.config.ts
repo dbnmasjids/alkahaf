@@ -1,8 +1,38 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import fs from "fs";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
+
+/** Exposes the byte size of every file in `public/library` so e-book sizes never have to be typed in. */
+const libraryFileSizes = (): Plugin => {
+  const moduleId = "virtual:library-file-sizes";
+  const resolvedId = `\0${moduleId}`;
+  const publicDir = path.resolve(__dirname, "public");
+  const listFiles = (dir: string): string[] =>
+    fs.existsSync(dir)
+      ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+          const full = path.join(dir, entry.name);
+          return entry.isDirectory() ? listFiles(full) : [full];
+        })
+      : [];
+
+  return {
+    name: "library-file-sizes",
+    resolveId: (id) => (id === moduleId ? resolvedId : undefined),
+    load(id) {
+      if (id !== resolvedId) return;
+      const sizes = Object.fromEntries(
+        listFiles(path.join(publicDir, "library")).map((file) => [
+          `/${path.relative(publicDir, file).split(path.sep).join("/")}`,
+          fs.statSync(file).size,
+        ]),
+      );
+      return `export default ${JSON.stringify(sizes)};`;
+    },
+  };
+};
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -12,6 +42,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    libraryFileSizes(),
     mode === 'development' &&
     componentTagger(),
     VitePWA({
@@ -40,9 +71,11 @@ export default defineConfig(({ mode }) => ({
         globIgnores: ["**/*.html", "images/backdrop*.webp", "fonts/*-ext-italic.woff2"],
         runtimeCaching: [
           {
-            /** PDFs open via window.open, so file navigations must not land in the HTML cache. */
+            /** PDFs open via window.open and the admin page is its own HTML, so neither may land in the app's HTML cache. */
             urlPattern: ({ request, url }) =>
-              request.mode === "navigate" && !/\.[a-z0-9]+$/i.test(url.pathname),
+              request.mode === "navigate" &&
+              !/\.[a-z0-9]+$/i.test(url.pathname) &&
+              !url.pathname.startsWith("/admin"),
             handler: "NetworkFirst",
             options: {
               cacheName: "html-navigations",

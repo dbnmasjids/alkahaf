@@ -24,10 +24,12 @@ const ArticlesTab = ({ articles, onViewPDF }: ArticlesTabProps) => {
                 <User className="h-3.5 w-3.5" />
                 {article.author}
               </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" />
-                {article.readTime}
-              </span>
+              {article.readTime && (
+                <span className="flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5" />
+                  {article.readTime}
+                </span>
+              )}
             </>
           }
           actions={
