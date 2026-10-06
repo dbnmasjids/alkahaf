@@ -6,7 +6,7 @@
     "readMinutes": 12,
     "category": "Spirituality",
     "publishDate": "2024-01-15",
-    "pdfFile": "/library/articles/Tahajjud An Obession.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/articles/tahajjud-an-obession.pdf"
   },
   {
     "title": "The Considerate Creditor",
@@ -15,7 +15,7 @@
     "readMinutes": 8,
     "category": "Finance",
     "publishDate": "2024-01-10",
-    "pdfFile": "/library/articles/The Considerate Creditor Kahf.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/articles/the-considerate-creditor-kahf.pdf"
   },
   {
     "title": "The Porn - Masturbation Trap",
@@ -24,7 +24,7 @@
     "readMinutes": 9,
     "category": "Purification",
     "publishDate": "2024-01-08",
-    "pdfFile": "/library/articles/The porn - masturbation trap al kahaf.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/articles/the-porn-masturbation-trap-al-kahaf.pdf"
   },
   {
     "title": "Things to be Avoided During Ramadhan",
@@ -33,7 +33,7 @@
     "readMinutes": 6,
     "category": "Ramadan",
     "publishDate": "2024-01-05",
-    "pdfFile": "/library/articles/Things to be avoided during Ramadhan.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/articles/things-to-be-avoided-during-ramadhan.pdf"
   },
   {
     "title": "Virtues of Reciting Hasbiyallah Daily",
@@ -42,6 +42,6 @@
     "readMinutes": 4,
     "category": "Dhikr",
     "publishDate": "2024-01-01",
-    "pdfFile": "/library/articles/Virtues of Reciting Hasbiyallah Daily Poster.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/articles/virtues-of-reciting-hasbiyallah-daily-poster.pdf"
   }
 ]

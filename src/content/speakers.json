@@ -1,11 +1,7 @@
 [
-  { "name": "Moulana Ridwaan Kajee", "specialty": "Family & Tarbiyah", "color": "gray" },
-  { "name": "Moulana Imraan Kajee", "specialty": "Hadith & Fiqh", "color": "slate" },
-  { "name": "Moulana Moosa Kajee", "specialty": "Tafsir & Spirituality", "color": "stone" },
-  { "name": "Moulana Bilal Valli", "specialty": "Youth Guidance", "color": "neutral" },
-  { "name": "Moulana Ahmed Mohamedy", "specialty": "Islamic Ethics", "color": "gray" },
-  { "name": "Moulana Abdurrahman Lambat", "specialty": "Quran Studies", "color": "zinc" },
-  { "name": "Qari Ismail Desai", "specialty": "Quran Recitation", "color": "slate" },
-  { "name": "Mufti Yaqub Vally", "specialty": "Islamic Finance", "color": "stone" },
-  { "name": "Mufti Ebrahim Salejee", "specialty": "Hadith & Sunnah", "color": "neutral" }
+  {
+    "name": "Moulana Ridwaan Kajee",
+    "specialty": "Family & Tarbiyah",
+    "color": "gray"
+  }
 ]

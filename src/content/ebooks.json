@@ -5,7 +5,7 @@
     "description": "A comprehensive guide to Islamic principles of modesty and chastity in modern times.",
     "pages": 85,
     "category": "Islamic Ethics",
-    "pdfFile": "/library/ebooks/Chastity and Modesty.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/chastity-and-modesty.pdf"
   },
   {
     "title": "Huqooq ul Quran",
@@ -13,7 +13,7 @@
     "description": "Understanding the rights of the Quran upon every Muslim believer.",
     "pages": 120,
     "category": "Quran Studies",
-    "pdfFile": "/library/ebooks/Huqooq ul Quran.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/huqooq-ul-quran.pdf"
   },
   {
     "title": "Irshadus Sawwam",
@@ -21,7 +21,7 @@
     "description": "Guidance for those who fast, including practical rulings and spiritual wisdom.",
     "pages": 95,
     "category": "Fiqh",
-    "pdfFile": "/library/ebooks/Irshadus Sawwam.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/irshadus-sawwam.pdf"
   },
   {
     "title": "Mustafa Gets Very Angry",
@@ -29,7 +29,7 @@
     "description": "A character-building story with lessons on managing anger through Islamic values.",
     "pages": 48,
     "category": "Character Building",
-    "pdfFile": "/library/ebooks/Mustafa gets very Angry.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/mustafa-gets-very-angry.pdf"
   },
   {
     "title": "Shukr A",
@@ -37,7 +37,7 @@
     "description": "Part A of a practical reflection on gratitude and recognizing Allah's favors.",
     "pages": 76,
     "category": "Gratitude",
-    "pdfFile": "/library/ebooks/ShukrA.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/shukra.pdf"
   },
   {
     "title": "Shukr B",
@@ -45,7 +45,7 @@
     "description": "Part B of a practical reflection on gratitude and righteous living.",
     "pages": 82,
     "category": "Gratitude",
-    "pdfFile": "/library/ebooks/ShukrB.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/shukrb.pdf"
   },
   {
     "title": "The Importance of Pious Company",
@@ -53,7 +53,7 @@
     "description": "A reminder of how righteous companionship shapes character and faith.",
     "pages": 78,
     "category": "Spirituality",
-    "pdfFile": "/library/ebooks/The Importance of Pious Company .pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/the-importance-of-pious-company.pdf"
   },
   {
     "title": "Women of Paradise",
@@ -61,7 +61,7 @@
     "description": "Stories and lessons from the righteous women mentioned in Islamic sources.",
     "pages": 140,
     "category": "Biography",
-    "pdfFile": "/library/ebooks/Women of Paradise.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/women-of-paradise.pdf"
   },
   {
     "title": "Women of Wonder in Islamic History",
@@ -69,6 +69,6 @@
     "description": "Remarkable achievements and contributions of women throughout Islamic history.",
     "pages": 180,
     "category": "History",
-    "pdfFile": "/library/ebooks/Women of Wonder in Islamic History.pdf"
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/women-of-wonder-in-islamic-history.pdf"
   }
 ]

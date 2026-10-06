@@ -18,7 +18,7 @@ npm run lint
 
 ## Admin page
 
-Content is managed at [/admin/](https://alkahafpublications.com/admin/) with [Sveltia CMS](https://sveltiacms.app/) (a Decap CMS successor). Text edits go to the JSON files in `src/content/`, committed straight to `main` on GitHub; the live site changes after the next publish. New PDFs, audio and posters upload to a Backblaze B2 bucket, into the same `library/...` folders the site uses. Files added before the switch stay in `public/library/`.
+Content is managed at [/admin/](https://alkahafpublications.com/admin/) with [Sveltia CMS](https://sveltiacms.app/) (a Decap CMS successor). Text edits go to the JSON files in `src/content/`, committed straight to `main` on GitHub; the live site changes after the next publish. PDFs, audio and posters live in the Backblaze B2 bucket `alkahaf`, under `library/articles`, `library/ebooks`, `library/audios` and `library/posters`, and the content files link to them by full URL.
 
 - **Access code:** the first screen asks for today's date as day then month (6 October is `0610`). It only keeps casual visitors out, since the code is in the page source. "Remember this device" skips it on that browser until its site data is cleared.
 - **Sign in:** choose "Sign In Using Access Token" and follow its link to create a GitHub fine-grained token for `dbnmasjids/alkahaf` with Contents read and write. The GitHub account needs write access to the repo. "Sign In with GitHub" needs an OAuth server, which isn't set up.
@@ -47,7 +47,6 @@ E-book sizes for B2 files are read at build time, so a new upload shows its size
 | `src/content/*.json` | Articles, e-books, speakers, audio, notices and welfare projects (edited from the admin page) |
 | `src/data/siteContent.ts` | Turns the content files into what the components use (ids, initials, progress, file sizes) |
 | `src/data/contact.ts` | Email, phone, location and Instagram link |
-| `public/library/` | PDFs, audio and notice posters added before the switch to Backblaze B2 |
 | `public/site.webmanifest`, `public/icons/` | App install name, colours and icons |
 | `public/fonts/` | Self-hosted Fraunces and Inter (declared in `src/index.css`, renamed with fixed file names so they can be preloaded) |
 | `src/pwaRegister.ts`, `vite.config.ts` | Service worker registration and offline caching rules |
