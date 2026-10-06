@@ -221,6 +221,10 @@ Configured in `vite.config.ts` and applied by `src/lib/pwaRegister.ts`:
 
 Browser storage keys: `alkahaf-intro-seen` (session), `alkahaf:chunk-reload-at` (session), `alkahaf:pwa-install-*` (local), `alkahaf:admin-gate` (session or local).
 
+## Pending
+
+- **Newsletter (waiting on Resend):** `src/components/home/NewsletterSection.tsx` promises "We respect your privacy. Unsubscribe at any time.", but there is no mailing list behind it. Subscribe only opens the visitor's own email app with a pre-filled request to `alkahafpublications@gmail.com`. Once a [Resend](https://resend.com/) account is linked, make Subscribe add the address to a Resend audience (through a small serverless function, so the API key never reaches the browser) and keep the unsubscribe promise. If that falls through, reword the line instead.
+
 ## Where to change things
 
 | To change… | Edit |
