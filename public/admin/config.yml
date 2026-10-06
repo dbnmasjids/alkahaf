@@ -4,7 +4,7 @@
 # Text saves commit to GitHub; PDFs, audio and posters upload to the Backblaze B2 bucket.
 # The site shows the change after the next publish.
 
-app_title: Al Kaá¸¥af Admin
+app_title: Al Kaḥaf Admin
 site_url: https://alkahafpublications.com
 logo:
   src: /icons/icon-512.png

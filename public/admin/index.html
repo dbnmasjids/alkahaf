@@ -61,7 +61,7 @@
         background-size: 48px 48px;
         animation: grid-breathe 7.5s ease-in-out infinite;
       }
-      @keyframes grid-breathe { 0%, 100% { opacity: 0.08; } 50% { opacity: 0.13; } }
+      @keyframes grid-breathe { 0%, 100% { opacity: 0.14; } 50% { opacity: 0.22; } }
       .grid-scan, .grid-scan-x, .grid-glow {
         -webkit-mask-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
         mask-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
@@ -69,22 +69,22 @@
         background-repeat: no-repeat;
       }
       .grid-scan {
-        background-image: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.03) 40%, rgba(243, 213, 138, 0.2) 50%, rgba(255, 255, 255, 0.03) 60%, transparent 100%);
+        background-image: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.06) 40%, rgba(243, 213, 138, 0.42) 50%, rgba(255, 255, 255, 0.06) 60%, transparent 100%);
         background-size: 100% 32%;
         animation: scan-y 9s ease-in-out infinite;
       }
       @keyframes scan-y { from { background-position: 0 -30%; } to { background-position: 0 130%; } }
       .grid-scan-x {
-        background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.03) 60%, transparent 100%);
+        background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.06) 40%, rgba(255, 255, 255, 0.32) 50%, rgba(255, 255, 255, 0.06) 60%, transparent 100%);
         background-size: 32% 100%;
         animation: scan-x 11s ease-in-out infinite;
       }
       @keyframes scan-x { from { background-position: -30% 0; } to { background-position: 130% 0; } }
       .grid-glow {
-        background: radial-gradient(460px circle at var(--glow-x, 50%) var(--glow-y, 45%), rgba(255, 244, 214, 0.8), rgba(217, 164, 65, 0.32) 36%, transparent 70%);
+        background: radial-gradient(460px circle at var(--glow-x, 50%) var(--glow-y, 45%), rgba(255, 244, 214, 0.95), rgba(217, 164, 65, 0.5) 36%, transparent 70%);
         opacity: 0; transition: opacity 0.28s ease;
       }
-      .grid-glow.is-active { opacity: 0.85; }
+      .grid-glow.is-active { opacity: 1; }
 
       /* ── Loading ───────────────────────────────────────────────────────── */
       .progress { position: fixed; inset: 0 0 auto; z-index: 120; height: 3px; background: rgba(13, 24, 38, 0.4); }
@@ -201,7 +201,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         .cave, .grid-base, .grid-scan, .grid-scan-x { animation: none; }
-        .grid-base { opacity: 0.12; }
+        .grid-base { opacity: 0.18; }
         .grid-scan, .grid-scan-x { opacity: 0; }
         .gate.is-exiting { animation: none; opacity: 0; }
       }
