@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0d1826" />
+    <title>Al Kaḥaf · Content manager</title>
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="preload" as="font" href="/fonts/fraunces-latin.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="/fonts/inter-latin.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/admin/gate.css" />
+  </head>
+  <body>
+    <div class="gate" id="gate">
+      <div class="layer cave"></div>
+      <div class="layer tint"></div>
+      <div class="layer glows"></div>
+      <div class="layer grid-base" aria-hidden="true"></div>
+      <div class="layer grid-scan" aria-hidden="true"></div>
+      <div class="layer grid-scan-x" aria-hidden="true"></div>
+      <div class="layer grid-glow" id="glow" aria-hidden="true"></div>
+
+      <main class="panel">
+        <header class="brand">
+          <img src="/images/logo.webp" alt="" width="196" height="256" />
+          <p class="eyebrow">Publications · Content manager</p>
+          <h1>Al Kaḥaf</h1>
+          <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
+        </header>
+
+        <form class="card" id="form" autocomplete="off">
+          <p class="card-eyebrow">Content manager</p>
+          <h2>Daily access key</h2>
+          <p class="card-lead">Enter the daily 4-digit access key, then set the GitHub token and editor password.</p>
+
+          <div class="row">
+            <span class="row-label">Access code</span>
+            <span class="row-count" id="count">0/4</span>
+          </div>
+          <div class="slots" id="slots" aria-live="polite" aria-label="Digits entered">
+            <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+          </div>
+
+          <div class="dial" id="dial" role="group" aria-label="Dial pad"></div>
+          <p class="error" id="error" role="alert" hidden>Incorrect code. Try again.</p>
+
+          <label class="remember">
+            <span>Remember until midnight</span>
+            <input type="checkbox" id="remember" />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+
+          <button type="submit" class="continue" id="continue" disabled>
+            <span>Continue</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </button>
+        </form>
+
+        <form class="card" id="lock-form" hidden novalidate>
+          <p class="card-eyebrow">Content manager</p>
+          <h2>Password and token</h2>
+          <p class="card-lead">Paste the GitHub token, set its expiry, and choose the editor password. Other admins only type that password after the daily code. They never see this page.</p>
+          <div class="tabs" role="tablist" aria-label="Password and GitHub token">
+            <button type="button" class="tab is-active" id="tab-password" role="tab" aria-selected="true" aria-controls="panel-password">Password</button>
+            <button type="button" class="tab" id="tab-github" role="tab" aria-selected="false" aria-controls="panel-github">GitHub</button>
+          </div>
+          <div class="tab-panel" id="panel-password" role="tabpanel" aria-labelledby="tab-password">
+            <div class="field">
+              <label for="lock-password">New password</label>
+              <input id="lock-password" name="new-password" type="password" autocomplete="new-password" required minlength="8" />
+            </div>
+            <div class="field">
+              <label for="lock-confirm">Confirm password</label>
+              <input id="lock-confirm" name="confirm" type="password" autocomplete="new-password" required minlength="8" />
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-github" role="tabpanel" aria-labelledby="tab-github" hidden>
+            <div class="field">
+              <label for="lock-token">GitHub token</label>
+              <input id="lock-token" name="token" type="password" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="lock-expires">GitHub token expiry</label>
+              <input id="lock-expires" name="expires" type="date" required />
+              <p class="field-hint">Copy the expiry date from GitHub. The admin page warns at 14 days, 10 days, and in the last 7 days.</p>
+            </div>
+            <div class="field">
+              <span class="field-label" id="lock-notify-label">Reminder email</span>
+              <ul class="locked-emails" id="lock-notify-list" aria-labelledby="lock-notify-label"></ul>
+              <p class="field-hint">Fixed in code. Mail is not sent yet.</p>
+            </div>
+          </div>
+          <p class="error" id="lock-error" role="alert" hidden></p>
+          <button type="submit" class="continue" id="lock-submit">
+            <span id="lock-label">Save lock</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </button>
+          <a class="ghost" href="/admin/">Open the editor without saving</a>
+        </form>
+
+        <div class="card" id="done-card" hidden>
+          <p class="card-eyebrow">Content manager</p>
+          <h2>Lock saved</h2>
+          <p class="card-lead">Editors now type this password after the daily code. The live site uses it after the next publish.</p>
+          <a class="continue" href="/admin/">Open the editor</a>
+        </div>
+
+        <p class="footnote"><a href="/admin/">← Admin editor</a></p>
+      </main>
+    </div>
+
+    <script src="/admin/vault.js"></script>
+    <script src="/admin/gate.js"></script>
+    <script>
+      (() => {
+        const vaultApi = window.AlkahafVault;
+        const gateApi = window.AlkahafGate;
+        const gate = document.getElementById("gate");
+        const form = document.getElementById("form");
+        const lockForm = document.getElementById("lock-form");
+        const doneCard = document.getElementById("done-card");
+        const dial = document.getElementById("dial");
+        const slots = document.getElementById("slots");
+        const slotEls = [...slots.children];
+        const count = document.getElementById("count");
+        const error = document.getElementById("error");
+        const continueBtn = document.getElementById("continue");
+        const remember = document.getElementById("remember");
+        const tabPassword = document.getElementById("tab-password");
+        const tabGithub = document.getElementById("tab-github");
+        const panelPassword = document.getElementById("panel-password");
+        const panelGithub = document.getElementById("panel-github");
+        const lockToken = document.getElementById("lock-token");
+        const lockPassword = document.getElementById("lock-password");
+        const lockConfirm = document.getElementById("lock-confirm");
+        const lockExpires = document.getElementById("lock-expires");
+        const lockNotifyList = document.getElementById("lock-notify-list");
+        const lockError = document.getElementById("lock-error");
+        const lockSubmit = document.getElementById("lock-submit");
+        const lockLabel = document.getElementById("lock-label");
+
+        let pin = "";
+        let booting = false;
+        let today = new Date();
+
+        const setLockTab = (name) => {
+          const passwordOn = name === "password";
+          tabPassword.classList.toggle("is-active", passwordOn);
+          tabGithub.classList.toggle("is-active", !passwordOn);
+          tabPassword.setAttribute("aria-selected", String(passwordOn));
+          tabGithub.setAttribute("aria-selected", String(!passwordOn));
+          panelPassword.hidden = !passwordOn;
+          panelGithub.hidden = passwordOn;
+        };
+
+        const showLock = async () => {
+          form.hidden = true;
+          doneCard.hidden = true;
+          lockForm.hidden = false;
+          lockError.hidden = true;
+          lockExpires.min = gateApi.dayStamp();
+          lockNotifyList.replaceChildren(
+            ...vaultApi.NOTIFY_EMAILS.map((email) => {
+              const item = document.createElement("li");
+              item.textContent = email;
+              return item;
+            }),
+          );
+          try {
+            const vault = await vaultApi.loadVault();
+            if (vault?.expires) lockExpires.value = vault.expires;
+          } catch {
+            /* First setup has no vault yet. */
+          }
+          setLockTab("password");
+          lockPassword.focus();
+        };
+
+        const showDone = () => {
+          form.hidden = true;
+          lockForm.hidden = true;
+          doneCard.hidden = false;
+        };
+
+        const setBusy = (busy, label) => {
+          booting = busy;
+          lockSubmit.disabled = busy;
+          lockLabel.textContent = label;
+        };
+
+        const saveLock = async (event) => {
+          event.preventDefault();
+          if (booting) return;
+          const password = lockPassword.value;
+          const confirm = lockConfirm.value;
+          lockError.hidden = true;
+          if (password.length < 8) {
+            setLockTab("password");
+            lockError.textContent = "Use at least 8 characters.";
+            lockError.hidden = false;
+            return;
+          }
+          if (password !== confirm) {
+            setLockTab("password");
+            lockError.textContent = "The two passwords do not match.";
+            lockError.hidden = false;
+            return;
+          }
+          const token = lockToken.value.trim();
+          if (!token) {
+            setLockTab("github");
+            lockError.textContent = "Paste the GitHub token first.";
+            lockError.hidden = false;
+            return;
+          }
+          const expires = lockExpires.value;
+          if (!expires) {
+            setLockTab("github");
+            lockError.textContent = "Set the GitHub token expiry date.";
+            lockError.hidden = false;
+            return;
+          }
+          if (vaultApi.daysUntilExpiry(expires) < 0) {
+            setLockTab("github");
+            lockError.textContent = "The expiry date has already passed.";
+            lockError.hidden = false;
+            return;
+          }
+          setBusy(true, "Saving…");
+          try {
+            await vaultApi.signIn(token);
+            const vault = {
+              ...(await vaultApi.encryptToken(token, password)),
+              expires,
+              notifyEmails: [...vaultApi.NOTIFY_EMAILS],
+            };
+            await vaultApi.saveVault(token, vault);
+            showDone();
+          } catch (err) {
+            lockError.textContent = err instanceof Error ? err.message : "Could not save the password lock.";
+            lockError.hidden = false;
+            setBusy(false, "Save lock");
+          }
+        };
+
+        const renderDial = () => {
+          dial.replaceChildren(
+            ...gateApi.dialKeys(today).map((digit) => {
+              const key = document.createElement("button");
+              key.type = "button";
+              key.className = "key";
+              key.textContent = digit;
+              key.addEventListener("click", () => pushDigit(digit));
+              return key;
+            }),
+          );
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "key is-delete";
+          del.id = "delete";
+          del.setAttribute("aria-label", "Delete last digit");
+          del.innerHTML =
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/></svg>';
+          del.addEventListener("click", backspace);
+          dial.appendChild(del);
+        };
+
+        const render = (failed = false) => {
+          slotEls.forEach((slot, index) => slot.classList.toggle("is-filled", index < pin.length));
+          slots.classList.toggle("is-error", failed);
+          dial.classList.toggle("is-error", failed);
+          error.hidden = !failed;
+          count.textContent = `${pin.length}/${gateApi.PIN_LENGTH}`;
+          continueBtn.disabled = booting || pin !== gateApi.dateCode(today);
+          document.getElementById("delete").disabled = booting || pin.length === 0;
+        };
+
+        const fail = () => {
+          slotEls.forEach((slot) => slot.classList.add("is-filled"));
+          slots.classList.add("is-error");
+          dial.classList.add("is-error");
+          error.hidden = false;
+          pin = "";
+          setTimeout(() => render(true), 450);
+        };
+
+        const enter = () => {
+          if (booting) return;
+          if (pin !== gateApi.dateCode(today)) return fail();
+          gateApi.unlock(remember.checked, today);
+          showLock();
+        };
+
+        const pushDigit = (digit) => {
+          if (booting || pin.length >= gateApi.PIN_LENGTH) return;
+          pin += digit;
+          render();
+          if (pin.length === gateApi.PIN_LENGTH) setTimeout(() => (pin === gateApi.dateCode(today) ? enter() : fail()), 90);
+        };
+
+        const backspace = () => {
+          if (booting) return;
+          pin = pin.slice(0, -1);
+          render();
+        };
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          enter();
+        });
+        lockForm.addEventListener("submit", saveLock);
+        tabPassword.onclick = () => setLockTab("password");
+        tabGithub.onclick = () => setLockTab("github");
+
+        addEventListener("keydown", (event) => {
+          if (booting || form.hidden || event.target === remember) return;
+          if (event.key >= "0" && event.key <= "9") {
+            event.preventDefault();
+            pushDigit(event.key);
+          } else if (event.key === "Backspace") {
+            event.preventDefault();
+            backspace();
+          }
+        });
+
+        setInterval(() => {
+          const now = new Date();
+          if (now.toDateString() !== today.toDateString()) {
+            today = now;
+            pin = "";
+            if (!form.hidden) {
+              renderDial();
+              render();
+            }
+          }
+        }, 60000);
+
+        gateApi.attachPeek(lockForm);
+        gateApi.attachGlow(gate);
+
+        if (gateApi.isUnlocked()) {
+          showLock();
+        } else {
+          renderDial();
+          render();
+        }
+      })();
+    </script>
+  </body>
+</html>

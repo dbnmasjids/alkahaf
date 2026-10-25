@@ -26,11 +26,11 @@ const AudioConverter = lazy(() => import("@/pages/AudioConverter"));
 
 const popupImports = [() => import("@/components/notices/NoticePosterDialog"), () => import("@/components/pwa/PwaInstallCard")];
 
-/** The admin page is a static file in `public/admin/`; send hosts that route `/admin` to the app over to it. */
-const AdminRedirect = () => {
+/** Static files in `public/admin/`; send hosts that route these paths to the app over to the HTML. */
+const AdminRedirect = ({ to }: { to: string }) => {
   useEffect(() => {
-    window.location.replace("/admin/index.html");
-  }, []);
+    window.location.replace(to);
+  }, [to]);
   return null;
 };
 
@@ -63,7 +63,8 @@ const App = () => {
             <Route path="/notices" element={<Notices />} />
             <Route path="/welfare-projects" element={<WelfareProjects />} />
             <Route path="/tools/audio-converter" element={<AudioConverter />} />
-            <Route path="/admin" element={<AdminRedirect />} />
+            <Route path="/admin" element={<AdminRedirect to="/admin/index.html" />} />
+            <Route path="/admin/lock" element={<AdminRedirect to="/admin/lock.html" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

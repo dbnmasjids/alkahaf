@@ -8,7 +8,6 @@
   const VAULT_PATH = "public/admin/vault.json";
   const VAULT_URL = "/admin/vault.json";
   const USER_KEY = "sveltia-cms.user";
-  const REPLACE_FLAG = "alkahaf:replace-token";
   /** Add addresses here to grow the locked reminder list. Mail is not sent yet. */
   const NOTIFY_EMAILS = ["alkahafpublications@gmail.com", "simtechx@gmail.com"];
   const ITERATIONS = 210000;
@@ -160,7 +159,6 @@
 
   window.AlkahafVault = {
     REPO,
-    REPLACE_FLAG,
     NOTIFY_EMAILS,
     daysUntilExpiry,
     expiryStage,

@@ -35,6 +35,7 @@ A file-by-file guide to the Al Kaḥaf Publications site: what each file does, w
 | `/welfare-projects` | `src/pages/WelfareProjects.tsx` | Welfare projects with progress bars |
 | `/notices` | `src/pages/Notices.tsx` | Notices carousel on its own page |
 | `/admin/` | `public/admin/index.html` | Admin page (not part of the React app) |
+| `/admin/lock.html` | `public/admin/lock.html` | Unlisted content-manager page: set or change the GitHub token and editor password |
 | `/tools/audio-converter` | `src/pages/AudioConverter.tsx` | Admin tool (unlisted, `noindex`): converts any audio or video file to MP3, 32 kbps, stereo, 44.1 kHz in the browser. Linked from the Audio file hint in the admin page |
 | anything else | `src/pages/NotFound.tsx` | 404 page, marked `noindex` |
 
@@ -62,10 +63,13 @@ The homepage loads with the app; the other pages are split into their own chunks
 
 | Path | Purpose |
 | --- | --- |
-| `admin/index.html` | Admin gate: cave backdrop, grid-line effects, a date access code (today as DDMM), then an editor password that unlocks the GitHub token. Once both are done it loads Sveltia CMS (pinned `@sveltia/cms@0.229` from unpkg). The date unlock is saved as today's date (`alkahaf:admin-gate`, in `sessionStorage`, or `localStorage` with "Remember until midnight") and only counts on that date, so the code is asked again after midnight. The GitHub token is stored by Sveltia as `sveltia-cms.user` until it expires. A notice bar appears at 14 days, 10 days, then in the last 7 days, with Replace token (`alkahaf:replace-token` in `sessionStorage`). It also restyles Sveltia's own sign-in screen and token dialog to match (CSS keyed to Sveltia 0.229's markup; re-check when the CMS version changes) |
+| `admin/index.html` | Admin gate: cave backdrop, grid-line effects, a date access code (today as DDMM), then the editor password that unlocks the GitHub token. Once both are done it loads Sveltia CMS (pinned `@sveltia/cms@0.229` from unpkg). The date unlock is saved as today's date (`alkahaf:admin-gate`, in `sessionStorage`, or `localStorage` with "Remember until midnight") and only counts on that date, so the code is asked again after midnight. The GitHub token is stored by Sveltia as `sveltia-cms.user` until it expires. A notice bar appears at 14 days, 10 days, then in the last 7 days (no replace button). It also restyles Sveltia's own sign-in screen and token dialog to match (CSS keyed to Sveltia 0.229's markup; re-check when the CMS version changes) |
+| `admin/lock.html` | Unlisted content-manager page. After the same date code, the site owner pastes the GitHub token, sets its expiry, and chooses the editor password. Editors never see this page |
+| `admin/gate.css` | Shared look for the admin gate and the content-manager page |
+| `admin/gate.js` | Shared date-code helpers, password eye icons, and cursor glow |
 | `admin/vault.js` | Encrypts the GitHub token with the editor password (PBKDF2 + AES-GCM), reads `vault.json`, and can commit an updated lock to GitHub. Also writes `sveltia-cms.user` so Sveltia opens already signed in. The token expiry date and locked reminder list (`NOTIFY_EMAILS`) are stored as plain fields beside the ciphertext |
 | `admin/expiry-mail.js` | Unused email helper for a later token-expiry mail. Not loaded by the admin page |
-| `admin/vault.json` | Encrypted GitHub token (no plaintext), plus `expires` (YYYY-MM-DD). Created the first time the owner sets an editor password; missing until then |
+| `admin/vault.json` | Encrypted GitHub token (no plaintext), plus `expires` (YYYY-MM-DD). Created by the site owner on `/admin/lock.html`; missing until then |
 | `admin/audio-autofill.js` | Loaded with the CMS. In the Audio Lectures editor, a new audio file (uploaded or picked from B2) fills in Length from its duration and, if Title is empty, Title from the MP3/M4A title tag or the file name. Relies on Sveltia's `[data-key-path]` field markup, so re-check it when the pinned CMS version changes |
 | `admin/config.yml` | CMS settings: GitHub backend (`dbnmasjids/alkahaf`, `main`), B2 media library, and one collection per JSON file, with the fields, hints and upload size limits |
 | `fonts/` | Self-hosted Fraunces (headings) and Inter (body), Latin and Latin Extended (for "ḥ"), with their OFL licences |
@@ -229,7 +233,7 @@ Configured in `vite.config.ts` and applied by `src/lib/pwaRegister.ts`:
 - **Audio:** always streamed, never cached.
 - **New deploys:** detected within a minute; the page shows the update pill and reloads itself.
 
-Browser storage keys: `alkahaf-intro-seen` (session), `alkahaf:chunk-reload-at` (session), `alkahaf:pwa-install-*` (local), `alkahaf:admin-gate` (session or local), `alkahaf:replace-token` (session; opens the replace-token form after the date code).
+Browser storage keys: `alkahaf-intro-seen` (session), `alkahaf:chunk-reload-at` (session), `alkahaf:pwa-install-*` (local), `alkahaf:admin-gate` (session or local).
 
 ## Pending
 
@@ -244,6 +248,7 @@ Browser storage keys: `alkahaf-intro-seen` (session), `alkahaf:chunk-reload-at` 
 | "Visits" counter | `totalVisits` in `src/data/siteContent.ts` |
 | Admin fields, upload folders and size limits | `public/admin/config.yml` |
 | Admin access-code screen | `public/admin/index.html` |
+| GitHub token and editor password | `public/admin/lock.html` |
 | Colours | `src/index.css` (variables) and `tailwind.config.ts` |
 | SEO and social preview text | `index.html` (site-wide defaults, structured data); per-page descriptions in each `pages/*.tsx` |
 | App name and icons | `public/site.webmanifest`, `public/icons/` |
