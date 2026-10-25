@@ -238,6 +238,18 @@
       }
       .ghost:hover { color: var(--ink); }
       .ghost:disabled { opacity: 0.45; cursor: default; }
+      .tabs {
+        display: flex; gap: 0.35rem; margin-top: 1.15rem; padding: 0.3rem;
+        border-radius: 0.9rem; border: 1px solid rgba(27, 38, 54, 0.18); background: rgba(27, 38, 54, 0.05);
+      }
+      .tab {
+        flex: 1; height: 2.35rem; border: 0; border-radius: 0.65rem; background: transparent;
+        color: rgba(27, 38, 54, 0.55); font: 600 12px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      }
+      .tab.is-active { background: var(--gold); color: var(--ink); box-shadow: 0 4px 12px rgba(217, 164, 65, 0.35); }
+      .tab:focus-visible { outline: 2px solid rgba(217, 164, 65, 0.6); outline-offset: 2px; }
+      .tab-panel > .field:first-child { margin-top: 0.85rem; }
 
       /* ── CMS sign-in screen ────────────────────────────────────────────── */
       /* Sveltia CMS 0.229 markup; `:has(.inner > img.logo)` only matches while its sign-in screen shows. */
@@ -383,35 +395,43 @@
           <button type="button" class="ghost" id="replace-token">The GitHub token expired</button>
         </form>
 
-        <form class="card" id="lock-form" hidden>
+        <form class="card" id="lock-form" hidden novalidate>
           <p class="card-eyebrow">Content manager</p>
           <h2 id="lock-title">Lock the editor</h2>
           <p class="card-lead" id="lock-lead">Paste the GitHub token once, set its expiry date, and choose a password. Other people type the password, not the token. The live site uses this after the next publish.</p>
-          <div class="field" id="lock-token-field">
-            <label for="lock-token">GitHub token</label>
-            <input id="lock-token" name="token" type="password" autocomplete="off" spellcheck="false" />
+          <div class="tabs" role="tablist" aria-label="Lock the editor">
+            <button type="button" class="tab is-active" id="tab-password" role="tab" aria-selected="true" aria-controls="panel-password">Password</button>
+            <button type="button" class="tab" id="tab-github" role="tab" aria-selected="false" aria-controls="panel-github">GitHub</button>
           </div>
-          <div class="field">
-            <label for="lock-expires">GitHub token expiry</label>
-            <input id="lock-expires" name="expires" type="date" required />
-            <p class="field-hint">Copy the expiry date from GitHub. This page warns at 14 days, 10 days, and in the last 7 days.</p>
+          <div class="tab-panel" id="panel-password" role="tabpanel" aria-labelledby="tab-password">
+            <div class="field" id="lock-current-field" hidden>
+              <label for="lock-current">Current password</label>
+              <input id="lock-current" name="current" type="password" autocomplete="current-password" minlength="8" />
+            </div>
+            <div class="field">
+              <label for="lock-password" id="lock-password-label">New password</label>
+              <input id="lock-password" name="new-password" type="password" autocomplete="new-password" required minlength="8" />
+            </div>
+            <div class="field">
+              <label for="lock-confirm">Confirm password</label>
+              <input id="lock-confirm" name="confirm" type="password" autocomplete="new-password" required minlength="8" />
+            </div>
           </div>
-          <div class="field">
-            <span class="field-label" id="lock-notify-label">Reminder email</span>
-            <ul class="locked-emails" id="lock-notify-list" aria-labelledby="lock-notify-label"></ul>
-            <p class="field-hint">Fixed in code. Mail is not sent yet.</p>
-          </div>
-          <div class="field" id="lock-current-field" hidden>
-            <label for="lock-current">Current password</label>
-            <input id="lock-current" name="current" type="password" autocomplete="current-password" minlength="8" />
-          </div>
-          <div class="field">
-            <label for="lock-password" id="lock-password-label">Password</label>
-            <input id="lock-password" name="new-password" type="password" autocomplete="new-password" required minlength="8" />
-          </div>
-          <div class="field">
-            <label for="lock-confirm">Confirm password</label>
-            <input id="lock-confirm" name="confirm" type="password" autocomplete="new-password" required minlength="8" />
+          <div class="tab-panel" id="panel-github" role="tabpanel" aria-labelledby="tab-github" hidden>
+            <div class="field" id="lock-token-field">
+              <label for="lock-token">GitHub token</label>
+              <input id="lock-token" name="token" type="password" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="lock-expires">GitHub token expiry</label>
+              <input id="lock-expires" name="expires" type="date" required />
+              <p class="field-hint">Copy the expiry date from GitHub. This page warns at 14 days, 10 days, and in the last 7 days.</p>
+            </div>
+            <div class="field">
+              <span class="field-label" id="lock-notify-label">Reminder email</span>
+              <ul class="locked-emails" id="lock-notify-list" aria-labelledby="lock-notify-label"></ul>
+              <p class="field-hint">Fixed in code. Mail is not sent yet.</p>
+            </div>
           </div>
           <p class="error" id="lock-error" role="alert" hidden></p>
           <button type="submit" class="continue" id="lock-submit">
@@ -558,6 +578,10 @@
         const lockLabel = document.getElementById("lock-label");
         const lockBack = document.getElementById("lock-back");
         const lockSkip = document.getElementById("lock-skip");
+        const tabPassword = document.getElementById("tab-password");
+        const tabGithub = document.getElementById("tab-github");
+        const panelPassword = document.getElementById("panel-password");
+        const panelGithub = document.getElementById("panel-github");
 
         let pin = "";
         let booting = false;
@@ -597,6 +621,16 @@
           loadCms();
         };
 
+        const setLockTab = (name) => {
+          const passwordOn = name === "password";
+          tabPassword.classList.toggle("is-active", passwordOn);
+          tabGithub.classList.toggle("is-active", !passwordOn);
+          tabPassword.setAttribute("aria-selected", String(passwordOn));
+          tabGithub.setAttribute("aria-selected", String(!passwordOn));
+          panelPassword.hidden = !passwordOn;
+          panelGithub.hidden = passwordOn;
+        };
+
         const showLock = async (mode) => {
           lockMode = mode;
           passwordForm.hidden = true;
@@ -608,7 +642,7 @@
           lockCurrent.required = mode === "change";
           lockBack.hidden = mode === "setup";
           lockSkip.hidden = mode !== "setup";
-          lockPasswordLabel.textContent = mode === "change" ? "New password" : "Password";
+          lockPasswordLabel.textContent = "New password";
           lockTitle.textContent = mode === "change" ? "Change password" : mode === "replace" ? "New GitHub token" : "Lock the editor";
           lockLead.textContent =
             mode === "change"
@@ -633,7 +667,9 @@
           } catch {
             /* First setup has no vault yet. */
           }
-          (mode === "change" ? lockCurrent : lockToken).focus();
+          setLockTab(mode === "replace" ? "github" : "password");
+          if (mode === "replace") lockToken.focus();
+          else (mode === "change" ? lockCurrent : lockPassword).focus();
         };
 
         const showPassword = () => {
@@ -719,11 +755,13 @@
           const confirm = lockConfirm.value;
           lockError.hidden = true;
           if (password.length < 8) {
+            setLockTab("password");
             lockError.textContent = "Use at least 8 characters.";
             lockError.hidden = false;
             return;
           }
           if (password !== confirm) {
+            setLockTab("password");
             lockError.textContent = "The two passwords do not match.";
             lockError.hidden = false;
             return;
@@ -736,10 +774,19 @@
               if (!vault) throw new Error("No password lock is saved yet.");
               token = await vaultApi.decryptToken(vault, lockCurrent.value);
             }
-            if (!token) throw new Error("Paste the GitHub token first.");
+            if (!token) {
+              setLockTab("github");
+              throw new Error("Paste the GitHub token first.");
+            }
             const expires = lockExpires.value;
-            if (!expires) throw new Error("Set the GitHub token expiry date.");
-            if (vaultApi.daysUntilExpiry(expires) < 0) throw new Error("The expiry date has already passed.");
+            if (!expires) {
+              setLockTab("github");
+              throw new Error("Set the GitHub token expiry date.");
+            }
+            if (vaultApi.daysUntilExpiry(expires) < 0) {
+              setLockTab("github");
+              throw new Error("The expiry date has already passed.");
+            }
             await vaultApi.signIn(token);
             const vault = {
               ...(await vaultApi.encryptToken(token, password)),
@@ -836,6 +883,8 @@
         document.getElementById("change-password").addEventListener("click", () => showLock("change"));
         document.getElementById("replace-token").addEventListener("click", () => showLock("replace"));
         lockBack.addEventListener("click", showPassword);
+        tabPassword.onclick = () => setLockTab("password");
+        tabGithub.onclick = () => setLockTab("github");
         lockSkip.onclick = () => {
           finish();
         };
