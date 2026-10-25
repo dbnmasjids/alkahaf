@@ -1,12 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-
-const SITE_URL = "https://alkahafpublications.org";
-const SITE_NAME = "Al Kaḥaf Publications";
-/** Same as the <title> and description in index.html. */
-const HOME_TITLE = `${SITE_NAME} - Wisdom for the Mind, Light for the Soul`;
-const HOME_DESCRIPTION =
-  "Wisdom for the Mind, Light for the Soul. Providing authentic Islamic knowledge and fostering community growth in Zambia and beyond. Access Islamic articles, ebooks, audio lectures, and support welfare projects.";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL, setPageJsonLd } from "@/lib/seo";
 
 interface PageMeta {
   title?: string;
@@ -24,9 +18,9 @@ const setMeta = (attribute: "name" | "property", key: string, content: string) =
 };
 
 /**
- * Title, description and canonical URL for search results and link previews; the homepage passes nothing.
- * index.html carries no canonical link: every route serves that same file, so a fixed one would point
- * all pages at the homepage. Google reads the one added here after rendering.
+ * Title, description, canonical URL and page JSON-LD for search results and link previews.
+ * The homepage passes nothing. index.html has a homepage canonical as the first-paint default;
+ * this hook replaces it after each route change.
  */
 export const usePageMeta = ({ title, description }: PageMeta = {}) => {
   const { pathname } = useLocation();
@@ -37,6 +31,7 @@ export const usePageMeta = ({ title, description }: PageMeta = {}) => {
     const url = `${SITE_URL}${pathname === "/" ? "/" : pathname.replace(/\/+$/, "")}`;
 
     document.title = fullTitle;
+    setMeta("name", "title", fullTitle);
     setMeta("name", "description", summary);
     setMeta("property", "og:title", fullTitle);
     setMeta("property", "og:description", summary);
@@ -51,5 +46,6 @@ export const usePageMeta = ({ title, description }: PageMeta = {}) => {
       document.head.appendChild(canonical);
     }
     canonical.href = url;
+    setPageJsonLd(pathname, fullTitle, summary);
   }, [title, description, pathname]);
 };

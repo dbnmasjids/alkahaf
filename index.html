@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,6 +5,7 @@
     <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://alkahafpublications.org/" />
     <link rel="preload" as="image" href="/images/backdrop-mobile.avif" type="image/avif" media="(max-width: 767px)" />
     <link rel="preload" as="image" href="/images/backdrop.avif" type="image/avif" media="(min-width: 768px)" />
     <link rel="preload" as="image" href="/images/logo.webp" type="image/webp" fetchpriority="high" />
@@ -13,32 +13,32 @@
     <link rel="preload" as="font" href="/fonts/inter-latin.woff2" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style>html, body { background-color: hsl(214 50% 10%); }</style>
-    
-    <!-- Primary Meta Tags -->
-    <title>Al Kaḥaf Publications - Wisdom for the Mind, Light for the Soul</title>
-    <meta name="title" content="Al Kaḥaf Publications - Wisdom for the Mind, Light for the Soul" />
-    <meta name="description" content="Wisdom for the Mind, Light for the Soul. Providing authentic Islamic knowledge and fostering community growth in Zambia and beyond. Access Islamic articles, ebooks, audio lectures, and support welfare projects." />
-    <meta name="keywords" content="Islamic publications, Islamic articles, Islamic ebooks, Islamic audio, Zambia Islam, Islamic knowledge, Quran studies, Hadith, Islamic welfare, Al Kahaf, Muslim community Lusaka" />
+
+    <!-- Primary Meta Tags. usePageMeta updates title, description, canonical and og/twitter per route. -->
+    <title>Al Kaḥaf Publications | Islamic articles, e-books and lectures</title>
+    <meta name="title" content="Al Kaḥaf Publications | Islamic articles, e-books and lectures" />
+    <meta name="description" content="Free Islamic articles, e-books and audio lectures from Al Kaḥaf Publications in Lusaka, Zambia. Read online, download, listen, and support community welfare projects." />
     <meta name="author" content="Al Kaḥaf Publications" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <!-- Canonical link and og:url are set per page by usePageMeta: every route serves this file. -->
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Al Kaḥaf Publications" />
-    <meta property="og:title" content="Al Kaḥaf Publications - Wisdom for the Mind, Light for the Soul" />
-    <meta property="og:description" content="Providing authentic Islamic knowledge and fostering community growth. Access Islamic articles, ebooks, audio lectures, and support welfare projects in Zambia." />
+    <meta property="og:url" content="https://alkahafpublications.org/" />
+    <meta property="og:title" content="Al Kaḥaf Publications | Islamic articles, e-books and lectures" />
+    <meta property="og:description" content="Free Islamic articles, e-books and audio lectures from Al Kaḥaf Publications in Lusaka, Zambia. Read online, download, listen, and support community welfare projects." />
     <meta property="og:image" content="https://alkahafpublications.org/images/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Al Kaḥaf Publications – Wisdom for the Mind, Light for the Soul" />
-    <meta property="og:locale" content="en_US" />
-    
+    <meta property="og:locale" content="en_ZM" />
+    <meta property="og:locale:alternate" content="en_US" />
+
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Al Kaḥaf Publications - Wisdom for the Mind, Light for the Soul" />
-    <meta name="twitter:description" content="Providing authentic Islamic knowledge and fostering community growth. Access Islamic articles, ebooks, audio lectures, and support welfare projects." />
+    <meta name="twitter:title" content="Al Kaḥaf Publications | Islamic articles, e-books and lectures" />
+    <meta name="twitter:description" content="Free Islamic articles, e-books and audio lectures from Al Kaḥaf Publications in Lusaka, Zambia." />
     <meta name="twitter:image" content="https://alkahafpublications.org/images/og-image.jpg" />
     <meta name="twitter:image:alt" content="Al Kaḥaf Publications – Wisdom for the Mind, Light for the Soul" />
     
@@ -67,9 +67,14 @@
             "name": "Al Kaḥaf Publications",
             "alternateName": "Al Kahaf Publications",
             "url": "https://alkahafpublications.org/",
-            "logo": "https://alkahafpublications.org/icons/icon-512.png",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://alkahafpublications.org/icons/icon-512.png",
+              "width": 512,
+              "height": 512
+            },
             "image": "https://alkahafpublications.org/images/og-image.jpg",
-            "description": "Authentic Islamic knowledge and community welfare in Zambia: Islamic articles, e-books, audio lectures and welfare projects.",
+            "description": "Free Islamic articles, e-books and audio lectures from Lusaka, Zambia, plus community welfare projects.",
             "slogan": "Wisdom for the Mind, Light for the Soul",
             "email": "alkahafpublications@gmail.com",
             "telephone": "+260777542408",
@@ -78,7 +83,8 @@
               "addressLocality": "Lusaka",
               "addressCountry": "ZM"
             },
-            "areaServed": "Zambia",
+            "areaServed": { "@type": "Country", "name": "Zambia" },
+            "knowsAbout": ["Islamic publications", "Quran studies", "Islamic audio lectures", "community welfare"],
             "sameAs": ["https://www.instagram.com/al.kahafpublications/"]
           },
           {
@@ -87,8 +93,20 @@
             "url": "https://alkahafpublications.org/",
             "name": "Al Kaḥaf Publications",
             "alternateName": ["Al Kahaf Publications", "Al Kahaf"],
+            "description": "Free Islamic articles, e-books and audio lectures from Lusaka, Zambia.",
             "inLanguage": "en",
             "publisher": { "@id": "https://alkahafpublications.org/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://alkahafpublications.org/#webpage",
+            "url": "https://alkahafpublications.org/",
+            "name": "Al Kaḥaf Publications | Islamic articles, e-books and lectures",
+            "description": "Free Islamic articles, e-books and audio lectures from Al Kaḥaf Publications in Lusaka, Zambia. Read online, download, listen, and support community welfare projects.",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://alkahafpublications.org/#website" },
+            "about": { "@id": "https://alkahafpublications.org/#organization" },
+            "primaryImageOfPage": "https://alkahafpublications.org/images/og-image.jpg"
           }
         ]
       }

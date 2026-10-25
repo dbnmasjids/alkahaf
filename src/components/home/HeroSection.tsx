@@ -30,7 +30,7 @@ const HeroSection = ({ revealed = true }: HeroSectionProps) => {
         <div className="mx-auto max-w-3xl">
           <img
             src={LOGO_IMAGE}
-            alt="Al Kahaf Publications logo"
+            alt="Al Kaḥaf Publications logo"
             className={`mx-auto mb-8 h-20 w-auto drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:h-24 md:h-28 ${rise}`}
             style={delay(150)}
             width="86"
@@ -49,6 +49,7 @@ const HeroSection = ({ revealed = true }: HeroSectionProps) => {
             style={delay(400)}
           >
             Al Kahaf
+            <span className="sr-only"> Publications</span>
           </h1>
 
           <div className="mt-6 flex items-center justify-center gap-4" aria-hidden="true">

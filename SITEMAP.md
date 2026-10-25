@@ -48,7 +48,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `README.md` | Setup, commands, admin page and B2 setup |
 | `SITEMAP.md` | This file |
 | `package.json`, `package-lock.json` | Dependencies and scripts (`dev`, `build`, `build:dev`, `preview`, `lint`) |
-| `index.html` | HTML shell: meta and social tags, Organization and WebSite structured data (JSON-LD) for Google, font and backdrop preloads, theme colour |
+| `index.html` | HTML shell: homepage title, description, canonical URL, social tags, Organization / WebSite / WebPage structured data (JSON-LD) for Google, font and backdrop preloads, theme colour |
 | `vite.config.ts` | Dev server, `@` → `src` alias, Lovable tagger (dev only), PWA and offline caching rules, and the `virtual:library-file-sizes` plugin that reads e-book PDF sizes from B2 at build time |
 | `tailwind.config.ts` | Theme colours (navy, gold, section colours), fonts, and the custom animations (`rise`, `ken-burns`, `tracking-in`, `draw-line`, `drop-in`, `intro-logo`, `fade-in`, `sheen`, `nudge`) |
 | `postcss.config.js` | Tailwind + Autoprefixer |
@@ -178,7 +178,7 @@ Each file is a JSON array, and each array order is the order shown on the site.
 
 | File | Purpose |
 | --- | --- |
-| `usePageMeta.ts` | Sets each page's title ("Audio Library – Al Kaḥaf Publications"), meta description, canonical link and og/twitter title, description and URL; used by `pages/Index.tsx` and `SectionPageLayout` (pages pass `description`). `index.html` deliberately has no canonical: every route serves that file |
+| `usePageMeta.ts` | Sets each page's title ("Audio Library – Al Kaḥaf Publications"), meta description, canonical link, og/twitter tags and page JSON-LD; used by `pages/Index.tsx` and `SectionPageLayout` (pages pass `description`). `index.html` starts with the homepage canonical; this hook replaces it after each route |
 | `usePwaInstall.ts` | Install prompt state: visit counting, reminder schedule (visits 1 and 5, then every 5), snooze and opt-out |
 
 ### `lib/`
@@ -189,7 +189,8 @@ Each file is a JSON array, and each array order is the order shown on the site.
 | `convertAudio.ts` | ffmpeg.wasm conversion for the audio converter. The engine (`@ffmpeg/core`, about 31 MB) loads from unpkg the first time it is used, never on public pages |
 | `pwaRegister.ts` | Registers the service worker, checks for updates every 60 seconds and when the tab regains focus, applies new builds automatically, and recovers from missing code chunks after a deploy |
 | `styles.ts` | Shared class strings: `goldGlowButton`, `premiumCard`, `cardAccentLine` |
-| `intro.ts` | Decides whether the homepage intro plays (once per session, never with reduced motion) |
+| `intro.ts` | Decides whether the homepage intro plays (once per session, never with reduced motion, never for search crawlers) |
+| `seo.ts` | Site URL, homepage title and description, and per-page JSON-LD (WebPage/CollectionPage, breadcrumbs, lists of articles, e-books, lectures, notices and welfare projects) |
 | `motion.ts` | `prefersReducedMotion()` |
 | `navMemory.ts` | Remembers scroll position and origin page per history entry |
 | `utils.ts` | `cn()`, which merges Tailwind classes |
@@ -250,7 +251,7 @@ Browser storage keys: `alkahaf-intro-seen` (session), `alkahaf:chunk-reload-at` 
 | Admin access-code screen | `public/admin/index.html` |
 | GitHub token and editor password | `public/admin/lock.html` |
 | Colours | `src/index.css` (variables) and `tailwind.config.ts` |
-| SEO and social preview text | `index.html` (site-wide defaults, structured data); per-page descriptions in each `pages/*.tsx` |
+| SEO and social preview text | `index.html` (site-wide defaults, structured data); `src/lib/seo.ts`; per-page descriptions in each `pages/*.tsx` |
 | App name and icons | `public/site.webmanifest`, `public/icons/` |
 | Offline caching | `workbox` in `vite.config.ts` |
 | Cache or security headers | `vercel.json`, `public/_headers` and `public/.htaccess` (one per host type; keep them in step). No `X-Frame-Options` or CSP on purpose: they would block the Lovable editor preview and the CMS script from unpkg |
