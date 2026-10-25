@@ -206,6 +206,16 @@
       }
       .field input:focus { outline: 2px solid rgba(217, 164, 65, 0.6); outline-offset: 1px; }
       .field input.is-error { border-color: rgba(220, 38, 38, 0.55); }
+      .secret { position: relative; margin-top: 0.4rem; }
+      .field .secret input { margin-top: 0; padding-right: 2.75rem; }
+      .peek {
+        position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
+        width: 2.05rem; height: 2.05rem; display: flex; align-items: center; justify-content: center;
+        border: 0; border-radius: 0.5rem; background: transparent; color: rgba(27, 38, 54, 0.45); cursor: pointer;
+      }
+      .peek:hover { color: var(--ink); background: rgba(27, 38, 54, 0.07); }
+      .peek[aria-pressed="true"] { color: var(--gold-deep); }
+      .peek:focus-visible { outline: 2px solid rgba(217, 164, 65, 0.6); outline-offset: 1px; }
       .field-hint { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.45; color: rgba(27, 38, 54, 0.55); }
       .locked-emails {
         list-style: none; margin: 0.4rem 0 0; padding: 0.35rem 0.75rem;
@@ -582,6 +592,32 @@
         const tabGithub = document.getElementById("tab-github");
         const panelPassword = document.getElementById("panel-password");
         const panelGithub = document.getElementById("panel-github");
+
+        const eyeOpen =
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7"/><circle cx="12" cy="12" r="3"/></svg>';
+        const eyeOff =
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.3 4.4"/><path d="M6.1 6.1A18 18 0 0 0 2 12s3.5 7 10 7a11 11 0 0 0 4.4-.9"/></svg>';
+        document.querySelectorAll("#password-form input[type=password], #lock-form input[type=password]").forEach((input) => {
+          const wrap = document.createElement("div");
+          wrap.className = "secret";
+          input.parentElement.insertBefore(wrap, input);
+          wrap.appendChild(input);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "peek";
+          button.setAttribute("aria-label", "Show password");
+          button.setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-controls", input.id);
+          button.innerHTML = eyeOpen;
+          button.addEventListener("click", () => {
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            button.setAttribute("aria-pressed", String(show));
+            button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+            button.innerHTML = show ? eyeOff : eyeOpen;
+          });
+          wrap.appendChild(button);
+        });
 
         let pin = "";
         let booting = false;
