@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { LOGO_IMAGE } from "@/data/assets";
 import { markIntroPlayed } from "@/lib/intro";
 
-const HOLD_MS = 1600;
-const OPEN_MS = 1100;
+const HOLD_MS = 900;
+const OPEN_MS = 700;
 
 const curtainClass =
-  "absolute inset-x-0 h-1/2 bg-[hsl(214_50%_10%)] transition-transform [transition-duration:1100ms] [transition-timing-function:cubic-bezier(0.76,0,0.24,1)]";
+  "absolute inset-x-0 h-1/2 bg-[hsl(214_50%_10%)] transition-transform [transition-duration:700ms] [transition-timing-function:cubic-bezier(0.76,0,0.24,1)]";
 
-const CinematicIntro = ({ onReveal }: { onReveal: () => void }) => {
+const CinematicIntro = () => {
   const [phase, setPhase] = useState<"title" | "opening" | "done">("title");
 
   useEffect(() => {
@@ -29,10 +29,9 @@ const CinematicIntro = ({ onReveal }: { onReveal: () => void }) => {
     if (phase !== "opening") {
       return;
     }
-    onReveal();
     const timer = window.setTimeout(() => setPhase("done"), OPEN_MS);
     return () => window.clearTimeout(timer);
-  }, [phase, onReveal]);
+  }, [phase]);
 
   if (phase === "done") {
     return null;
@@ -55,7 +54,7 @@ const CinematicIntro = ({ onReveal }: { onReveal: () => void }) => {
           alt=""
           width="86"
           height="112"
-          className="h-24 w-auto animate-intro-logo drop-shadow-[0_0_28px_hsl(38_70%_55%/0.45)] sm:h-28"
+          className="h-24 w-[4.61rem] animate-intro-logo drop-shadow-[0_0_28px_hsl(38_70%_55%/0.45)] sm:h-28 sm:w-[5.38rem]"
         />
         <span
           className="mt-7 h-px w-44 animate-draw-line bg-gradient-to-r from-transparent via-gold to-transparent sm:w-56"

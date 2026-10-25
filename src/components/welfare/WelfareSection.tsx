@@ -14,8 +14,8 @@ const viewModes = [
 ] as const;
 
 const ProjectIcon = ({ className }: { className?: string }) => (
-  <div className={cn("flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-dark-yellow/20 to-dark-yellow/30 shadow-lg", className)}>
-    <TrendingUp className="h-8 w-8 text-dark-yellow" />
+  <div className={cn("flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-deep/20 to-gold-deep/30 shadow-lg", className)}>
+    <TrendingUp className="h-8 w-8 text-gold-deep" />
   </div>
 );
 
@@ -82,7 +82,7 @@ const WelfareSection = () => {
                 <div className="mb-4 space-y-3">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Progress</span>
-                    <span className="font-medium text-dark-yellow">{project.progress}%</span>
+                    <span className="font-medium text-gold-deep">{project.progress}%</span>
                   </div>
                   <ProgressBar progress={project.progress} />
                 </div>
@@ -106,7 +106,7 @@ const WelfareSection = () => {
                         <p className="text-sm text-muted-foreground">{project.location}</p>
                       </div>
                       <div className="text-right">
-                        <div className="text-sm font-medium text-dark-yellow">{project.progress}%</div>
+                        <div className="text-sm font-medium text-gold-deep">{project.progress}%</div>
                         <div className="text-xs text-muted-foreground">{project.supporters} supporters</div>
                       </div>
                     </div>

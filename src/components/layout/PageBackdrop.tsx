@@ -1,6 +1,6 @@
 interface PageBackdropProps {
   tinted?: boolean;
-  /** Slow zoom-out as the page opens. */
+  /** Slow zoom-out behind the intro curtains only. */
   cinematic?: boolean;
 }
 

@@ -7,24 +7,15 @@ import PwaUpdateToast from "@/components/pwa/PwaUpdateToast";
 import ScrollManager from "@/components/layout/ScrollManager";
 import SkipLink from "@/components/layout/SkipLink";
 import Index from "@/pages/Index";
+import { loadAudio, loadInsights, loadNotFound, loadNotices, loadWelfare, prefetchIdleAssets } from "@/lib/prefetch";
 
-const pageImports = {
-  insights: () => import("@/pages/IslamicInsights"),
-  audio: () => import("@/pages/AudioLibrary"),
-  welfare: () => import("@/pages/WelfareProjects"),
-  notices: () => import("@/pages/Notices"),
-  notFound: () => import("@/pages/NotFound"),
-};
-
-const IslamicInsights = lazy(pageImports.insights);
-const AudioLibrary = lazy(pageImports.audio);
-const WelfareProjects = lazy(pageImports.welfare);
-const Notices = lazy(pageImports.notices);
-const NotFound = lazy(pageImports.notFound);
-/** Admin tool: left out of `pageImports` so visitors never prefetch it. */
+const IslamicInsights = lazy(loadInsights);
+const AudioLibrary = lazy(loadAudio);
+const WelfareProjects = lazy(loadWelfare);
+const Notices = lazy(loadNotices);
+const NotFound = lazy(loadNotFound);
+/** Admin tool: visitors never prefetch it. */
 const AudioConverter = lazy(() => import("@/pages/AudioConverter"));
-
-const popupImports = [() => import("@/components/notices/NoticePosterDialog"), () => import("@/components/pwa/PwaInstallCard")];
 
 /** Static files in `public/admin/`; send hosts that route these paths to the app over to the HTML. */
 const AdminRedirect = ({ to }: { to: string }) => {
@@ -37,12 +28,11 @@ const AdminRedirect = ({ to }: { to: string }) => {
 /** Fetches the other pages and homepage popups once the browser is idle so opening them is instant. */
 const usePrefetchPages = () => {
   useEffect(() => {
-    const prefetch = () => [...Object.values(pageImports), ...popupImports].forEach((load) => void load());
     if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(prefetch, { timeout: 4000 });
+      const id = window.requestIdleCallback(prefetchIdleAssets, { timeout: 1200 });
       return () => window.cancelIdleCallback(id);
     }
-    const id = window.setTimeout(prefetch, 2000);
+    const id = window.setTimeout(prefetchIdleAssets, 800);
     return () => window.clearTimeout(id);
   }, []);
 };
@@ -52,7 +42,7 @@ const App = () => {
 
   return (
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true }}>
         <SkipLink />
         <ScrollManager />
         <Suspense fallback={<LoadingSpinner />}>

@@ -31,7 +31,7 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section data-nav-theme="dark" className="py-24 md:py-28 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-md md:backdrop-blur-2xl md:backdrop-saturate-150">
+    <section className="py-24 md:py-28 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-md md:backdrop-blur-2xl md:backdrop-saturate-150">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-10">
@@ -61,22 +61,16 @@ const NewsletterSection = () => {
               </Button>
             </form>
             
-            {message && (
-              <p 
-                id="newsletter-message"
-                className={`text-sm mt-4 ${status === "error" ? "text-red-300" : "text-green-300"}`}
-                role={status === "error" ? "alert" : "status"}
-                aria-live="polite"
-              >
-                {message}
-              </p>
-            )}
-            
-            {!message && (
-              <p className="text-sm text-white/70 mt-4">
-                We respect your privacy. Unsubscribe at any time.
-              </p>
-            )}
+            <p
+              id="newsletter-message"
+              className={`mt-4 min-h-5 text-sm ${
+                status === "error" ? "text-red-300" : status === "success" ? "text-green-300" : "text-white/70"
+              }`}
+              role={status === "error" ? "alert" : "status"}
+              aria-live="polite"
+            >
+              {message || "We respect your privacy. Unsubscribe at any time."}
+            </p>
           </div>
           
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-10 text-white/75">

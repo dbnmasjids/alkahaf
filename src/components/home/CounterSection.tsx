@@ -65,7 +65,6 @@ const CounterSection = () => {
   return (
     <section 
       ref={sectionRef}
-      data-nav-theme="dark"
       className="relative py-24 md:py-32 overflow-hidden bg-[hsl(214_50%_8%/0.35)]"
       aria-labelledby="impact-heading"
     >

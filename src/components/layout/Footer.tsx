@@ -4,6 +4,7 @@ import { Instagram, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import type { FooterModalType } from "./FooterModals";
 import { LOGO_IMAGE } from "@/data/assets";
 import { CONTACT_EMAIL, CONTACT_LOCATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, INSTAGRAM_URL } from "@/data/contact";
+import { prefetchOnIntent } from "@/lib/prefetch";
 
 const FooterModals = lazy(() => import("./FooterModals"));
 
@@ -45,7 +46,7 @@ const Footer = () => {
   };
 
   return (
-    <footer data-nav-theme="dark" className="relative bg-primary text-primary-foreground">
+    <footer className="relative bg-primary text-primary-foreground">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
 
       <div className="container mx-auto px-5 pt-14 pb-24 sm:pb-8 md:px-4 md:pt-16">
@@ -56,7 +57,7 @@ const Footer = () => {
               <img
                 src={LOGO_IMAGE}
                 alt="Al Kahaf Publications logo"
-                className="h-12 w-auto"
+                className="h-12 w-[2.31rem]"
                 width="37"
                 height="48"
                 loading="lazy"
@@ -92,6 +93,7 @@ const Footer = () => {
                 <li key={link.name}>
                   <Link
                     to={link.to}
+                    {...prefetchOnIntent(link.to)}
                     className="flex h-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 text-sm text-primary-foreground/85 transition-colors duration-200 hover:border-gold/40 hover:text-gold md:justify-start md:border-0 md:bg-transparent md:p-0"
                   >
                     {link.name}

@@ -1,7 +1,8 @@
+/** Thin bar only: a full-page spinner used to replace the route and made every navigation jump. */
 const LoadingSpinner = () => (
-  <div className="flex min-h-screen items-center justify-center bg-[hsl(214_50%_10%)]" role="status">
-    <div className="h-12 w-12 animate-spin rounded-full border-4 border-gold border-t-transparent" aria-hidden="true" />
-    <span className="sr-only">Loading Al Kahaf Publications…</span>
+  <div className="fixed inset-x-0 top-0 z-[60] h-0.5 overflow-hidden" role="status">
+    <div className="h-full w-1/3 animate-pulse bg-gold" aria-hidden="true" />
+    <span className="sr-only">Loading Al Kaḥaf Publications…</span>
   </div>
 );
 

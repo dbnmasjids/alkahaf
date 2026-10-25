@@ -7,6 +7,7 @@ import { goldGlowButton } from "@/lib/styles";
 import { getOrigin } from "@/lib/navMemory";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { cn } from "@/lib/utils";
+import { prefetchOnIntent } from "@/lib/prefetch";
 
 interface SectionPageLayoutProps {
   icon: LucideIcon;
@@ -63,6 +64,7 @@ const SectionPageLayout = ({ icon: Icon, title, subtitle, description, iconClass
                       to={to}
                       aria-current={active ? "page" : undefined}
                       onClick={active ? scrollToTop : undefined}
+                      {...prefetchOnIntent(to)}
                       className={cn(
                         "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:text-sm",
                         active

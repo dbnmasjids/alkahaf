@@ -39,7 +39,7 @@ A file-by-file guide to the Al Kaḥaf Publications site: what each file does, w
 | `/tools/audio-converter` | `src/pages/AudioConverter.tsx` | Admin tool (unlisted, `noindex`): converts any audio or video file to MP3, 32 kbps, stereo, 44.1 kHz in the browser. Linked from the Audio file hint in the admin page |
 | anything else | `src/pages/NotFound.tsx` | 404 page, marked `noindex` |
 
-The homepage loads with the app; the other pages are split into their own chunks and prefetched when the browser is idle (`src/App.tsx`). The footer copyright line links to `/admin/`.
+The homepage loads with the app; the other pages are split into their own chunks and prefetched on hover and when the browser is idle (`src/lib/prefetch.ts`). The footer copyright line links to `/admin/`.
 
 ## Top-level files
 
@@ -50,7 +50,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `package.json`, `package-lock.json` | Dependencies and scripts (`dev`, `build`, `build:dev`, `preview`, `lint`) |
 | `index.html` | HTML shell: homepage title, description, canonical URL, social tags, Organization / WebSite / WebPage structured data (JSON-LD) for Google, font and backdrop preloads, theme colour |
 | `vite.config.ts` | Dev server, `@` → `src` alias, Lovable tagger (dev only), PWA and offline caching rules, and the `virtual:library-file-sizes` plugin that reads e-book PDF sizes from B2 at build time |
-| `tailwind.config.ts` | Theme colours (navy, gold, section colours), fonts, and the custom animations (`rise`, `ken-burns`, `tracking-in`, `draw-line`, `drop-in`, `intro-logo`, `fade-in`, `sheen`, `nudge`) |
+| `tailwind.config.ts` | Theme colours (navy, gold, section colours), fonts, and the custom animations (`ken-burns`, `tracking-in`, `draw-line`, `intro-logo`, `sheen`, `nudge`) |
 | `postcss.config.js` | Tailwind + Autoprefixer |
 | `eslint.config.js` | Lint rules (TypeScript, React Hooks, React Refresh) |
 | `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json` | TypeScript settings for the app and for `vite.config.ts` |
@@ -92,7 +92,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 | File | Purpose |
 | --- | --- |
 | `main.tsx` | Mounts React; imports global CSS and the service-worker register |
-| `App.tsx` | Router, lazy pages, idle prefetching, `/admin` redirect, global widgets (skip link, scroll manager, install button, update toast) |
+| `App.tsx` | Router, lazy pages, idle prefetch, `/admin` redirect, global widgets (skip link, scroll manager, install button, update toast) |
 | `index.css` | Tailwind layers, `@font-face`, colour variables, utilities (`.eyebrow`, `.bg-cave`, `.shadow-elegant`, `.shadow-hover`, `.bg-gradient-accent`) |
 | `vite-env.d.ts` | Types for Vite, the PWA module and `virtual:library-file-sizes` |
 
@@ -138,7 +138,7 @@ Each file is a JSON array, and each array order is the order shown on the site.
 | Folder / file | Purpose |
 | --- | --- |
 | **`layout/`** | Pieces shared across pages |
-| `Navigation.tsx` | Homepage top bar; switches between light and dark styles depending on what is underneath |
+| `Navigation.tsx` | Homepage top bar (dark over the cave photo) |
 | `Footer.tsx` | Footer: brand, quick links, contact cards, About / Guide / Sitemap buttons, copyright line (links to `/admin/`) |
 | `FooterModals.tsx` | About, Site Guide and Sitemap popups (loaded on first click) |
 | `SectionPageLayout.tsx` | Frame for section pages: header, section tabs, frosted content panel, back-to-home button |
@@ -146,11 +146,11 @@ Each file is a JSON array, and each array order is the order shown on the site.
 | `BackToTop.tsx` | Gold back-to-top button; nudges when you reach the bottom |
 | `ScrollManager.tsx` | Scrolls new pages to the top or to `#section`, and restores the position on back/forward |
 | `SkipLink.tsx` | Keyboard "Skip to content" link |
-| `LoadingSpinner.tsx` | Fallback while a lazy page loads |
+| `LoadingSpinner.tsx` | Thin gold bar while a lazy page loads on a cold visit |
 | `ErrorBoundary.tsx` | Error screen; reloads once when a deploy has replaced old code chunks |
 | **`home/`** | Homepage-only sections |
 | `CinematicIntro.tsx` | Logo curtain that opens on the first homepage visit per session |
-| `HeroSection.tsx` | Logo, title, tagline and main links, with a staggered entrance |
+| `HeroSection.tsx` | Logo, title, tagline and main links |
 | `SummaryCard.tsx` | The three "Explore Our Resources" cards |
 | `NewsletterSection.tsx` | Newsletter form; opens the visitor's email app (there is no mailing-list backend) |
 | `CounterSection.tsx` | Animated "Our Library in Numbers" counters |
@@ -185,6 +185,7 @@ Each file is a JSON array, and each array order is the order shown on the site.
 
 | File | Purpose |
 | --- | --- |
+| `prefetch.ts` | Lazy page loaders, hover prefetch, and idle prefetch of the other routes and homepage popups |
 | `files.ts` | Open a file in a new tab, or download it. B2 files are fetched as a blob first (bypassing the browser cache), because browsers ignore `download` on links to another site |
 | `convertAudio.ts` | ffmpeg.wasm conversion for the audio converter. The engine (`@ffmpeg/core`, about 31 MB) loads from unpkg the first time it is used, never on public pages |
 | `pwaRegister.ts` | Registers the service worker, checks for updates every 60 seconds and when the tab regains focus, applies new builds automatically, and recovers from missing code chunks after a deploy |

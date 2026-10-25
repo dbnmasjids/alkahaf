@@ -42,7 +42,7 @@ const breadcrumbs = (pathname: string, title: string) => ({
 });
 
 /** Page-specific structured data. Organization and WebSite stay in index.html. */
-export const pageJsonLd = (pathname: string, title: string, description: string) => {
+const pageJsonLd = (pathname: string, title: string, description: string) => {
   const url = pageUrl(pathname);
   const isHome = pathname === "/";
   const collection =
@@ -85,16 +85,19 @@ export const pageJsonLd = (pathname: string, title: string, description: string)
         ? [
             asList(
               "Islamic audio lectures",
-              audioTracks.map((item) => ({
-                "@type": "AudioObject",
-                name: item.title,
-                description: item.description,
-                contentUrl: item.audioFileUrl,
-                encodingFormat: "audio/mpeg",
-                author: item.speaker,
-                publisher: orgRef,
-                ...(toIsoDuration(item.duration) ? { duration: toIsoDuration(item.duration) } : {}),
-              })),
+              audioTracks.map((item) => {
+                const duration = toIsoDuration(item.duration);
+                return {
+                  "@type": "AudioObject",
+                  name: item.title,
+                  description: item.description,
+                  contentUrl: item.audioFileUrl,
+                  encodingFormat: "audio/mpeg",
+                  author: item.speaker,
+                  publisher: orgRef,
+                  ...(duration ? { duration } : {}),
+                };
+              }),
             ),
           ]
         : pathname === "/notices"

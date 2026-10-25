@@ -1,5 +1,4 @@
-import { useCallback, useState } from "react";
-import { useLocation, useNavigationType } from "react-router-dom";
+import { useState } from "react";
 import { BookOpen, Headphones, Heart } from "lucide-react";
 import CinematicIntro from "@/components/home/CinematicIntro";
 import Navigation from "@/components/layout/Navigation";
@@ -13,7 +12,6 @@ import SummaryCard from "@/components/home/SummaryCard";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 import { siteStats } from "@/data/siteContent";
 import { shouldPlayIntro } from "@/lib/intro";
-import { getScrollPosition } from "@/lib/navMemory";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const summaryCards = [
@@ -56,24 +54,17 @@ const summaryCards = [
 ] as const;
 
 const Index = () => {
-  const { key } = useLocation();
-  const navigationType = useNavigationType();
   const [playIntro] = useState(shouldPlayIntro);
-  /** Back to a saved spot further down the page: skip the entrance so nothing replays mid-scroll. */
-  const [returning] = useState(() => navigationType === "POP" && getScrollPosition(key) !== undefined);
-  const [revealed, setRevealed] = useState(!playIntro);
-  const reveal = useCallback(() => setRevealed(true), []);
-  const animateEntrance = revealed && !returning;
   usePageMeta();
 
   return (
     <div className="relative isolate min-h-screen">
-      {playIntro && <CinematicIntro onReveal={reveal} />}
-      <PageBackdrop cinematic={!returning} />
-      <Navigation revealed={animateEntrance} />
+      {playIntro && <CinematicIntro />}
+      <PageBackdrop cinematic={playIntro} />
+      <Navigation />
       <main id="main">
-        <HeroSection revealed={animateEntrance} />
-        <section data-nav-theme="dark" className="relative overflow-hidden py-24 md:py-32 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-md md:backdrop-blur-2xl md:backdrop-saturate-150">
+        <HeroSection />
+        <section className="relative overflow-hidden py-24 md:py-32 bg-[hsl(212_50%_14%/0.72)] backdrop-blur-md md:backdrop-blur-2xl md:backdrop-saturate-150">
           <div className="container relative mx-auto px-4">
             <header className="text-center mb-16 md:mb-20 [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
               <p className="eyebrow mb-5 text-gold">The Library</p>

@@ -4,6 +4,7 @@ import { ArrowLeft, Home } from "lucide-react";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 import { sections } from "@/data/sections";
 import { goldGlowButton } from "@/lib/styles";
+import { prefetchOnIntent } from "@/lib/prefetch";
 
 const TITLE = "Page not found – Al Kaḥaf Publications";
 
@@ -74,6 +75,7 @@ const NotFound = () => {
               <li key={to}>
                 <Link
                   to={to}
+                  {...prefetchOnIntent(to)}
                   className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-black/20 px-3 py-3 text-xs font-medium text-white/80 transition-colors hover:border-gold/40 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm"
                 >
                   <Icon className="h-4 w-4 text-gold" aria-hidden="true" />

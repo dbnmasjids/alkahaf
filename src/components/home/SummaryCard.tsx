@@ -1,5 +1,6 @@
 import { ArrowRight, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import { prefetchOnIntent } from "@/lib/prefetch";
 
 type Accent = "insights" | "audio" | "welfare";
 
@@ -38,6 +39,7 @@ const SummaryCard = ({ index, accent, icon: Icon, title, description, stats, cta
   return (
     <Link
       to={to}
+      {...prefetchOnIntent(to)}
       className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.09] to-white/[0.02] p-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1),0_24px_48px_-24px_rgba(0,0,0,0.6)] transition-all duration-500 hover:-translate-y-1 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${tone.glow}`}
     >
       <span

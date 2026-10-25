@@ -99,7 +99,6 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
     <section
       ref={sectionRef}
       id="notices"
-      data-nav-theme="dark"
       className={embedded ? "relative" : "relative overflow-hidden bg-[hsl(214_50%_8%/0.35)] py-24 md:py-32"}
     >
       <div className={`relative mx-auto max-w-6xl ${embedded ? "" : "container px-4"}`}>
@@ -140,6 +139,7 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
                   alt={`${notice.title} poster`}
                   className="h-full w-full rounded-md object-contain"
                   loading="lazy"
+                  decoding="async"
                   width="380"
                   height="475"
                 />
@@ -148,7 +148,7 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
                 </span>
               </button>
 
-              <div className="text-center md:text-left">
+              <div className="min-h-[12.5rem] text-center md:min-h-[22rem] md:text-left">
                 <p className="eyebrow mb-4 text-gold">{noticeLabel(notice)}</p>
                 <NoticeTitle className="text-3xl font-medium leading-tight text-white md:text-4xl">{notice.title}</NoticeTitle>
                 {notice.description && (
