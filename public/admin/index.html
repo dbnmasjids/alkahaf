@@ -197,6 +197,48 @@
       .footnote a { color: rgba(243, 213, 138, 0.8); text-decoration: none; }
       .footnote a:hover { color: var(--gold-bright); }
 
+      .field { margin-top: 0.9rem; }
+      .field :is(label, .field-label) { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(27, 38, 54, 0.55); }
+      .field input {
+        width: 100%; margin-top: 0.4rem; height: 2.75rem; padding: 0 0.9rem;
+        border-radius: 0.75rem; border: 1px solid rgba(27, 38, 54, 0.2);
+        background: #fff; color: var(--ink); font: 14px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+      .field input:focus { outline: 2px solid rgba(217, 164, 65, 0.6); outline-offset: 1px; }
+      .field input.is-error { border-color: rgba(220, 38, 38, 0.55); }
+      .field-hint { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.45; color: rgba(27, 38, 54, 0.55); }
+      .locked-emails {
+        list-style: none; margin: 0.4rem 0 0; padding: 0.35rem 0.75rem;
+        border-radius: 0.75rem; border: 1px solid rgba(27, 38, 54, 0.2); background: rgba(27, 38, 54, 0.04);
+      }
+      .locked-emails li {
+        padding: 0.4rem 0; font: 500 13.5px/1.35 Inter, ui-sans-serif, system-ui, sans-serif; color: var(--ink);
+        border-top: 1px solid rgba(27, 38, 54, 0.08);
+      }
+      .locked-emails li:first-child { border-top: 0; }
+      .token-badge {
+        position: fixed; inset: 0 0 auto; z-index: 200; display: flex; align-items: center; justify-content: center;
+        gap: 0.75rem; flex-wrap: wrap; padding: 0.7rem 1rem;
+        font: 600 13px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+      .token-badge.is-warn { background: linear-gradient(90deg, #5c4314, #8a6418); color: #fff8e8; }
+      .token-badge.is-urgent { background: linear-gradient(90deg, #7a1d1d, #9a3412); color: #fff; }
+      .token-badge p { margin: 0; }
+      .token-badge button {
+        height: 2rem; padding: 0 0.9rem; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px;
+        background: var(--gold); color: var(--ink); font: 600 12.5px/1 Inter, ui-sans-serif, system-ui, sans-serif; cursor: pointer;
+      }
+      .token-badge button:hover { background: #e2b25a; }
+      body.has-token-badge { padding-top: 3.25rem; }
+      .ghost {
+        display: block; width: 100%; margin-top: 0.65rem; padding: 0.35rem; border: 0; background: none;
+        color: rgba(27, 38, 54, 0.6); font: 500 12.5px/1.45 Inter, ui-sans-serif, system-ui, sans-serif;
+        cursor: pointer; text-align: center;
+      }
+      .ghost:hover { color: var(--ink); }
+      .ghost:disabled { opacity: 0.45; cursor: default; }
+
       /* ── CMS sign-in screen ────────────────────────────────────────────── */
       /* Sveltia CMS 0.229 markup; `:has(.inner > img.logo)` only matches while its sign-in screen shows. */
       body:has(.inner > img.logo) .sui.app-shell {
@@ -324,18 +366,76 @@
           </button>
         </form>
 
+        <form class="card" id="password-form" hidden>
+          <p class="card-eyebrow">Content manager</p>
+          <h2>Editor password</h2>
+          <p class="card-lead">This unlocks the editor. This browser then keeps you signed in until the GitHub token expires. The daily code is still needed after midnight.</p>
+          <div class="field">
+            <label for="password-input">Password</label>
+            <input id="password-input" name="password" type="password" autocomplete="current-password" required minlength="8" />
+          </div>
+          <p class="error" id="password-error" role="alert" hidden>Wrong password. Try again.</p>
+          <button type="submit" class="continue" id="password-submit">
+            <span id="password-label">Unlock</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="ghost" id="change-password">Change password</button>
+          <button type="button" class="ghost" id="replace-token">The GitHub token expired</button>
+        </form>
+
+        <form class="card" id="lock-form" hidden>
+          <p class="card-eyebrow">Content manager</p>
+          <h2 id="lock-title">Lock the editor</h2>
+          <p class="card-lead" id="lock-lead">Paste the GitHub token once, set its expiry date, and choose a password. Other people type the password, not the token. The live site uses this after the next publish.</p>
+          <div class="field" id="lock-token-field">
+            <label for="lock-token">GitHub token</label>
+            <input id="lock-token" name="token" type="password" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label for="lock-expires">GitHub token expiry</label>
+            <input id="lock-expires" name="expires" type="date" required />
+            <p class="field-hint">Copy the expiry date from GitHub. This page warns at 14 days, 10 days, and in the last 7 days.</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lock-notify-label">Reminder email</span>
+            <ul class="locked-emails" id="lock-notify-list" aria-labelledby="lock-notify-label"></ul>
+            <p class="field-hint">Fixed in code. Mail is not sent yet.</p>
+          </div>
+          <div class="field" id="lock-current-field" hidden>
+            <label for="lock-current">Current password</label>
+            <input id="lock-current" name="current" type="password" autocomplete="current-password" minlength="8" />
+          </div>
+          <div class="field">
+            <label for="lock-password" id="lock-password-label">Password</label>
+            <input id="lock-password" name="new-password" type="password" autocomplete="new-password" required minlength="8" />
+          </div>
+          <div class="field">
+            <label for="lock-confirm">Confirm password</label>
+            <input id="lock-confirm" name="confirm" type="password" autocomplete="new-password" required minlength="8" />
+          </div>
+          <p class="error" id="lock-error" role="alert" hidden></p>
+          <button type="submit" class="continue" id="lock-submit">
+            <span id="lock-label">Save password</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="ghost" id="lock-back" hidden>Back</button>
+          <button type="button" class="ghost" id="lock-skip">Continue without a password (paste the token yourself)</button>
+        </form>
+
         <p class="footnote"><a href="/">← Back to alkahafpublications.org</a></p>
       </main>
     </div>
 
+    <script src="/admin/vault.js"></script>
     <script>
       (() => {
         // Pinned to a minor release: Sveltia CMS is pre-1.0, so minor releases may change behaviour.
         const CMS_SRC = "https://unpkg.com/@sveltia/cms@0.229/dist/sveltia-cms.js";
         const STORAGE_KEY = "alkahaf:admin-gate";
         const PIN_LENGTH = 4;
+        const vaultApi = window.AlkahafVault;
 
-        /** A first lock against casual visitors only; GitHub sign-in inside the CMS is what protects the content. */
+        /** A first lock against casual visitors only; the editor password is the second lock. */
         const dateCode = (now = new Date()) =>
           String(now.getDate()).padStart(2, "0") + String(now.getMonth() + 1).padStart(2, "0");
 
@@ -376,6 +476,40 @@
           (remember ? sessionStorage : localStorage).removeItem(STORAGE_KEY);
         };
 
+        const expiryMessage = (stage, days, iso) => {
+          if (days < 0) return `The GitHub token expired on ${iso}. Replace it to keep saving.`;
+          if (days === 0) return `The GitHub token expires today (${iso}). Replace it now.`;
+          if (days === 1) return `The GitHub token expires tomorrow (${iso}).`;
+          if (stage === "14") return `The GitHub token expires in ${days} days (${iso}). First reminder: 14 days left.`;
+          if (stage === "10") return `The GitHub token expires in ${days} days (${iso}). Second reminder: 10 days left.`;
+          return `The GitHub token expires in ${days} days (${iso}). Last 7 days: replace it now.`;
+        };
+
+        const startReplace = () => {
+          sessionStorage.setItem(vaultApi.REPLACE_FLAG, "1");
+          location.reload();
+        };
+
+        const mountExpiryBadge = async () => {
+          const vault = await vaultApi.loadVault();
+          const days = vaultApi.daysUntilExpiry(vault?.expires);
+          const stage = vaultApi.expiryStage(days);
+          if (!stage) return;
+          if (document.querySelector(".token-badge")) return;
+          const bar = document.createElement("div");
+          bar.className = `token-badge ${stage === "7" ? "is-urgent" : "is-warn"}`;
+          bar.setAttribute("role", "status");
+          const text = document.createElement("p");
+          text.textContent = expiryMessage(stage, days, vault.expires);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = "Replace token";
+          button.addEventListener("click", startReplace);
+          bar.append(text, button);
+          document.body.prepend(bar);
+          document.body.classList.add("has-token-badge");
+        };
+
         const loadCms = () => {
           document.getElementById("gate")?.remove();
           for (const src of [CMS_SRC, "/admin/audio-autofill.js"]) {
@@ -384,16 +518,14 @@
             script.async = false;
             document.body.appendChild(script);
           }
+          mountExpiryBadge();
         };
-
-        if (isUnlocked()) {
-          loadCms();
-          return;
-        }
 
         const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const gate = document.getElementById("gate");
         const form = document.getElementById("form");
+        const passwordForm = document.getElementById("password-form");
+        const lockForm = document.getElementById("lock-form");
         const dial = document.getElementById("dial");
         const slots = document.getElementById("slots");
         const slotEls = [...slots.children];
@@ -406,10 +538,229 @@
         const pill = document.getElementById("pill");
         const pct = document.getElementById("pct");
         const progress = bar.parentElement;
+        const passwordInput = document.getElementById("password-input");
+        const passwordError = document.getElementById("password-error");
+        const passwordSubmit = document.getElementById("password-submit");
+        const passwordLabel = document.getElementById("password-label");
+        const lockTitle = document.getElementById("lock-title");
+        const lockLead = document.getElementById("lock-lead");
+        const lockTokenField = document.getElementById("lock-token-field");
+        const lockToken = document.getElementById("lock-token");
+        const lockCurrentField = document.getElementById("lock-current-field");
+        const lockCurrent = document.getElementById("lock-current");
+        const lockPassword = document.getElementById("lock-password");
+        const lockPasswordLabel = document.getElementById("lock-password-label");
+        const lockConfirm = document.getElementById("lock-confirm");
+        const lockExpires = document.getElementById("lock-expires");
+        const lockNotifyList = document.getElementById("lock-notify-list");
+        const lockError = document.getElementById("lock-error");
+        const lockSubmit = document.getElementById("lock-submit");
+        const lockLabel = document.getElementById("lock-label");
+        const lockBack = document.getElementById("lock-back");
+        const lockSkip = document.getElementById("lock-skip");
 
         let pin = "";
         let booting = false;
         let today = new Date();
+        let lockMode = "setup";
+
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        const animate = (from, to, duration) =>
+          new Promise((resolve) => {
+            const start = performance.now();
+            const tick = (now) => {
+              const t = Math.min(1, (now - start) / duration);
+              const value = from + (to - from) * (1 - Math.pow(1 - t, 3));
+              bar.style.width = `${value}%`;
+              pct.textContent = Math.round(value);
+              progress.setAttribute("aria-valuenow", Math.round(value));
+              if (t < 1) requestAnimationFrame(tick);
+              else resolve();
+            };
+            requestAnimationFrame(tick);
+          });
+
+        const finish = async () => {
+          booting = true;
+          gate.classList.add("is-booting");
+          passwordForm.hidden = true;
+          lockForm.hidden = true;
+          form.hidden = true;
+          pill.hidden = false;
+          pill.style.opacity = "1";
+          await Promise.all([animate(0, 88, reduceMotion ? 1 : 420), wait(reduceMotion ? 0 : 260)]);
+          await animate(88, 100, reduceMotion ? 1 : 140);
+          pill.style.opacity = "0";
+          gate.classList.add("is-exiting");
+          await wait(reduceMotion ? 0 : 340);
+          loadCms();
+        };
+
+        const showLock = async (mode) => {
+          lockMode = mode;
+          passwordForm.hidden = true;
+          form.hidden = true;
+          lockForm.hidden = false;
+          lockTokenField.hidden = mode === "change";
+          lockCurrentField.hidden = mode !== "change";
+          lockToken.required = mode !== "change";
+          lockCurrent.required = mode === "change";
+          lockBack.hidden = mode === "setup";
+          lockSkip.hidden = mode !== "setup";
+          lockPasswordLabel.textContent = mode === "change" ? "New password" : "Password";
+          lockTitle.textContent = mode === "change" ? "Change password" : mode === "replace" ? "New GitHub token" : "Lock the editor";
+          lockLead.textContent =
+            mode === "change"
+              ? "Choose a new password. The GitHub token stays the same. Other computers use the new password after the next publish."
+              : mode === "replace"
+                ? "Paste the new GitHub token, its expiry date, and the editor password. Other computers use this after the next publish."
+                : "Paste the GitHub token once, set its expiry date, and choose a password. Other people type the password, not the token. The live site uses this after the next publish.";
+          lockLabel.textContent = mode === "change" ? "Save new password" : mode === "replace" ? "Save token" : "Save password";
+          lockError.hidden = true;
+          lockForm.reset();
+          lockExpires.min = dayStamp();
+          lockNotifyList.replaceChildren(
+            ...vaultApi.NOTIFY_EMAILS.map((email) => {
+              const item = document.createElement("li");
+              item.textContent = email;
+              return item;
+            }),
+          );
+          try {
+            const vault = await vaultApi.loadVault();
+            if (mode !== "replace" && vault?.expires) lockExpires.value = vault.expires;
+          } catch {
+            /* First setup has no vault yet. */
+          }
+          (mode === "change" ? lockCurrent : lockToken).focus();
+        };
+
+        const showPassword = () => {
+          lockForm.hidden = true;
+          form.hidden = true;
+          passwordForm.hidden = false;
+          passwordError.hidden = true;
+          passwordInput.classList.remove("is-error");
+          passwordInput.focus();
+        };
+
+        const afterDate = async () => {
+          form.hidden = true;
+          if (sessionStorage.getItem(vaultApi.REPLACE_FLAG)) {
+            sessionStorage.removeItem(vaultApi.REPLACE_FLAG);
+            pill.hidden = true;
+            bar.style.width = "0";
+            progress.setAttribute("aria-valuenow", "0");
+            booting = false;
+            gate.classList.remove("is-booting");
+            return showLock("replace");
+          }
+          if (await vaultApi.validStoredUser()) return finish();
+          const vault = await vaultApi.loadVault();
+          pill.hidden = true;
+          bar.style.width = "0";
+          progress.setAttribute("aria-valuenow", "0");
+          booting = false;
+          gate.classList.remove("is-booting");
+          if (!vault) return showLock("setup");
+          showPassword();
+        };
+
+        const setBusy = (busy, labelEl, submitEl, label) => {
+          booting = busy;
+          submitEl.disabled = busy;
+          labelEl.textContent = label;
+        };
+
+        const unlockWithPassword = async (event) => {
+          event.preventDefault();
+          if (booting) return;
+          const password = passwordInput.value;
+          passwordError.hidden = true;
+          passwordInput.classList.remove("is-error");
+          if (password.length < 8) {
+            passwordError.textContent = "Use at least 8 characters.";
+            passwordError.hidden = false;
+            passwordInput.classList.add("is-error");
+            return;
+          }
+          setBusy(true, passwordLabel, passwordSubmit, "Unlocking…");
+          try {
+            const vault = await vaultApi.loadVault();
+            if (!vault) {
+              setBusy(false, passwordLabel, passwordSubmit, "Unlock");
+              showLock("setup");
+              return;
+            }
+            const token = await vaultApi.decryptToken(vault, password);
+            try {
+              await vaultApi.signIn(token);
+            } catch {
+              passwordError.textContent = "The GitHub token has expired. Replace it to continue.";
+              passwordError.hidden = false;
+              setBusy(false, passwordLabel, passwordSubmit, "Unlock");
+              return;
+            }
+            await finish();
+          } catch {
+            passwordError.textContent = "Wrong password. Try again.";
+            passwordError.hidden = false;
+            passwordInput.classList.add("is-error");
+            passwordInput.select();
+            setBusy(false, passwordLabel, passwordSubmit, "Unlock");
+          }
+        };
+
+        const saveLock = async (event) => {
+          event.preventDefault();
+          if (booting) return;
+          const password = lockPassword.value;
+          const confirm = lockConfirm.value;
+          lockError.hidden = true;
+          if (password.length < 8) {
+            lockError.textContent = "Use at least 8 characters.";
+            lockError.hidden = false;
+            return;
+          }
+          if (password !== confirm) {
+            lockError.textContent = "The two passwords do not match.";
+            lockError.hidden = false;
+            return;
+          }
+          setBusy(true, lockLabel, lockSubmit, "Saving…");
+          try {
+            let token = lockToken.value.trim();
+            if (lockMode === "change") {
+              const vault = await vaultApi.loadVault();
+              if (!vault) throw new Error("No password lock is saved yet.");
+              token = await vaultApi.decryptToken(vault, lockCurrent.value);
+            }
+            if (!token) throw new Error("Paste the GitHub token first.");
+            const expires = lockExpires.value;
+            if (!expires) throw new Error("Set the GitHub token expiry date.");
+            if (vaultApi.daysUntilExpiry(expires) < 0) throw new Error("The expiry date has already passed.");
+            await vaultApi.signIn(token);
+            const vault = {
+              ...(await vaultApi.encryptToken(token, password)),
+              expires,
+              notifyEmails: [...vaultApi.NOTIFY_EMAILS],
+            };
+            await vaultApi.saveVault(token, vault);
+            await finish();
+          } catch (err) {
+            const decryptFailed = err?.name === "OperationError" || /decrypt/i.test(String(err));
+            lockError.textContent =
+              lockMode === "change" && decryptFailed
+                ? "Wrong current password. Try again."
+                : err instanceof Error
+                  ? err.message
+                  : "Could not save the password lock.";
+            lockError.hidden = false;
+            const retry = lockMode === "change" ? "Save new password" : lockMode === "replace" ? "Save token" : "Save password";
+            setBusy(false, lockLabel, lockSubmit, retry);
+          }
+        };
 
         const renderDial = () => {
           dial.replaceChildren(
@@ -452,24 +803,6 @@
           setTimeout(() => render(true), 450);
         };
 
-        const animate = (from, to, duration) =>
-          new Promise((resolve) => {
-            const start = performance.now();
-            const tick = (now) => {
-              const t = Math.min(1, (now - start) / duration);
-              const value = from + (to - from) * (1 - Math.pow(1 - t, 3));
-              bar.style.width = `${value}%`;
-              pct.textContent = Math.round(value);
-              progress.setAttribute("aria-valuenow", Math.round(value));
-              continueLabel.textContent = `Opening ${Math.round(value)}%`;
-              if (t < 1) requestAnimationFrame(tick);
-              else resolve();
-            };
-            requestAnimationFrame(tick);
-          });
-
-        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
         const enter = async () => {
           if (booting) return;
           if (pin !== dateCode(today)) return fail();
@@ -477,13 +810,8 @@
           gate.classList.add("is-booting");
           pill.hidden = false;
           render();
-          await Promise.all([animate(0, 88, reduceMotion ? 1 : 420), wait(reduceMotion ? 0 : 260)]);
-          await animate(88, 100, reduceMotion ? 1 : 140);
           unlock(remember.checked);
-          pill.style.opacity = "0";
-          gate.classList.add("is-exiting");
-          await wait(reduceMotion ? 0 : 340);
-          loadCms();
+          await afterDate();
         };
 
         const pushDigit = (digit) => {
@@ -503,9 +831,17 @@
           event.preventDefault();
           enter();
         });
+        passwordForm.addEventListener("submit", unlockWithPassword);
+        lockForm.addEventListener("submit", saveLock);
+        document.getElementById("change-password").addEventListener("click", () => showLock("change"));
+        document.getElementById("replace-token").addEventListener("click", () => showLock("replace"));
+        lockBack.addEventListener("click", showPassword);
+        lockSkip.onclick = () => {
+          finish();
+        };
 
         addEventListener("keydown", (event) => {
-          if (booting || event.target === remember) return;
+          if (booting || form.hidden || event.target === remember) return;
           if (event.key >= "0" && event.key <= "9") {
             event.preventDefault();
             pushDigit(event.key);
@@ -521,8 +857,10 @@
           if (now.toDateString() !== today.toDateString()) {
             today = now;
             pin = "";
-            renderDial();
-            render();
+            if (!form.hidden) {
+              renderDial();
+              render();
+            }
           }
         }, 60000);
 
@@ -537,8 +875,14 @@
           gate.addEventListener("pointerleave", () => glow.classList.remove("is-active"));
         }
 
-        renderDial();
-        render();
+        if (isUnlocked()) {
+          form.hidden = true;
+          pill.hidden = false;
+          afterDate();
+        } else {
+          renderDial();
+          render();
+        }
       })();
     </script>
   </body>
