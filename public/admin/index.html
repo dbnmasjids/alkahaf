@@ -317,15 +317,16 @@
               showWait();
               return;
             }
-            const token = await vaultApi.decryptToken(vault, password);
+            const lock = await vaultApi.decryptLock(vault, password);
             try {
-              await vaultApi.signIn(token);
+              await vaultApi.signIn(lock.github);
             } catch {
               passwordError.textContent = "The GitHub token has expired. Ask the site owner to update it.";
               passwordError.hidden = false;
               setBusy(false, "Unlock");
               return;
             }
+            vaultApi.storeMediaKey(lock.b2);
             await finish();
           } catch {
             passwordError.textContent = "Wrong password. Try again.";

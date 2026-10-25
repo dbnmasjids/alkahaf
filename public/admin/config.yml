@@ -29,7 +29,7 @@ media_libraries:
         quality: 82
         width: 1440
         height: 2160
-  # The secret Application Key is never stored here; the CMS asks for it on first upload.
+  # The secret Application Key is saved on /admin/lock.html (encrypted in vault.json), not here.
   # Each upload field repeats `bucket` because field-level storage options must name it.
   backblaze_b2:
     access_key_id: 0037e0de8b728de0000000003

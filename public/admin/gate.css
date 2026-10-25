@@ -233,8 +233,8 @@ body.has-token-badge { padding-top: 3.25rem; }
 }
 .tab {
   flex: 1; height: 2.35rem; border: 0; border-radius: 0.65rem; background: transparent;
-  color: rgba(27, 38, 54, 0.55); font: 600 12px/1 Inter, ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  color: rgba(27, 38, 54, 0.55); font: 600 11px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
 }
 .tab.is-active { background: var(--gold); color: var(--ink); box-shadow: 0 4px 12px rgba(217, 164, 65, 0.35); }
 .tab:focus-visible { outline: 2px solid rgba(217, 164, 65, 0.6); outline-offset: 2px; }

@@ -32,7 +32,7 @@
         <form class="card" id="form" autocomplete="off">
           <p class="card-eyebrow">Content manager</p>
           <h2>Daily access key</h2>
-          <p class="card-lead">Enter the daily 4-digit access key, then set the GitHub token and editor password.</p>
+          <p class="card-lead">Enter the daily 4-digit access key, then set the editor password, GitHub token, and Backblaze upload key.</p>
 
           <div class="row">
             <span class="row-label">Access code</span>
@@ -60,10 +60,11 @@
         <form class="card" id="lock-form" hidden novalidate>
           <p class="card-eyebrow">Content manager</p>
           <h2>Password and token</h2>
-          <p class="card-lead">Paste the GitHub token, set its expiry, and choose the editor password. Other admins only type that password after the daily code. They never see this page.</p>
-          <div class="tabs" role="tablist" aria-label="Password and GitHub token">
+          <p class="card-lead">Choose the editor password, paste the GitHub token, and paste the Backblaze upload key. Other admins only type that password after the daily code. They never see this page.</p>
+          <div class="tabs" role="tablist" aria-label="Password, GitHub token, and Backblaze key">
             <button type="button" class="tab is-active" id="tab-password" role="tab" aria-selected="true" aria-controls="panel-password">Password</button>
             <button type="button" class="tab" id="tab-github" role="tab" aria-selected="false" aria-controls="panel-github">GitHub</button>
+            <button type="button" class="tab" id="tab-files" role="tab" aria-selected="false" aria-controls="panel-files">Files</button>
           </div>
           <div class="tab-panel" id="panel-password" role="tabpanel" aria-labelledby="tab-password">
             <div class="field">
@@ -89,6 +90,13 @@
               <span class="field-label" id="lock-notify-label">Reminder email</span>
               <ul class="locked-emails" id="lock-notify-list" aria-labelledby="lock-notify-label"></ul>
               <p class="field-hint">Fixed in code. Mail is not sent yet.</p>
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-files" role="tabpanel" aria-labelledby="tab-files" hidden>
+            <div class="field">
+              <label for="lock-b2">Backblaze application key</label>
+              <input id="lock-b2" name="b2-key" type="password" autocomplete="off" spellcheck="false" />
+              <p class="field-hint">The long secret from Backblaze, not the key ID. Editors then upload posters, PDFs and audio without being asked for it.</p>
             </div>
           </div>
           <p class="error" id="lock-error" role="alert" hidden></p>
@@ -129,9 +137,12 @@
         const remember = document.getElementById("remember");
         const tabPassword = document.getElementById("tab-password");
         const tabGithub = document.getElementById("tab-github");
+        const tabFiles = document.getElementById("tab-files");
         const panelPassword = document.getElementById("panel-password");
         const panelGithub = document.getElementById("panel-github");
+        const panelFiles = document.getElementById("panel-files");
         const lockToken = document.getElementById("lock-token");
+        const lockB2 = document.getElementById("lock-b2");
         const lockPassword = document.getElementById("lock-password");
         const lockConfirm = document.getElementById("lock-confirm");
         const lockExpires = document.getElementById("lock-expires");
@@ -145,13 +156,17 @@
         let today = new Date();
 
         const setLockTab = (name) => {
-          const passwordOn = name === "password";
-          tabPassword.classList.toggle("is-active", passwordOn);
-          tabGithub.classList.toggle("is-active", !passwordOn);
-          tabPassword.setAttribute("aria-selected", String(passwordOn));
-          tabGithub.setAttribute("aria-selected", String(!passwordOn));
-          panelPassword.hidden = !passwordOn;
-          panelGithub.hidden = passwordOn;
+          const tabs = [
+            ["password", tabPassword, panelPassword],
+            ["github", tabGithub, panelGithub],
+            ["files", tabFiles, panelFiles],
+          ];
+          tabs.forEach(([id, tab, panel]) => {
+            const on = name === id;
+            tab.classList.toggle("is-active", on);
+            tab.setAttribute("aria-selected", String(on));
+            panel.hidden = !on;
+          });
         };
 
         const showLock = async () => {
@@ -214,6 +229,13 @@
             lockError.hidden = false;
             return;
           }
+          const b2 = lockB2.value.trim();
+          if (!b2 || !vaultApi.B2_KEY_PATTERN.test(b2)) {
+            setLockTab("files");
+            lockError.textContent = "Paste the Backblaze application key (the long secret, not the key ID).";
+            lockError.hidden = false;
+            return;
+          }
           const expires = lockExpires.value;
           if (!expires) {
             setLockTab("github");
@@ -230,8 +252,9 @@
           setBusy(true, "Saving…");
           try {
             await vaultApi.signIn(token);
+            vaultApi.storeMediaKey(b2);
             const vault = {
-              ...(await vaultApi.encryptToken(token, password)),
+              ...(await vaultApi.encryptLock({ github: token, b2 }, password)),
               expires,
               notifyEmails: [...vaultApi.NOTIFY_EMAILS],
             };
@@ -312,6 +335,7 @@
         lockForm.addEventListener("submit", saveLock);
         tabPassword.onclick = () => setLockTab("password");
         tabGithub.onclick = () => setLockTab("github");
+        tabFiles.onclick = () => setLockTab("files");
 
         addEventListener("keydown", (event) => {
           if (booting || form.hidden || event.target === remember) return;

@@ -1,6 +1,6 @@
 /**
- * Locks the GitHub token behind an editor password.
- * The password never leaves this browser; only an encrypted copy of the token is stored in vault.json.
+ * Locks the GitHub token and Backblaze upload key behind an editor password.
+ * The password never leaves this browser; only an encrypted copy is stored in vault.json.
  */
 (() => {
   const REPO = "dbnmasjids/alkahaf";
@@ -8,6 +8,10 @@
   const VAULT_PATH = "public/admin/vault.json";
   const VAULT_URL = "/admin/vault.json";
   const USER_KEY = "sveltia-cms.user";
+  const PREFS_KEY = "sveltia-cms.prefs";
+  const B2_SERVICE = "backblaze_b2";
+  /** Same check Sveltia CMS 0.229 uses before it accepts a Backblaze application key. */
+  const B2_KEY_PATTERN = /^[A-Za-z0-9/+=]{30,}$/;
   /** Add addresses here to grow the locked reminder list. Mail is not sent yet. */
   const NOTIFY_EMAILS = ["alkahafpublications@gmail.com", "simtechx@gmail.com"];
   const ITERATIONS = 210000;
@@ -68,6 +72,35 @@
     const key = await deriveKey(password, b64ToBytes(vault.salt), vault.iter || ITERATIONS);
     const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(vault.iv) }, key, b64ToBytes(vault.data));
     return new TextDecoder().decode(plain);
+  };
+
+  /** Encrypts the GitHub token and Backblaze key together. Older vaults are a GitHub token string only. */
+  const encryptLock = ({ github, b2 }, password) => encryptToken(JSON.stringify({ github, b2: b2 || "" }), password);
+
+  const decryptLock = async (vault, password) => {
+    const plain = await decryptToken(vault, password);
+    try {
+      const parsed = JSON.parse(plain);
+      if (parsed && typeof parsed.github === "string") {
+        return { github: parsed.github, b2: typeof parsed.b2 === "string" ? parsed.b2 : "" };
+      }
+    } catch {
+      /* Vaults saved before the Backblaze key was included decrypt as a raw GitHub token. */
+    }
+    return { github: plain, b2: "" };
+  };
+
+  /** Writes the Backblaze key where Sveltia CMS reads it, so the file picker does not ask again. */
+  const storeMediaKey = (b2) => {
+    if (!b2 || !B2_KEY_PATTERN.test(b2)) return;
+    let prefs = {};
+    try {
+      prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "null") || {};
+    } catch {
+      prefs = {};
+    }
+    prefs.apiKeys = { ...prefs.apiKeys, [B2_SERVICE]: b2 };
+    localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   };
 
   const fetchGithubUser = async (token) => {
@@ -134,7 +167,7 @@
       method: "PUT",
       headers: { ...githubHeaders(token), "Content-Type": "application/json" },
       body: JSON.stringify({
-        message: "Admin: update password lock for the GitHub token",
+        message: "Admin: update editor lock",
         content: bytesToB64(new TextEncoder().encode(`${JSON.stringify(vault, null, 2)}\n`)),
         branch: BRANCH,
         ...(sha ? { sha } : {}),
@@ -160,10 +193,12 @@
   window.AlkahafVault = {
     REPO,
     NOTIFY_EMAILS,
+    B2_KEY_PATTERN,
     daysUntilExpiry,
     expiryStage,
-    encryptToken,
-    decryptToken,
+    encryptLock,
+    decryptLock,
+    storeMediaKey,
     loadVault,
     saveVault,
     validStoredUser,
