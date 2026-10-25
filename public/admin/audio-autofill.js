@@ -1,7 +1,7 @@
 /**
  * Audio Lectures editor: when the audio file changes, fill Length from the file's duration and,
  * if Title is still empty, Title from the file's tag (MP3 ID3 / M4A) or its file name.
- * Works off the CMS's own markup (`[data-key-path]` field sections), checked against Sveltia CMS 0.229.
+ * Works off the CMS's own markup (`[data-key-path]` field sections), checked against Sveltia CMS 0.252.
  * Also opens the audio converter link in the field hint in a new tab.
  */
 (() => {

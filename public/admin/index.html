@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="/admin/gate.css" />
     <style>
       /* ── CMS sign-in screen ────────────────────────────────────────────── */
-      /* Sveltia CMS 0.229 markup; `:has(.inner > img.logo)` only matches while its sign-in screen shows. */
+      /* Sveltia CMS 0.252 markup; `:has(.inner > img.logo)` only matches while its sign-in screen shows. */
       body:has(.inner > img.logo) .sui.app-shell {
         background: linear-gradient(165deg, rgba(10, 20, 34, 0.46) 0%, rgba(13, 24, 38, 0.66) 45%, rgba(6, 12, 22, 0.87) 100%), url("/images/backdrop-mobile.webp") center / cover var(--navy);
       }
@@ -159,7 +159,7 @@
     <script>
       (() => {
         // Pinned to a minor release: Sveltia CMS is pre-1.0, so minor releases may change behaviour.
-        const CMS_SRC = "https://unpkg.com/@sveltia/cms@0.229/dist/sveltia-cms.js";
+        const CMS_SRC = "https://unpkg.com/@sveltia/cms@0.252/dist/sveltia-cms.js";
         const vaultApi = window.AlkahafVault;
         const gateApi = window.AlkahafGate;
 

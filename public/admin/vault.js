@@ -10,7 +10,7 @@
   const USER_KEY = "sveltia-cms.user";
   const PREFS_KEY = "sveltia-cms.prefs";
   const B2_SERVICE = "backblaze_b2";
-  /** Same check Sveltia CMS 0.229 uses before it accepts a Backblaze application key. */
+  /** Same check Sveltia CMS 0.252 uses before it accepts a Backblaze application key. */
   const B2_KEY_PATTERN = /^[A-Za-z0-9/+=]{30,}$/;
   /** Add addresses here to grow the locked reminder list. Mail is not sent yet. */
   const NOTIFY_EMAILS = ["alkahafpublications@gmail.com", "simtechx@gmail.com"];
