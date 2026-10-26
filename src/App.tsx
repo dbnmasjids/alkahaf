@@ -55,6 +55,7 @@ const App = () => {
             <Route path="/tools/audio-converter" element={<AudioConverter />} />
             <Route path="/admin" element={<AdminRedirect to="/admin/index.html" />} />
             <Route path="/admin/lock" element={<AdminRedirect to="/admin/lock.html" />} />
+            <Route path="/admin/guide" element={<AdminRedirect to="/admin/guide.html" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

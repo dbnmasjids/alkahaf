@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0d1826" />
+    <title>Al Kaḥaf · Editor guide</title>
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="preload" as="font" href="/fonts/fraunces-latin.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="/fonts/inter-latin.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/admin/gate.css" />
+  </head>
+  <body>
+    <div class="gate is-guide" id="gate">
+      <div class="layer cave"></div>
+      <div class="layer tint"></div>
+      <div class="layer glows"></div>
+      <div class="layer grid-base" aria-hidden="true"></div>
+      <div class="layer grid-scan" aria-hidden="true"></div>
+      <div class="layer grid-scan-x" aria-hidden="true"></div>
+      <div class="layer grid-glow" id="glow" aria-hidden="true"></div>
+
+      <main class="panel">
+        <header class="brand">
+          <img src="/images/logo.webp" alt="" width="196" height="256" />
+          <p class="eyebrow">Publications · Editor guide</p>
+          <h1>Al Kaḥaf</h1>
+          <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
+        </header>
+
+        <nav class="card" aria-label="On this page">
+          <p class="card-eyebrow">Content manager</p>
+          <h2>On this page</h2>
+          <p class="card-lead">This page is for people who add articles, e-books, lectures, notices and welfare projects. It is not in the public menu.</p>
+          <div class="guide-toc">
+            <a href="#looks">Why the live editor looks different</a>
+            <a href="#login">How to log on</a>
+            <a href="#use">How to use the editor</a>
+            <a href="#files">Posters, PDFs and audio</a>
+            <a href="#publish">When the public site updates</a>
+            <a href="#owner">For the site owner</a>
+          </div>
+        </nav>
+
+        <article class="card guide-card" id="looks">
+          <p class="card-eyebrow">Looks</p>
+          <h2>Why the live editor looks different</h2>
+          <p>The gold cave screen is only the door. After you unlock, the editor is dark grey. That is the CMS, and it looks the same on the live site and on a computer running the site locally.</p>
+          <p>A few extra tools sit in menus (your photo at the top right, then Settings). The everyday list of collections does not change much from one CMS version to the next.</p>
+          <p>If you saved something in the editor but the public pages still look old, the site still needs a publish. Saving writes the change; publish is what rebuilds alkahafpublications.org.</p>
+          <p class="guide-note">Use a computer or a large tablet. The editor is cramped on a phone, so buttons and extra views can look missing.</p>
+        </article>
+
+        <article class="card guide-card" id="login">
+          <p class="card-eyebrow">Log on</p>
+          <h2>How to log on</h2>
+          <ol>
+            <li>Open <a href="/admin/">alkahafpublications.org/admin/</a>. You can also scroll to the bottom of the public site and click the copyright line.</li>
+            <li>Type today’s date as four digits: day, then month. 26 October is <span class="guide-kicker">2610</span>. 6 October is <span class="guide-kicker">0610</span>.</li>
+            <li>Optional: turn on “Remember until midnight” so this browser skips the date code until the next day.</li>
+            <li>Type the editor password, then Unlock.</li>
+          </ol>
+          <p>You stay signed in on this browser. After midnight you will need the date code again. The password is only asked when this browser does not already have the editor unlocked.</p>
+          <p class="guide-note">If you see “Editor not ready”, the site owner still needs to set the password. If Unlock says the password is wrong, try again. Do not guess in public; ask the owner.</p>
+        </article>
+
+        <article class="card guide-card" id="use">
+          <p class="card-eyebrow">Editor</p>
+          <h2>How to use the editor</h2>
+          <p>The left side lists the collections. Click one, then click an item to change it, or Create New Entry to add one.</p>
+          <ul>
+            <li><strong>Notices &amp; Posters</strong> — carousel posters. Turn off “Show on site” to hide one without deleting it.</li>
+            <li><strong>Articles</strong> and <strong>E-books</strong> — titles, short text, and a PDF.</li>
+            <li><strong>Speakers</strong> — add the speaker first, then the lecture.</li>
+            <li><strong>Audio Lectures</strong> — speaker, audio file, length, theme, short description.</li>
+            <li><strong>Welfare Projects</strong> — amounts are US dollars ($), not kwacha.</li>
+          </ul>
+          <h3>Save</h3>
+          <p>Press Save when the fields are right. That stores the change. Leave with Cancel Editing if you do not want to keep it.</p>
+          <h3>Order</h3>
+          <p>Use Reorder Entries, then drag the list. The site shows items in that order.</p>
+        </article>
+
+        <article class="card guide-card" id="files">
+          <p class="card-eyebrow">Files</p>
+          <h2>Posters, PDFs and audio</h2>
+          <p>Use Replace or Upload on the file field. Posters, PDFs and lectures are stored in the file bucket. Keep names clear; a file replaced under the same name can update without a new publish.</p>
+          <p>For lectures, convert the file first at the <a href="/tools/audio-converter">audio converter</a> (MP3, 32 kbps, stereo, 44.1 kHz). Then add it under Audio Lectures. Title and Length fill in from the file when those fields are empty.</p>
+          <p class="guide-note">If the file picker asks for a Backblaze key, ask the site owner to save the upload key on the content-manager page and publish. Editors should not have to paste that key each time.</p>
+        </article>
+
+        <article class="card guide-card" id="publish">
+          <p class="card-eyebrow">Live site</p>
+          <h2>When the public site updates</h2>
+          <ol>
+            <li>Save in the editor.</li>
+            <li>Publish the site (on Lovable: Publish → Update).</li>
+            <li>Open the public page and refresh. New titles, new items and new order show after that publish.</li>
+          </ol>
+          <p>A PDF or audio file that kept the same web address can show sooner. A brand-new item, a new address, or a text change needs the publish step.</p>
+        </article>
+
+        <article class="card guide-card" id="owner">
+          <p class="card-eyebrow">Owner</p>
+          <h2>For the site owner</h2>
+          <p>Set or change the editor password and the upload key on the unlisted <a href="/admin/lock.html">content-manager page</a>. Editors never need that page. The live editor uses a new lock only after the next publish.</p>
+          <a class="continue" href="/admin/">Open the editor</a>
+        </article>
+
+        <p class="footnote"><a href="/admin/">← Admin editor</a> · <a href="/">Back to the site</a></p>
+      </main>
+    </div>
+
+    <script src="/admin/gate.js"></script>
+    <script>
+      window.AlkahafGate.attachGlow(document.getElementById("gate"));
+    </script>
+  </body>
+</html>

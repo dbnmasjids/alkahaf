@@ -35,6 +35,7 @@ A file-by-file guide to the Al Kaḥaf Publications site: what each file does, w
 | `/welfare-projects` | `src/pages/WelfareProjects.tsx` | Welfare projects with progress bars |
 | `/notices` | `src/pages/Notices.tsx` | Notices carousel on its own page |
 | `/admin/` | `public/admin/index.html` | Admin page (not part of the React app) |
+| `/admin/guide.html` | `public/admin/guide.html` | Unlisted editor guide: how to log on and use the CMS (not in the public menu) |
 | `/admin/lock.html` | `public/admin/lock.html` | Unlisted content-manager page: set or change the GitHub token and editor password |
 | `/tools/audio-converter` | `src/pages/AudioConverter.tsx` | Admin tool (unlisted, `noindex`): converts any audio or video file to MP3, 32 kbps, stereo, 44.1 kHz in the browser. Linked from the Audio file hint in the admin page |
 | anything else | `src/pages/NotFound.tsx` | 404 page, marked `noindex` |
@@ -63,7 +64,8 @@ The homepage loads with the app; the other pages are split into their own chunks
 
 | Path | Purpose |
 | --- | --- |
-| `admin/index.html` | Admin gate: cave backdrop, grid-line effects, a date access code (today as DDMM), then the editor password that unlocks the GitHub token and Backblaze upload key. Once both are done it loads Sveltia CMS (pinned `@sveltia/cms@0.252` from unpkg). The date unlock is saved as today's date (`alkahaf:admin-gate`, in `sessionStorage`, or `localStorage` with "Remember until midnight") and only counts on that date, so the code is asked again after midnight. The GitHub token is stored by Sveltia as `sveltia-cms.user` until it expires; the Backblaze key is written to `sveltia-cms.prefs` so the file picker does not ask for it. A notice bar appears at 14 days, 10 days, then in the last 7 days (no replace button). It also restyles Sveltia's own sign-in screen and token dialog to match (CSS keyed to Sveltia 0.252's markup; re-check when the CMS version changes) |
+| `admin/index.html` | Admin gate: cave backdrop, grid-line effects, a date access code (today as DDMM), then the editor password that unlocks the GitHub token and Backblaze upload key. Once both are done it loads Sveltia CMS (pinned `@sveltia/cms@0.252` from unpkg). The date unlock is saved as today's date (`alkahaf:admin-gate`, in `sessionStorage`, or `localStorage` with "Remember until midnight") and only counts on that date, so the code is asked again after midnight. The GitHub token is stored by Sveltia as `sveltia-cms.user` until it expires; the Backblaze key is written to `sveltia-cms.prefs` so the file picker does not ask for it. A notice bar appears at 14 days, 10 days, then in the last 7 days (no replace button). It also restyles Sveltia's own sign-in screen and token dialog to match (CSS keyed to Sveltia 0.252's markup; re-check when the CMS version changes). The footnote links to the editor guide |
+| `admin/guide.html` | Unlisted how-to for editors: log on with the date code and password, use collections, upload files, and when the public site updates after a publish. Same cave look as the other admin pages; not behind the date code so it can explain login. Linked from the admin and lock footnotes |
 | `admin/lock.html` | Unlisted content-manager page. After the same date code, the site owner sets the editor password, GitHub token, expiry date, and Backblaze application key. Editors never see this page |
 | `admin/gate.css` | Shared look for the admin gate and the content-manager page |
 | `admin/gate.js` | Shared date-code helpers, password eye icons, and cursor glow |
@@ -92,7 +94,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 | File | Purpose |
 | --- | --- |
 | `main.tsx` | Mounts React; imports global CSS and the service-worker register |
-| `App.tsx` | Router, lazy pages, idle prefetch, `/admin` redirect, global widgets (skip link, scroll manager, install button, update toast) |
+| `App.tsx` | Router, lazy pages, idle prefetch, `/admin`, `/admin/lock` and `/admin/guide` redirects, global widgets (skip link, scroll manager, install button, update toast) |
 | `index.css` | Tailwind layers, `@font-face`, colour variables, utilities (`.eyebrow`, `.bg-cave`, `.shadow-elegant`, `.shadow-hover`, `.bg-gradient-accent`) |
 | `vite-env.d.ts` | Types for Vite, the PWA module and `virtual:library-file-sizes` |
 
