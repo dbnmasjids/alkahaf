@@ -316,3 +316,16 @@ body.has-token-badge { padding-top: 3.25rem; }
   .grid-scan, .grid-scan-x { opacity: 0; }
   .gate.is-exiting { animation: none; opacity: 0; }
 }
+
+@media print {
+  html, body, .gate, .card, .guide-toc a, .guide-note, .continue {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html, body { background: var(--navy); }
+  .gate.is-guide { padding: 1.25rem 0 2rem; }
+  .gate.is-guide .layer { position: absolute; }
+  .grid-scan, .grid-scan-x, .grid-glow { display: none; }
+  .card, .guide-card { break-inside: avoid; }
+  .guide-toc a::after, .guide-card a::after, .footnote a::after { content: none; }
+}
