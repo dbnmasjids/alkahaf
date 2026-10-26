@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://alkahafpublications.org/</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://alkahafpublications.org/islamic-insights</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://alkahafpublications.org/audio-library</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://alkahafpublications.org/notices</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://alkahafpublications.org/welfare-projects</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://alkahafpublications.org/</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://alkahafpublications.org/images/og-image.jpg</image:loc>
+      <image:title>Al Kaḥaf Publications</image:title>
+      <image:caption>Wisdom for the Mind, Light for the Soul – Lusaka, Zambia</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://alkahafpublications.org/icons/icon-512.png</image:loc>
+      <image:title>Al Kaḥaf Publications logo</image:title>
+    </image:image>
+  </url>
+  <url><loc>https://alkahafpublications.org/islamic-insights</loc><lastmod>2026-10-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alkahafpublications.org/audio-library</loc><lastmod>2026-10-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alkahafpublications.org/notices</loc><lastmod>2026-10-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alkahafpublications.org/welfare-projects</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

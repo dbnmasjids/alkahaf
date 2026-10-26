@@ -5,6 +5,9 @@ export const SITE_NAME = "Al Kaḥaf Publications";
 export const HOME_TITLE = `${SITE_NAME} | Islamic articles, e-books and lectures`;
 export const HOME_DESCRIPTION =
   "Free Islamic articles, e-books and audio lectures from Al Kaḥaf Publications in Lusaka, Zambia. Read online, download, listen, and support community welfare projects.";
+export const SITE_IMAGE = `${SITE_URL}/images/og-image.jpg`;
+export const SITE_IMAGE_ALT = "Al Kaḥaf Publications – Wisdom for the Mind, Light for the Soul";
+export const SITE_LOGO = `${SITE_URL}/icons/icon-512.png`;
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
@@ -151,6 +154,15 @@ const pageJsonLd = (pathname: string, title: string, description: string) => {
         isPartOf: { "@id": SITE_ID },
         about: orgRef,
         publisher: orgRef,
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: SITE_IMAGE,
+          contentUrl: SITE_IMAGE,
+          width: 1200,
+          height: 630,
+          caption: SITE_IMAGE_ALT,
+        },
+        image: SITE_IMAGE,
       },
       breadcrumbs(pathname, title),
       ...extra,

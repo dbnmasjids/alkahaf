@@ -2,10 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/images/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icons/icon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="https://alkahafpublications.org/" />
+    <link rel="image_src" href="https://alkahafpublications.org/images/og-image.jpg" />
     <link rel="preload" as="image" href="/images/backdrop-mobile.avif" type="image/avif" media="(max-width: 767px)" />
     <link rel="preload" as="image" href="/images/backdrop.avif" type="image/avif" media="(min-width: 768px)" />
     <link rel="preload" as="image" href="/images/logo.webp" type="image/webp" fetchpriority="high" />
@@ -38,9 +41,10 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Al Kaḥaf Publications | Islamic articles, e-books and lectures" />
-    <meta name="twitter:description" content="Free Islamic articles, e-books and audio lectures from Al Kaḥaf Publications in Lusaka, Zambia." />
+    <meta name="twitter:description" content="Free Islamic articles, e-books and audio lectures from Al Kaḥaf Publications in Lusaka, Zambia. Read online, download, listen, and support community welfare projects." />
     <meta name="twitter:image" content="https://alkahafpublications.org/images/og-image.jpg" />
     <meta name="twitter:image:alt" content="Al Kaḥaf Publications – Wisdom for the Mind, Light for the Soul" />
+    <meta name="twitter:url" content="https://alkahafpublications.org/" />
     
     <!-- Additional SEO Meta Tags -->
     <meta name="theme-color" content="#0d1826" />
@@ -70,10 +74,21 @@
             "logo": {
               "@type": "ImageObject",
               "url": "https://alkahafpublications.org/icons/icon-512.png",
+              "contentUrl": "https://alkahafpublications.org/icons/icon-512.png",
               "width": 512,
-              "height": 512
+              "height": 512,
+              "caption": "Al Kaḥaf Publications"
             },
-            "image": "https://alkahafpublications.org/images/og-image.jpg",
+            "image": [
+              {
+                "@type": "ImageObject",
+                "url": "https://alkahafpublications.org/images/og-image.jpg",
+                "width": 1200,
+                "height": 630,
+                "caption": "Al Kaḥaf Publications – Wisdom for the Mind, Light for the Soul"
+              },
+              "https://alkahafpublications.org/icons/icon-512.png"
+            ],
             "description": "Free Islamic articles, e-books and audio lectures from Lusaka, Zambia, plus community welfare projects.",
             "slogan": "Wisdom for the Mind, Light for the Soul",
             "email": "alkahafpublications@gmail.com",
@@ -106,7 +121,16 @@
             "inLanguage": "en",
             "isPartOf": { "@id": "https://alkahafpublications.org/#website" },
             "about": { "@id": "https://alkahafpublications.org/#organization" },
-            "primaryImageOfPage": "https://alkahafpublications.org/images/og-image.jpg"
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "@id": "https://alkahafpublications.org/images/og-image.jpg",
+              "url": "https://alkahafpublications.org/images/og-image.jpg",
+              "contentUrl": "https://alkahafpublications.org/images/og-image.jpg",
+              "width": 1200,
+              "height": 630,
+              "caption": "Al Kaḥaf Publications – Wisdom for the Mind, Light for the Soul"
+            },
+            "image": { "@id": "https://alkahafpublications.org/images/og-image.jpg" }
           }
         ]
       }

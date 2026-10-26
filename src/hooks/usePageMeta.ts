@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL, setPageJsonLd } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_IMAGE, SITE_IMAGE_ALT, SITE_NAME, SITE_URL, setPageJsonLd } from "@/lib/seo";
 
 interface PageMeta {
   title?: string;
@@ -36,8 +36,13 @@ export const usePageMeta = ({ title, description }: PageMeta = {}) => {
     setMeta("property", "og:title", fullTitle);
     setMeta("property", "og:description", summary);
     setMeta("property", "og:url", url);
+    setMeta("property", "og:image", SITE_IMAGE);
+    setMeta("property", "og:image:alt", SITE_IMAGE_ALT);
     setMeta("name", "twitter:title", fullTitle);
     setMeta("name", "twitter:description", summary);
+    setMeta("name", "twitter:image", SITE_IMAGE);
+    setMeta("name", "twitter:image:alt", SITE_IMAGE_ALT);
+    setMeta("name", "twitter:url", url);
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {

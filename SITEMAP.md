@@ -75,12 +75,12 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `admin/audio-autofill.js` | Loaded with the CMS. In the Audio Lectures editor, a new audio file (uploaded or picked from B2) fills in Length from its duration and, if Title is empty, Title from the MP3/M4A title tag or the file name. Relies on Sveltia's `[data-key-path]` field markup, so re-check it when the pinned CMS version changes |
 | `admin/config.yml` | CMS settings: GitHub backend (`dbnmasjids/alkahaf`, `main`), B2 media library, and one collection per JSON file, with the fields, hints and upload size limits |
 | `fonts/` | Self-hosted Fraunces (headings) and Inter (body), Latin and Latin Extended (for "ḥ"), with their OFL licences |
-| `icons/` | App icons for install and home screen (192, 512, 512 maskable, Apple 180) |
+| `icons/` | App and search icons: 48 and 96 (Google favicon, multiples of 48px, square), 192, 512, 512 maskable, Apple 180 |
 | `images/backdrop*.avif/.webp` | Cave photo behind every page (mobile and desktop sizes; AVIF with WebP fallback) |
 | `images/logo.webp` | Logo used in the hero, navigation, intro and footer |
 | `images/audio-art.webp` | Microphone watermark on audio cards |
-| `images/favicon.png`, `favicon.ico` | Browser tab icons |
-| `images/og-image.jpg` | Preview image for social media links |
+| `images/favicon.png`, `favicon.ico` | Square tab icons (48×48 PNG and ICO). Google Search uses these plus `/icons/icon-48.png` and `/icons/icon-192.png` from the homepage |
+| `images/og-image.jpg` | 1200×630 preview image for Google, WhatsApp and social links |
 | `site.webmanifest` | App install name, colours and icons |
 | `robots.txt` | Allows everything except `/admin/` and `/tools/`, and points to `sitemap.xml` |
 | `sitemap.xml` | The five public pages for search engines, with `lastmod` dates; add a line here when a new public page is added, and bump `lastmod` after big content updates |
