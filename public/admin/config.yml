@@ -32,7 +32,7 @@ media_libraries:
   # The secret Application Key is saved on /admin/lock.html (encrypted in vault.json), not here.
   # Each upload field repeats `bucket` because field-level storage options must name it.
   backblaze_b2:
-    access_key_id: 0037e0de8b728de0000000003
+    access_key_id: 0037e0de8b728de0000000005
     bucket: alkahaf
     region: eu-central-003
 
