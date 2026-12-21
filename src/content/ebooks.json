@@ -32,12 +32,12 @@
     "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/mustafa-gets-very-angry.pdf"
   },
   {
-    "title": "Shukr A",
-    "author": "Al Kahaf Publications",
-    "description": "Part A of a practical reflection on gratitude and recognizing Allah's favors.",
-    "pages": 76,
+    "title": "Shukr - An easy means to reach Allaah ﷻ",
+    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/shukra.pdf",
+    "description": "An inspiring book that explores the importance, virtues and beauty of expressing gratitude to Allaah Ta'ala. Drawing from the Qur'aan, Ahaadeeth and the lives of the pious predecessors, it highlights how shukr brings us closer to Allaah and attracts His pleasure. The book reminds us to recognize, appreciate and acknowledge Allaah's countless favours in every aspect of our lives.",
     "category": "Gratitude",
-    "pdfFile": "https://alkahaf.s3.eu-central-003.backblazeb2.com/library/ebooks/shukra.pdf"
+    "pages": 174,
+    "author": "Moulana Moosa Kajee"
   },
   {
     "title": "The Importance of Pious Company",
