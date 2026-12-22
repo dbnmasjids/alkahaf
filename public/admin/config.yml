@@ -11,7 +11,7 @@ logo:
 
 backend:
   name: github
-  repo: dbnmasjids/alkahaf
+  repo: simtechbt/alkahaf
   branch: main
   # "Sign In with GitHub" needs an OAuth server, which isn't set up.
   auth_methods: [token]

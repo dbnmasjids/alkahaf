@@ -3,7 +3,7 @@
  * The password never leaves this browser; only an encrypted copy is stored in vault.json.
  */
 (() => {
-  const REPO = "dbnmasjids/alkahaf";
+  const REPO = "simtechbt/alkahaf";
   const BRANCH = "main";
   const VAULT_PATH = "public/admin/vault.json";
   const VAULT_URL = "/admin/vault.json";
@@ -148,6 +148,54 @@
     }
   };
 
+  const SERVER_URL = "/api/admin-unlock";
+
+  /**
+   * Asks the Vercel function for the keys stored in Vercel environment variables.
+   * status is "ok", "unauthorized", or "unavailable". Unavailable means the
+   * function is missing or its secrets are not set, so vault.json can be used.
+   */
+  const loadServerLock = async (credentials) => {
+    try {
+      const response = await fetch(SERVER_URL, {
+        method: "POST",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(credentials),
+      });
+      const type = response.headers.get("content-type") || "";
+      if (!type.includes("application/json")) return { status: "unavailable" };
+      const body = await response.json().catch(() => null);
+      if (response.status === 401) return { status: "unauthorized" };
+      if (response.ok && body?.github && body?.b2) {
+        return {
+          status: "ok",
+          github: body.github,
+          b2: body.b2,
+          expires: typeof body.expires === "string" ? body.expires : "",
+        };
+      }
+      return { status: "unavailable" };
+    } catch {
+      return { status: "unavailable" };
+    }
+  };
+
+  const serverLockConfigured = async () => {
+    try {
+      const response = await fetch(SERVER_URL, {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+      });
+      const type = response.headers.get("content-type") || "";
+      if (!response.ok || !type.includes("application/json")) return false;
+      const body = await response.json().catch(() => null);
+      return body?.configured === true;
+    } catch {
+      return false;
+    }
+  };
+
   const loadVault = async () => {
     const response = await fetch(VAULT_URL, { cache: "no-store" });
     if (!response.ok) return null;
@@ -200,6 +248,9 @@
     decryptLock,
     storeMediaKey,
     loadVault,
+    loadServerLock,
+    serverLockConfigured,
+    readStoredUser,
     saveVault,
     validStoredUser,
     signIn,

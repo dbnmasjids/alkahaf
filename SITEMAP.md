@@ -73,7 +73,7 @@ The homepage loads with the app; the other pages are split into their own chunks
 | `admin/expiry-mail.js` | Unused email helper for a later token-expiry mail. Not loaded by the admin page |
 | `admin/vault.json` | Encrypted GitHub token and Backblaze key (no plaintext), plus `expires` (YYYY-MM-DD). Created by the site owner on `/admin/lock.html`; missing until then |
 | `admin/audio-autofill.js` | Loaded with the CMS. In the Audio Lectures editor, a new audio file (uploaded or picked from B2) fills in Length from its duration and, if Title is empty, Title from the MP3/M4A title tag or the file name. Relies on Sveltia's `[data-key-path]` field markup, so re-check it when the pinned CMS version changes |
-| `admin/config.yml` | CMS settings: GitHub backend (`dbnmasjids/alkahaf`, `main`), B2 media library, and one collection per JSON file, with the fields, hints and upload size limits |
+| `admin/config.yml` | CMS settings: GitHub backend (`simtechbt/alkahaf`, `main`), B2 media library, and one collection per JSON file, with the fields, hints and upload size limits |
 | `fonts/` | Self-hosted Fraunces (headings) and Inter (body), Latin and Latin Extended (for "ḥ"), with their OFL licences |
 | `icons/` | App and search icons: 48 and 96 (Google favicon, multiples of 48px, square), 192, 512, 512 maskable, Apple 180 |
 | `images/backdrop*.avif/.webp` | Cave photo behind every page (mobile and desktop sizes; AVIF with WebP fallback) |
