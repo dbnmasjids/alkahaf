@@ -110,8 +110,9 @@ window.addEventListener("vite:preloadError", (event) => {
 });
 
 if ("serviceWorker" in navigator) {
-  /** Old poster cache full of opaque copies; the worker now uses `images-cors`. */
+  /** Older caches stored Backblaze posters without the CORS header those image requests need. */
   void caches?.delete("images").catch(() => {});
+  void caches?.delete("images-cors").catch(() => {});
 
   void import("virtual:pwa-register").then(({ registerSW }) => {
     applyUpdate = registerSW({

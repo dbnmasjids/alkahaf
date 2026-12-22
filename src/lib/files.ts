@@ -1,15 +1,4 @@
 /** Opening and downloading the PDFs, audio and posters linked from `src/content/`. */
-import type { SyntheticEvent } from "react";
-
-/**
- * Props for `<img>` tags showing B2 posters. B2 sends no `Vary: Origin` on plain requests, so a
- * poster the site cached without CORS breaks the admin page's thumbnails, which load with CORS.
- * A copy already cached the plain way fails the CORS check, so the image then retries without it.
- */
-export const posterImageProps = {
-  crossOrigin: "anonymous",
-  onError: (event: SyntheticEvent<HTMLImageElement>) => event.currentTarget.removeAttribute("crossorigin"),
-} as const;
 
 const getFileNameFromPath = (path: string) => path.split("/").pop() || "document";
 

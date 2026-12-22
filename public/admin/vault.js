@@ -250,7 +250,6 @@
     loadVault,
     loadServerLock,
     serverLockConfigured,
-    readStoredUser,
     saveVault,
     validStoredUser,
     signIn,

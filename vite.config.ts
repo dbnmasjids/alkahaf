@@ -65,7 +65,7 @@ export default defineConfig(({ mode }) => ({
         /** index.html is never precached, so a NavigationRoute would shadow the NetworkFirst rule below. */
         navigateFallback: null,
         dontCacheBustURLsMatching: /^assets\/.+-[A-Za-z0-9_-]{8}\.(?:js|css)$/,
-        /** App shell + brand only; PDFs and posters cache on demand, audio always streams. */
+        /** App shell + brand only; PDFs cache on demand, audio always streams, and Backblaze posters use the browser cache. */
         globPatterns: [
           "**/*.{js,css,ico,woff2}",
           "site.webmanifest",
@@ -76,7 +76,7 @@ export default defineConfig(({ mode }) => ({
         ],
         /** Stale HTML traps installed apps on old builds; backdrop WebPs are only a fallback for browsers without AVIF; no italic text uses Latin Extended yet. */
         globIgnores: ["**/*.html", "admin/**", "images/backdrop*.webp", "fonts/*-ext-italic.woff2"],
-        /** Function matchers also see cross-origin URLs, so the poster and PDF rules cover files on B2 (`/library/...`). */
+        /** Function matchers also see cross-origin URLs, so the PDF rule covers files on B2 (`/library/...`). */
         runtimeCaching: [
           {
             /** PDFs open via window.open and the admin page is its own HTML, so neither may land in the app's HTML cache. */
@@ -95,14 +95,13 @@ export default defineConfig(({ mode }) => ({
             },
           },
           {
-            urlPattern: ({ url }) =>
-              url.pathname.startsWith("/library/posters/") ||
-              url.pathname.startsWith("/images/backdrop") ||
-              url.pathname.startsWith("/fonts/"),
+            /** Backblaze posters stay out of this cache. A copy stored from a request without CORS has no Access-Control-Allow-Origin header, and serving it to a later CORS image request makes that poster fail. */
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin &&
+              (url.pathname.startsWith("/images/backdrop") || url.pathname.startsWith("/fonts/")),
             handler: "StaleWhileRevalidate",
             options: {
-              /** Opaque (status 0) poster copies would be served to the admin page's CORS requests and fail there. */
-              cacheName: "images-cors",
+              cacheName: "static-images",
               expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [200] },
             },

@@ -2,7 +2,6 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState, type FocusEve
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { notices as noticeData, type Notice } from "@/data/siteContent";
-import { posterImageProps } from "@/lib/files";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const NoticePosterDialog = lazy(() => import("./NoticePosterDialog"));
@@ -86,7 +85,6 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
     const count = activeNotices.length;
     for (const offset of [1, -1]) {
       const image = new Image();
-      image.crossOrigin = posterImageProps.crossOrigin;
       image.src = activeNotices[(currentSlide + offset + count) % count].poster_url;
     }
   }, [currentSlide, inView]);
@@ -134,7 +132,6 @@ const NoticesSection = ({ embedded = false }: NoticesSectionProps) => {
                 aria-label={`View full poster: ${notice.title}`}
               >
                 <img
-                  {...posterImageProps}
                   src={notice.poster_url}
                   alt={`${notice.title} poster`}
                   className="h-full w-full rounded-md object-contain"
