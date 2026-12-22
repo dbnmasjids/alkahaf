@@ -173,9 +173,12 @@
           return `The GitHub token expires in ${days} days (${iso}). Last 7 days: ask the site owner to update it.`;
         };
 
+        let serverExpires = "";
+
         const mountExpiryBadge = async () => {
           const vault = await vaultApi.loadVault();
-          const days = vaultApi.daysUntilExpiry(vault?.expires);
+          const expires = serverExpires || vault?.expires;
+          const days = vaultApi.daysUntilExpiry(expires);
           const stage = vaultApi.expiryStage(days);
           if (!stage) return;
           if (document.querySelector(".token-badge")) return;
@@ -183,7 +186,7 @@
           bar.className = `token-badge ${stage === "7" ? "is-urgent" : "is-warn"}`;
           bar.setAttribute("role", "status");
           const text = document.createElement("p");
-          text.textContent = expiryMessage(stage, days, vault.expires);
+          text.textContent = expiryMessage(stage, days, expires);
           bar.append(text);
           document.body.prepend(bar);
           document.body.classList.add("has-token-badge");
@@ -283,12 +286,34 @@
           waitCard.hidden = false;
         };
 
+        const applyLock = (lock) => {
+          if (lock.expires) serverExpires = lock.expires;
+          vaultApi.storeMediaKey(lock.b2);
+        };
+
         const afterDate = async () => {
           form.hidden = true;
-          if (await vaultApi.validStoredUser()) return finish();
+          const stored = await vaultApi.validStoredUser();
+          if (stored) {
+            // Refresh the upload key from Vercel so a key saved earlier in this browser is replaced.
+            const refreshed = await vaultApi.loadServerLock({ token: stored.token });
+            if (refreshed.status === "ok") {
+              applyLock(refreshed);
+              if (refreshed.github !== stored.token) await vaultApi.signIn(refreshed.github);
+              return finish();
+            }
+            if (refreshed.status === "unauthorized") {
+              vaultApi.clearUser();
+              stopBoot();
+              showPassword();
+              return;
+            }
+            return finish();
+          }
           const vault = await vaultApi.loadVault();
+          const serverReady = await vaultApi.serverLockConfigured();
           stopBoot();
-          if (!vault) return showWait();
+          if (!vault && !serverReady) return showWait();
           showPassword();
         };
 
@@ -312,13 +337,21 @@
           }
           setBusy(true, "Unlocking…");
           try {
-            const vault = await vaultApi.loadVault();
-            if (!vault) {
-              setBusy(false, "Unlock");
-              showWait();
-              return;
+            let lock = null;
+            const server = await vaultApi.loadServerLock({ password });
+            if (server.status === "ok") {
+              lock = server;
+            } else if (server.status === "unauthorized") {
+              throw new Error("Wrong password");
+            } else {
+              const vault = await vaultApi.loadVault();
+              if (!vault) {
+                setBusy(false, "Unlock");
+                showWait();
+                return;
+              }
+              lock = await vaultApi.decryptLock(vault, password);
             }
-            const lock = await vaultApi.decryptLock(vault, password);
             try {
               await vaultApi.signIn(lock.github);
             } catch {
@@ -327,7 +360,7 @@
               setBusy(false, "Unlock");
               return;
             }
-            vaultApi.storeMediaKey(lock.b2);
+            applyLock(lock);
             await finish();
           } catch {
             passwordError.textContent = "Wrong password. Try again.";
